@@ -32,7 +32,7 @@ export default function PlantDiseaseDetection() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 selection:bg-emerald-100 pt-20" style={{ fontFamily: "'Poppins', sans-serif" }}>
+    <div className="min-h-screen bg-[#f8fafc] text-slate-800 selection:bg-emerald-100 pt-20">
       
       {/* Hero Section */}
       <div className="relative pt-16 pb-12 px-8 overflow-hidden">

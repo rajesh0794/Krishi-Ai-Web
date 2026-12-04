@@ -54,7 +54,7 @@ const TestimonialSlider = () => {
   return (
     <section className="py-20 bg-white font-poppins overflow-hidden">
       <div className="text-center mb-12">
-        <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2" style={{ fontFamily: 'Roboto, sans-serif' }}>Testimonials</p>
+        <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2">Testimonials</p>
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">User Success Stories</h2>
         <div className="h-1 w-16 bg-green-600 mx-auto rounded-full" />
       </div>

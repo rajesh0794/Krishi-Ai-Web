@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshCw, Clock, ArrowUp, ArrowDown, ArrowUpDown, WifiOff } from 'lucide-react';
-import gain from '../../assets/images/gain-icon.png';
-import loss from '../../assets/images/loss-icon.png';
+import gain from '../../assets/images/gain-icon.svg';
+import loss from '../../assets/images/loss-icon.svg';
 import CropImages from './CropImages';
 
 const EMPTY_DATA = {

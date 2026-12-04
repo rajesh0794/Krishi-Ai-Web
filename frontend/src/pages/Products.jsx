@@ -40,6 +40,7 @@ const cardData = [
     link: '/soil',
     details: ['Organic matter content and soil texture', 'Nutrient availability and pH balance', 'Contaminant detection', 'Soil amendment recommendations'],
   },
+  /*
   {
     image: 'https://th.bing.com/th/id/OIP.m5-x6mfyS59kwL_pH2L-ugHaEK?w=1000&h=562&rs=1&pid=ImgDetMain',
     title: 'Water Management',
@@ -47,6 +48,7 @@ const cardData = [
     link: '/water-management',
     details: ['Drip vs. sprinkler irrigation suitability', 'Water availability analysis', 'Soil moisture retention rates', 'Water conservation efficiency'],
   },
+  */
 ];
 
 const Products = () => {

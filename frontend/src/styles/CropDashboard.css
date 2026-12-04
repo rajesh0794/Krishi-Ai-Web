@@ -1,0 +1,53 @@
+.crop-field {
+  position: relative;
+  background: linear-gradient(160deg, #164c34, #0b3023);
+}
+
+.crop-field-sun {
+  position: absolute;
+  top: 22px;
+  right: 32px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #d6eea4;
+  opacity: .85;
+}
+
+.crop-field-hills {
+  position: absolute;
+  inset: 45% -20% -45%;
+  border-radius: 50% 50% 0 0;
+  background: repeating-linear-gradient(165deg, #286845 0 12px, #205d3e 12px 24px);
+}
+
+.crop-field-plants {
+  position: absolute;
+  inset: auto 38px 32px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  color: #d2f4a2;
+}
+
+.crop-field-plant {
+  width: 58px;
+  height: 58px;
+  transform-origin: bottom center;
+  animation: crop-sway 3.5s ease-in-out infinite alternate;
+}
+
+.crop-field-plant-small {
+  width: 42px;
+  height: 42px;
+  animation-delay: -1.5s;
+}
+
+@keyframes crop-sway {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crop-field-plant { animation: none; }
+}

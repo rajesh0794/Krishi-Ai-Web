@@ -25,7 +25,7 @@ const Footer = () => {
     { name: 'Price Prediction', path: '/prices' },
     { name: 'Climate Forecast', path: '/Climate' },
     { name: 'Disease Detection', path: '/disease' },
-    { name: 'Discussion Forum', path: '/discussion' },
+    // { name: 'Discussion Forum', path: '/discussion' },
   ];
 
   const legalLinks = [
@@ -176,7 +176,7 @@ const Footer = () => {
             </div>
             <div className="flex items-center gap-1.5">
               <FaLeaf size={11} className="text-green-600" />
-              <span>Built with ❤️ for farmers everywhere</span>
+              <span>Built with for farmers everywhere</span>
             </div>
           </div>
         </div>

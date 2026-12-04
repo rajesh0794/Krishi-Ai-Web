@@ -54,7 +54,7 @@ const Features = () => {
         
         {/* Section Header - Consistent with Home/AboutUs */}
         <div className="flex flex-col w-full mb-10 items-center text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2" style={{ fontFamily: 'Roboto, sans-serif' }}>Our Features</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2">Our Features</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-green-800 mb-3 tracking-tight">
             What We Offer to Farmers
           </h2>

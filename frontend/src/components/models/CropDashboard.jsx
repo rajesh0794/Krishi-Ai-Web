@@ -1,10 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Sprout, Search, ArrowRight, Sparkles, CheckCircle2,
+  Sprout, Search, ArrowRight, CheckCircle2,
   RefreshCw, BarChart3, Leaf, Beaker
 } from 'lucide-react';
 import bgHero from "../../assets/bgHero.png";
+import '../../styles/CropDashboard.css';
 
 const cropModules = [
   {
@@ -77,13 +78,8 @@ const CropHub = () => {
       {/* Hero Section */}
       <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
         <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
-        <div className="absolute -top-24 right-0 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 -z-10 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-10">
           <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Sparkles size={14} className="text-lime-300" /> AI crop intelligence suite
-            </div>
             <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Complete Crop Intelligence Platform
             </h1>
@@ -91,10 +87,14 @@ const CropHub = () => {
               From recommendations to rotation planning — manage every aspect of your crop farming with AI-powered insights.
             </p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-emerald-100">
-            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> AI-powered predictions</span>
-            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Smart crop planning</span>
-            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Data-driven insights</span>
+          <div className="crop-field hidden h-48 w-72 shrink-0 overflow-hidden rounded-3xl border border-emerald-200/20 bg-emerald-900/50 md:block" aria-hidden="true">
+            <div className="crop-field-sun" />
+            <div className="crop-field-hills" />
+            <div className="crop-field-plants">
+              <Sprout className="crop-field-plant crop-field-plant-small" />
+              <Sprout className="crop-field-plant" />
+              <Sprout className="crop-field-plant crop-field-plant-small" />
+            </div>
           </div>
         </div>
       </section>
@@ -155,9 +155,6 @@ const CropHub = () => {
 
         {/* Bottom Info */}
         <div className="mt-10 bg-gradient-to-br from-green-700 to-emerald-600 rounded-3xl p-8 sm:p-12 text-white text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles size={14} className="text-lime-300" /> Integrated platform
-          </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Modules work together seamlessly</h2>
           <p className="max-w-2xl mx-auto text-sm leading-relaxed text-emerald-50/80">
             Start with crop recommendations based on your soil data, identify crop varieties through images,

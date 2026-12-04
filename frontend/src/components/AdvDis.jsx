@@ -18,7 +18,7 @@ const AdvantagesDisadvantages = () => {
     <section className="py-14 bg-gradient-to-b from-green-50 to-white font-poppins">
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-10">
-          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2" style={{ fontFamily: 'Roboto, sans-serif' }}>Intelligence</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2">Intelligence</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-green-800 mb-3 tracking-tight">
             Why AI in Agriculture?
           </h2>

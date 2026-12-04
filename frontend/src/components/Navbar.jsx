@@ -9,9 +9,17 @@ import icon from "../assets/Krishi-logo.svg";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
   const { isLoggedIn, logout } = useAuth();
   const navbarRef = useRef(null);
   const location = useLocation();
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const update = (event) => setIsDesktop(event.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -76,21 +84,21 @@ const Navbar = () => {
     paths.some((path) => location.pathname.startsWith(path));
 
   const baseLink =
-    "relative py-2 px-1 text-[13px] font-semibold tracking-wide transition-all duration-200 cursor-pointer flex items-center gap-1 whitespace-nowrap";
+    "relative flex h-16 cursor-pointer items-center gap-1.5 whitespace-nowrap px-3 text-sm font-semibold transition-colors duration-200";
 
   const activeLinkStyle =
-    "text-green-700 after:content-[''] after:absolute after:bottom-[-6px] after:left-0 after:w-full after:h-[3px] after:bg-green-700 after:rounded-full";
+    "text-emerald-900 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-full after:bg-emerald-700";
 
-  const inactiveLinkStyle = "text-gray-600 hover:text-green-700";
+  const inactiveLinkStyle = "text-slate-700 hover:text-emerald-800";
 
   const navLinkClass = ({ isActive }) =>
     `${baseLink} ${isActive ? activeLinkStyle : inactiveLinkStyle}`;
 
   const dropdownItemClass = ({ isActive }) =>
-    `block py-2.5 px-5 text-[13px] font-medium transition-all duration-150 hover:bg-green-50 hover:pl-7 ${
+    `block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-emerald-50 ${
       isActive
-        ? "text-green-700 bg-green-50 font-semibold border-l-4 border-green-700"
-        : "text-gray-700"
+        ? "text-emerald-800 bg-emerald-50 font-semibold"
+        : "text-slate-600 hover:text-emerald-800"
     }`;
 
   const allDropdowns = [
@@ -138,6 +146,7 @@ key: "soil",
         { to: "/disease/chatbot", label: "AI Plant Doctor" },
       ],
     },
+    /*
     {
       key: "nursery",
       label: "Nursery",
@@ -151,15 +160,16 @@ key: "soil",
         { to: "/nursery/profile", label: "Profile" },
       ],
     },
+    */
     {
       key: "tools",
       label: "Tools",
       paths: ["/PlantTask", "/TaskReminder", "/GeminiChat", "/water-management", "/npk-calculator", "/govt-schemes", "/farmer-benefits"],
       items: [
-        { to: "/PlantTaskReminder", label: "Plant Task Reminder" },
-        { to: "/TaskReminder", label: "Task Reminder" },
+        // { to: "/PlantTaskReminder", label: "Plant Task Reminder" },
+        // { to: "/TaskReminder", label: "Task Reminder" },
         { to: "/GeminiChat", label: "Gemini Chat" },
-        { to: "/water-management", label: "Water Management" },
+        // { to: "/water-management", label: "Water Management" },
         { to: "/npk-calculator", label: "NPK Calculator" },
         { to: "/govt-schemes", label: "Govt Schemes" },
         { to: "/farmer-benefits", label: "Farmer Benefits" },
@@ -172,10 +182,10 @@ key: "soil",
       items: [
         { to: "/Climate", label: "Climate" },
         { to: "/news", label: "News" },
-        { to: "/soiltestingcentres", label: "Soil Testing Centers" },
-        { to: "/BestPractices", label: "Best Practices" },
-        { to: "/DiscussionPage", label: "Discussions" },
-        { to: "/discussion", label: "Discussion Forum" },
+        // { to: "/soiltestingcentres", label: "Soil Testing Centers" },
+        // { to: "/BestPractices", label: "Best Practices" },
+        // { to: "/DiscussionPage", label: "Discussions" },
+        // { to: "/discussion", label: "Discussion Forum" },
       ],
     },
   ];
@@ -183,9 +193,9 @@ key: "soil",
   return (
     <nav
       ref={navbarRef}
-      className="fixed top-0 left-0 w-full z-[9999] bg-white border-b border-gray-200 shadow-sm"
+      className="fixed top-0 left-0 z-[9999] w-full border-b border-emerald-950/10 bg-white/75 shadow-[0_4px_24px_rgba(15,45,30,0.05)] backdrop-blur-xl"
     >
-      <div className="h-16 max-w-[1200px] mx-auto flex items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={(e) => {
@@ -195,13 +205,13 @@ key: "soil",
             }
             closeAll();
           }}
-          className="flex-shrink-0 flex items-center outline-none"
+          className="flex flex-shrink-0 items-center rounded-lg px-2.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
         >
-          <img src={icon} alt="Krishi Logo" className="h-9 w-auto object-contain" />
+          <img src={icon} alt="Krishi Logo" className="h-7 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <div className="ml-4 hidden h-full items-center gap-0.5 lg:flex xl:ml-8 xl:gap-2">
           <NavLink to="/" end className={navLinkClass} onClick={closeAll}>
             Home
           </NavLink>
@@ -209,10 +219,12 @@ key: "soil",
             <div key={key} className="relative">
               <button
                 onClick={() => handleDropdownToggle(key)}
+                aria-expanded={openDropdown === key}
+                aria-haspopup="menu"
                 className={`${baseLink} ${
                   openDropdown === key || isParentActive(items.map(i => i.to).filter(t => t !== "__separator__"))
-                    ? `text-green-700 ${activeLinkStyle}`
-                    : "text-gray-600 hover:text-green-700"
+                    ? activeLinkStyle
+                    : inactiveLinkStyle
                 }`}
               >
                 {label}
@@ -223,8 +235,8 @@ key: "soil",
                 />
               </button>
               {openDropdown === key && (
-                <div className="absolute top-full left-0 mt-3 w-56 bg-white shadow-xl border border-gray-100 py-2 rounded-xl z-50">
-                  <div className="absolute -top-1.5 left-5 w-3 h-3 bg-white border-l border-t border-gray-100 rotate-45" />
+                <div className="absolute left-0 top-full z-50 mt-1 max-h-[70vh] w-64 overflow-y-auto rounded-xl border border-emerald-950/10 bg-white p-2 shadow-[0_18px_50px_rgba(15,45,30,0.18)]">
+                  <p className="px-4 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700/70">Explore {label}</p>
                   {items.map(({ to, label: itemLabel, separator }) => {
                     if (to === "__separator__" || separator) {
                       return <div key={"sep-" + Math.random()} className="border-t border-gray-100 my-1" />;
@@ -247,33 +259,33 @@ key: "soil",
               )}
             </div>
           ))}
-                                <NavLink to="/market" className={navLinkClass} onClick={closeAll}>
+                                {/* <NavLink to="/market" className={navLinkClass} onClick={closeAll}>
                                   Market
-                                </NavLink>
+                                </NavLink> */}
         </div>
 
-        <div className="hidden lg:flex items-center gap-4">
-          <div className="scale-90 origin-right">
-            <GoogleTranslate />
+        <div className="ml-auto hidden items-center gap-3 lg:flex">
+          <div className="rounded-lg bg-white/70 px-1 py-0.5">
+            {isDesktop && <GoogleTranslate />}
           </div>
           {isLoggedIn ? (
             <div className="flex items-center gap-3">
-              <Link to="/profile" className="text-[13px] font-semibold text-gray-600 hover:text-green-700 transition-colors" onClick={closeAll}>Profile</Link>
+              <Link to="/profile" className="px-2 py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-emerald-800" onClick={closeAll}>Profile</Link>
               <button onClick={() => { logout(); closeAll(); }}
-                className="text-[12px] font-semibold px-4 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all">
+                className="rounded-lg border border-emerald-900/20 px-4 py-2 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-50">
                 Logout
               </button>
             </div>
           ) : (
             <Link to="/login" onClick={closeAll}
-              className="text-[13px] font-bold px-6 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-all shadow-sm">
-              Login
+              className="rounded-lg bg-emerald-800 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-900">
+              Sign in <span aria-hidden="true" className="ml-1">↗</span>
             </Link>
           )}
         </div>
 
         <button onClick={() => setIsMenuOpen(!isMenuOpen)} type="button"
-          className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors" aria-label="Toggle menu">
+          className="ml-auto rounded-lg border border-emerald-900/20 p-2 text-emerald-900 transition-colors hover:bg-emerald-50 lg:hidden" aria-label="Toggle menu" aria-expanded={isMenuOpen}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
@@ -283,17 +295,19 @@ key: "soil",
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-100 shadow-lg max-h-[80vh] overflow-y-auto">
-          <div className="px-4 py-3 space-y-1">
+        <div className="max-h-[80vh] overflow-y-auto border-t border-emerald-950/10 bg-[#f7faf6] shadow-lg lg:hidden">
+          <div className="space-y-1 px-4 py-4">
+            <div className="px-3 pb-2 lg:hidden">{!isDesktop && <GoogleTranslate />}</div>
+            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700/70">Explore Krishi AI</p>
             <NavLink to="/" end onClick={closeAll}
-              className={({ isActive }) => `block px-3 py-2.5 rounded-lg text-[14px] font-semibold ${isActive ? "bg-green-50 text-green-700" : "text-gray-700 hover:bg-gray-50"}`}>
+              className={({ isActive }) => `block px-3 py-2.5 rounded-lg text-[15px] font-semibold ${isActive ? "bg-green-50 text-green-700" : "text-gray-700 hover:bg-gray-50"}`}>
               Home
             </NavLink>
 
             {allDropdowns.map(({ key, label, items }) => (
               <div key={key}>
-                <button onClick={() => handleDropdownToggle(key)}
-                  className={`flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[14px] font-semibold transition-colors ${
+                <button onClick={() => handleDropdownToggle(key)} aria-expanded={openDropdown === key}
+                  className={`flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-semibold transition-colors ${
                     isParentActive(items.map(i => i.to).filter(t => t !== "__separator__"))
                       ? "bg-green-50 text-green-700"
                       : "text-gray-700 hover:bg-gray-50"
@@ -309,7 +323,7 @@ key: "soil",
                       }
                       return (
                         <NavLink key={to} to={to} onClick={(e) => { handleProtectedNavigation(e, to, itemLabel); closeAll(); }}
-                          className={({ isActive }) => `block px-3 py-2 rounded-lg text-[13px] font-medium ${isActive ? "text-green-700 bg-green-50" : "text-gray-600 hover:bg-gray-50 hover:text-green-700"}`}>
+                          className={({ isActive }) => `block px-3 py-2 rounded-lg text-sm font-medium ${isActive ? "text-green-700 bg-green-50" : "text-gray-600 hover:bg-gray-50 hover:text-green-700"}`}>
                           {itemLabel}
                         </NavLink>
                       );
@@ -319,24 +333,23 @@ key: "soil",
               </div>
             ))}
 
-            <NavLink to="/market" onClick={closeAll}
-              className={({ isActive }) => `block px-3 py-2.5 rounded-lg text-[14px] font-semibold ${isActive ? "bg-green-50 text-green-700" : "text-gray-700 hover:bg-gray-50"}`}>
+            {/* <NavLink to="/market" onClick={closeAll}
+              className={({ isActive }) => `block px-3 py-2.5 rounded-lg text-[15px] font-semibold ${isActive ? "bg-green-50 text-green-700" : "text-gray-700 hover:bg-gray-50"}`}>
               Market
-            </NavLink>
+            </NavLink> */}
 
             <div className="pt-3 mt-3 border-t border-gray-100 space-y-2">
-              <div className="px-3"><GoogleTranslate /></div>
               {isLoggedIn ? (
                 <div className="flex gap-2 px-3">
                   <Link to="/profile" onClick={closeAll}
-                    className="flex-1 text-center py-2.5 text-[13px] font-semibold rounded-lg border border-green-600 text-green-700 hover:bg-green-50">Profile</Link>
+                    className="flex-1 text-center py-2.5 text-sm font-semibold rounded-lg border border-green-600 text-green-700 hover:bg-green-50">Profile</Link>
                   <button onClick={() => { logout(); closeAll(); }}
-                    className="flex-1 text-center py-2.5 text-[13px] font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700">Logout</button>
+                    className="flex-1 text-center py-2.5 text-sm font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700">Logout</button>
                 </div>
               ) : (
                 <div className="px-3 pb-2">
                   <Link to="/login" onClick={closeAll}
-                    className="block text-center py-2.5 text-[14px] font-bold rounded-lg bg-green-700 text-white hover:bg-green-800">Login</Link>
+                    className="block text-center py-2.5 text-[15px] font-bold rounded-lg bg-green-700 text-white hover:bg-green-800">Login</Link>
                 </div>
               )}
             </div>

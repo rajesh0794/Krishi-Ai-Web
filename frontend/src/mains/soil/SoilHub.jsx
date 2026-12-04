@@ -205,9 +205,6 @@ const SoilHub = () => {
 
         {/* Bottom Info */}
         <div className="mt-10 bg-gradient-to-br from-green-700 to-emerald-600 rounded-3xl p-8 sm:p-12 text-white text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles size={14} className="text-lime-300" /> Integrated platform
-          </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Modules work together seamlessly</h2>
           <p className="max-w-2xl mx-auto text-sm leading-relaxed text-emerald-50/80">
             Start with soil image analysis or manual test input, then feed those results into the health analyzer 

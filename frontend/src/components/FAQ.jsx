@@ -144,7 +144,7 @@ const FAQ = () => {
     <section className="py-12 bg-white font-poppins">
       <div className="max-w-2xl mx-auto px-5">
         <div className="text-center mb-8">
-          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2" style={{ fontFamily: 'Roboto, sans-serif' }}>Support</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2">Support</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">Frequently Asked Questions</h2>
           <div className="h-1 w-12 bg-green-600 mx-auto rounded-full" />
         </div>

@@ -22,7 +22,7 @@ const Showcase = () => {
     <section className="bg-white py-16 font-poppins">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2" style={{ fontFamily: 'Roboto, sans-serif' }}>AI Models</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2">AI Models</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-green-800 mb-3 tracking-tight">
             {editorData.title}
           </h2>

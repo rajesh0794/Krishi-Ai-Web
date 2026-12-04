@@ -14,7 +14,6 @@ import FAQ from '../components/FAQ';
 import AdvantagesDisadvantages from '../components/AdvDis'; 
 
 // External Libraries
-import { FaComment } from "react-icons/fa";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -37,14 +36,6 @@ export default function Home() {
     setShowLoginPrompt(true);
   };
 
-  const handleChatBotAuthentication = () => {
-    if (isLoggedIn) {
-      navigate('/chatbot');
-    } else {
-      openLoginPrompt('/chatbot');
-    }
-  };
-
   const handlePromptContinue = () => {
     setShowLoginPrompt(false);
     navigate('/login', { state: { from: protectedRedirectPath } });
@@ -55,7 +46,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-white font-poppins text-slate-900">
+    <div className="relative min-h-screen bg-white text-slate-900">
       <ToastContainer
         position="top-center"
         autoClose={4000}
@@ -147,7 +138,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2" style={{ fontFamily: 'Roboto, sans-serif' }}>Get Started</p>
+            <p className="text-xs font-semibold tracking-widest uppercase text-green-600 mb-2">Get Started</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-green-800 mb-3 tracking-tight">
               How It Works?
             </h2>
@@ -201,13 +192,6 @@ export default function Home() {
         <FAQ />
       </div>
 
-      {/* --- FLOATING CHATBOT BUTTON --- */}
-      <button 
-        onClick={handleChatBotAuthentication}
-        className="fixed bottom-8 right-8 p-5 bg-green-600 text-white rounded-full shadow-2xl hover:bg-green-700 transition-all duration-300 hover:scale-110 z-50 flex items-center justify-center"
-      >
-        <FaComment size={24} />
-      </button>
     </div>
   );
 }

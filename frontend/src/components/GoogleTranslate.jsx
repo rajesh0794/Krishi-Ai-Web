@@ -66,8 +66,8 @@ const GoogleTranslate = () => {
           border: 1px solid #d1d5db !important; 
           border-radius: 4px !important;
           padding: 4px 8px !important;
-          font-family: 'Roboto', sans-serif !important;
-          font-size: 13px !important;
+          font-family: 'Mona Sans', sans-serif !important;
+          font-size: 14px !important;
           font-weight: 600 !important;
           outline: none !important;
           cursor: pointer !important;

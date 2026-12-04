@@ -1,6 +1,6 @@
+import CropPageHero from '../crop/CropPageHero';
 import React, { useEffect, useState } from 'react';
-import { Search, Sparkles, MapPin, Droplets, Wind, Thermometer, Sunrise, Sunset, Gauge, AlertTriangle } from 'lucide-react';
-import bgHero from "../../assets/bgHero.png";
+import { Search, MapPin, Droplets, Wind, Thermometer, Sunrise, Sunset, Gauge, AlertTriangle } from 'lucide-react';
 
 const API_KEY = 'af0348ed3ad216d028627277b50db13f';
 
@@ -89,26 +89,11 @@ export default function Climate() {
 
   return (
     <div className="w-full min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Sparkles size={14} className="text-lime-300" /> Weather & climate intelligence
-            </div>
-            <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Climate & Weather
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
-              Real-time weather data, forecasts, and air quality information for your farming region.
-            </p>
-          </div>
-        </div>
-      </section>
+      <CropPageHero label="Weather and climate" title="Plan around your local weather." description="Search for a location to explore current conditions, forecasts and air quality." />
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20">
         <div className="-mt-7">
-          <div className="bg-white border border-slate-200 rounded-3xl shadow-2xl shadow-emerald-950/10 p-6 sm:p-10">
+          <div className="bg-white border border-emerald-900/10 rounded-3xl shadow-xl shadow-emerald-950/5 p-6 sm:p-10">
             
             {/* Search */}
             <div className="relative mb-6">

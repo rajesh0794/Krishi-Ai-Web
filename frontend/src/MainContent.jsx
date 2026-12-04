@@ -68,8 +68,8 @@ import DiseaseHub from './components/models/DiseaseHub';
 import PlantIdentification from './components/models/PlantIdentification';
 import DiseaseDetection from './components/models/DiseaseDetection';
 import DiseaseSeverity from './components/models/DiseaseSeverity';
-import TreatmentRecommendation from './components/models/TreatmentRecommendation';
-import DiseasePrevention from './components/models/DiseasePrevention';
+// import TreatmentRecommendation from './components/models/TreatmentRecommendation';
+// import DiseasePrevention from './components/models/DiseasePrevention';
 import DiseaseChatbot from './components/models/DiseaseChatbot';
 import { DiseaseProvider } from './context/DiseaseContext';
 
@@ -77,6 +77,7 @@ import { DiseaseProvider } from './context/DiseaseContext';
 // import NurseryHub from './components/models/NurseryHub';
 import CropHub from './components/models/CropDashboard';
 import FarmTwin from './mains/farm/FarmTwin';
+import IrrigationPlanner from './mains/irrigation/IrrigationPlanner';
 // import { NurseryProvider } from './context/NurseryContext';
 // Nursery Marketplace (new premium UI)
 // import NurseryMarketplace from './components/nursery/NurseryMarketplace';
@@ -129,6 +130,7 @@ const MainContent = () => {
                 <Route path="/crop" element={<Navigate to="/crop_recommendation" replace />} />
                 <Route path="/crop_recommendation" element={<ProtectedRoute><Crop /></ProtectedRoute>} />
                 <Route path="/farm-twin" element={<FarmTwin />} />
+                <Route path="/irrigation-planner" element={<IrrigationPlanner />} />
                 {/* <Route path="/water-management" element={<ProtectedRoute><WaterManagement /></ProtectedRoute>} /> */}
                 {/* Soil Hub */}
                 <Route path="/soil" element={<ProtectedRoute><SoilHub /></ProtectedRoute>} />
@@ -143,8 +145,8 @@ const MainContent = () => {
                 <Route path="/disease/identify" element={<ProtectedRoute><DiseaseProvider><PlantIdentification /></DiseaseProvider></ProtectedRoute>} />
                 <Route path="/disease/detect" element={<ProtectedRoute><DiseaseProvider><DiseaseDetection /></DiseaseProvider></ProtectedRoute>} />
                 <Route path="/disease/severity" element={<ProtectedRoute><DiseaseProvider><DiseaseSeverity /></DiseaseProvider></ProtectedRoute>} />
-                <Route path="/disease/treatment" element={<ProtectedRoute><DiseaseProvider><TreatmentRecommendation /></DiseaseProvider></ProtectedRoute>} />
-                <Route path="/disease/prevention" element={<ProtectedRoute><DiseaseProvider><DiseasePrevention /></DiseaseProvider></ProtectedRoute>} />
+                {/* <Route path="/disease/treatment" element={<ProtectedRoute><DiseaseProvider><TreatmentRecommendation /></DiseaseProvider></ProtectedRoute>} /> */}
+                {/* <Route path="/disease/prevention" element={<ProtectedRoute><DiseaseProvider><DiseasePrevention /></DiseaseProvider></ProtectedRoute>} /> */}
                 <Route path="/disease/chatbot" element={<ProtectedRoute><DiseaseProvider><DiseaseChatbot /></DiseaseProvider></ProtectedRoute>} />
 {/* Nursery Marketplace */}
                 {/* <Route path="/nursery" element={<ProtectedRoute><NurseryProvider><NurseryHub /></NurseryProvider></ProtectedRoute>} /> */}
@@ -171,7 +173,8 @@ const MainContent = () => {
                 <Route path="/article" element={<Article />} />
                 {/* <Route path="/soiltestingcentres" element={<SoilTestingCentres />} /> */}
                 {/* <Route path="/TaskReminder" element={<ProtectedRoute><TaskReminder /></ProtectedRoute>} /> */}
-                <Route path="/GeminiChat" element={<ProtectedRoute><GeminiChat /></ProtectedRoute>} />
+                <Route path="/GeminiChat" element={<Navigate to="/Krishiai_chat" replace />} />
+                <Route path="/Krishiai_chat" element={<ProtectedRoute><GeminiChat /></ProtectedRoute>} />
                 {/* <Route path="/PlantTaskReminder" element={<ProtectedRoute><PlantTaskReminder /></ProtectedRoute>} /> */}
                 <Route path="/npk-calculator" element={<ProtectedRoute><NPKCalculator /></ProtectedRoute>} />
                 <Route path="/govt-schemes" element={<ProtectedRoute><GovtSchemes /></ProtectedRoute>} />

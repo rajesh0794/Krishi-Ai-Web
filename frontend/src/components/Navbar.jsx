@@ -44,7 +44,7 @@ const Navbar = () => {
   const protectedPaths = new Set([
     '/chatbot', '/crop_recommendation', '/crop-rotation-recommendation', '/crop_Rotation_AI',
     '/crop-identification', '/water-management', '/soil',
-    '/disease', '/TaskReminder', '/GeminiChat',
+    '/disease', '/TaskReminder', '/Krishiai_chat',
     '/PlantTaskReminder', '/Climate', '/nursery', '/nursery/search', '/nursery/orders',
     '/nursery/inventory', '/nursery/dashboard', '/nursery/profile',
   ]);
@@ -105,9 +105,10 @@ const Navbar = () => {
     {
       key: "farm",
       label: "Farm",
-      paths: ["/farm-twin"],
+      paths: ["/farm-twin", "/irrigation-planner"],
       items: [
         { to: "/farm-twin", label: "Digital Farm Twin & Plantation" },
+        { to: "/irrigation-planner", label: "Irrigation Planner" },
       ],
     },
     {
@@ -146,8 +147,8 @@ key: "soil",
         { to: "/disease/identify", label: "Plant Identification" },
         { to: "/disease/detect", label: "Disease Detection" },
         { to: "/disease/severity", label: "Severity Assessment" },
-        { to: "/disease/treatment", label: "Treatment" },
-        { to: "/disease/prevention", label: "Prevention Guide" },
+        // { to: "/disease/treatment", label: "Treatment" },
+        // { to: "/disease/prevention", label: "Prevention Guide" },
         { to: "/disease/chatbot", label: "AI Plant Doctor" },
       ],
     },
@@ -169,11 +170,11 @@ key: "soil",
     {
       key: "tools",
       label: "Tools",
-      paths: ["/PlantTask", "/TaskReminder", "/GeminiChat", "/water-management", "/npk-calculator", "/govt-schemes", "/farmer-benefits"],
+      paths: ["/PlantTask", "/TaskReminder", "/Krishiai_chat", "/water-management", "/npk-calculator", "/govt-schemes", "/farmer-benefits"],
       items: [
         // { to: "/PlantTaskReminder", label: "Plant Task Reminder" },
         // { to: "/TaskReminder", label: "Task Reminder" },
-        { to: "/GeminiChat", label: "Gemini Chat" },
+        { to: "/Krishiai_chat", label: "Krishi AI Chat" },
         // { to: "/water-management", label: "Water Management" },
         { to: "/npk-calculator", label: "NPK Calculator" },
         { to: "/govt-schemes", label: "Govt Schemes" },

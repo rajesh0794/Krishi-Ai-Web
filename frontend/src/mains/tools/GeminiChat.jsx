@@ -1,7 +1,6 @@
+import CropPageHero from '../crop/CropPageHero';
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Send, Trash2, Bot, Sparkles, ArrowLeft, Loader2 } from 'lucide-react';
-import bgHero from "../../assets/bgHero.png";
+import { Send, Trash2, Bot, Loader2 } from 'lucide-react';
 
 const SUGGESTIONS = [
   { text: "Recommend best crops for this season", icon: "🌱" },
@@ -11,7 +10,6 @@ const SUGGESTIONS = [
 ];
 
 const GeminiChat = () => {
-  const navigate = useNavigate();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState(() => {
     try { return JSON.parse(localStorage.getItem('geminiChat')) || []; }
@@ -60,29 +58,11 @@ const GeminiChat = () => {
 
   return (
     <div className="w-full min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
-        <div className="mx-auto max-w-7xl">
-          <button onClick={() => navigate(-1)} className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 hover:text-white transition-colors">
-            <ArrowLeft size={16} /> Back
-          </button>
-          <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Sparkles size={14} className="text-lime-300" /> AI farming assistant
-            </div>
-            <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Krishi AI Chat
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
-              Ask any farming-related question — crop recommendations, soil management, pest control, and more.
-            </p>
-          </div>
-        </div>
-      </section>
+      <CropPageHero label="AI farming assistant" title="Ask your farming questions." description="Explore questions about crops, soil management, and plant health." />
 
       <main className="relative z-10 mx-auto max-w-4xl px-4 pb-16 sm:px-6 sm:pb-20">
         <div className="-mt-7">
-          <div className="bg-white border border-slate-200 rounded-3xl shadow-2xl shadow-emerald-950/10 overflow-hidden">
+          <div className="bg-white border border-emerald-900/10 rounded-3xl shadow-xl shadow-emerald-950/5 overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-xl bg-green-50">

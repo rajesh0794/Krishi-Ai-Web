@@ -16,7 +16,7 @@ function Controls() {
   }, [camera, gl]);
   return null;
 }
-function Scene({ layout, terrain }) {
+function Scene({ layout, terrain, irrigation }) {
   const { points } = layout.projection, { bounds } = layout;
   const width = Math.max(bounds.maxX - bounds.minX, 1), depth = Math.max(bounds.maxY - bounds.minY, 1);
   const size = Math.max(width, depth), scale = 8 / size;
@@ -44,21 +44,35 @@ function Scene({ layout, terrain }) {
     geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
     geometry.setIndex(indices); geometry.computeVertexNormals(); return geometry;
   }, [layout, terrain]);
+  const irrigationLines = useMemo(() => {
+    if (!irrigation?.lines?.length) return null;
+    const vertices = [];
+    irrigation.lines.forEach(([a, b]) => {
+      const [ax, az] = scaled(a), [bx, bz] = scaled(b);
+      vertices.push(ax, 0.08, az, bx, 0.08, bz);
+    });
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
+    return geometry;
+  }, [layout, irrigation]);
   useEffect(() => () => shape.dispose(), [shape]);
   useEffect(() => () => terrainGeometry?.dispose(), [terrainGeometry]);
+  useEffect(() => () => irrigationLines?.dispose(), [irrigationLines]);
   // Terrain is coarse and spans the bounding rectangle; the flat field and trees
   // are a separate planning diagram so their height is not mistaken for measured ground.
   return <>
     <ambientLight intensity={1.6} /><directionalLight position={[6, 12, 8]} intensity={2} />
     <mesh geometry={shape} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}><meshStandardMaterial color="#477b45" side={DoubleSide} /></mesh>
-    {layout.plants.slice(0, 1000).map((p, i) => { const [x, z] = scaled(p); return <mesh key={i} position={[x, 0.12, z]}><sphereGeometry args={[0.06, 6, 5]} /><meshStandardMaterial color="#a3e56c" /></mesh>; })}
+    {irrigationLines && <lineSegments geometry={irrigationLines}><lineBasicMaterial color={irrigation.method === 'furrow' ? '#dfb276' : '#48b7e8'} /></lineSegments>}
+    {layout.plants.slice(0, 1000).map((p, i) => { const [x, z] = scaled(p); return <mesh key={i} position={[x, 0.12, z]}><sphereGeometry args={[0.06, 6, 5]} /><meshStandardMaterial color={irrigation ? '#68cffa' : '#a3e56c'} /></mesh>; })}
+    {irrigation && ['sprinkler', 'basin'].includes(irrigation.method) && layout.plants.slice(0, 200).map((p, i) => { const [x, z] = scaled(p), radius = irrigation.radius * scale; return <mesh key={`ring-${i}`} position={[x, 0.06, z]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[Math.max(0, radius - 0.018), radius, 32]} /><meshBasicMaterial color="#70cdf1" side={DoubleSide} transparent opacity={0.65} /></mesh>; })}
     {terrainGeometry && <mesh geometry={terrainGeometry} position={[0, -1.8, 0]}><meshStandardMaterial color="#a78962" side={DoubleSide} wireframe /></mesh>}
     <gridHelper args={[10, 10, '#c4d6c1', '#e5ece2']} position={[0, -0.02, 0]} />
     <Controls />
   </>;
 }
-export default function FarmPreview({ layout, terrain }) {
+export default function FarmPreview({ layout, terrain, irrigation }) {
   const supported = useMemo(() => { try { const canvas = document.createElement('canvas'); return !!(canvas.getContext('webgl2') || canvas.getContext('webgl')); } catch { return false; } }, []);
   if (!supported) return <div className="grid h-80 place-items-center rounded-2xl bg-slate-100 p-6 text-center text-sm text-slate-600">3D preview is unavailable in this browser. Your map and exports still work.</div>;
-  return <div className="h-80 overflow-hidden rounded-2xl bg-[#edf4ec]"><Canvas camera={{ position: [8, 9, 10], fov: 42, near: 0.1, far: 1000 }}><Scene layout={layout} terrain={terrain} /></Canvas></div>;
+  return <div className="h-80 overflow-hidden rounded-2xl bg-[#edf4ec]"><Canvas camera={{ position: [8, 9, 10], fov: 42, near: 0.1, far: 1000 }}><Scene layout={layout} terrain={terrain} irrigation={irrigation} /></Canvas></div>;
 }

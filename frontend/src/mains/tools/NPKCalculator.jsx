@@ -1,6 +1,6 @@
+import CropPageHero from '../crop/CropPageHero';
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Calculator, Leaf, Droplets, Beaker, ArrowLeft, Sparkles, Loader2, AlertCircle, CheckCircle2, Sun, TestTube } from 'lucide-react';
+import { Calculator, Leaf, Droplets, Beaker, Loader2, AlertCircle, CheckCircle2, Sun, TestTube } from 'lucide-react';
 
 const CROPS = [
   'Rice', 'Wheat', 'Maize', 'Cotton', 'Sugarcane', 'Tomato', 'Potato', 'Onion',
@@ -26,7 +26,6 @@ const CROP_NPK_REQUIREMENTS = {
 };
 
 const NPKCalculator = () => {
-  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({
     crop: '', area: '', area_unit: 'acre',
@@ -48,6 +47,7 @@ const NPKCalculator = () => {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    setResult(null);
     setError(null);
   };
 
@@ -83,6 +83,7 @@ const NPKCalculator = () => {
       
       setTimeout(() => {
         setResult({
+          isEstimate: true,
           required_npk: { nitrogen: Math.round(req.N * areaHa), phosphorus: Math.round(req.P * areaHa), potassium: Math.round(req.K * areaHa) },
           deficit: {
             nitrogen: Math.round(req.N * areaHa) - currentN,
@@ -105,36 +106,26 @@ const NPKCalculator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 pt-20 font-sans">
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <button onClick={() => navigate(-1)} className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white/80 backdrop-blur-sm hover:bg-white/20 transition-all">
-          <ArrowLeft size={16} /> Back
-        </button>
-
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400/20 to-teal-400/20 border border-emerald-400/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300 mb-4">
-            <Sparkles size={14} /> Nutrient Calculator
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white">NPK Fertilizer Calculator</h1>
-          <p className="mt-3 text-emerald-200/70 max-w-xl mx-auto">Calculate exact N-P-K requirements based on your crop and soil test results</p>
-        </div>
-
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
+      <CropPageHero label="Nutrient calculator" title="Explore your crop nutrient needs." description="Enter your crop, field area and soil test readings to calculate an indicative NPK estimate." />
+      <main className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-8">
         {/* Steps indicator */}
-        <div className="flex items-center justify-center gap-4 mb-10">
+        <div className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-4">
           {[1, 2, 3].map(s => (
             <div key={s} className="flex items-center gap-2">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${step >= s ? 'bg-emerald-400 text-emerald-900' : 'bg-white/10 text-white/40'}`}>{s}</div>
-              <span className={`text-xs font-medium ${step >= s ? 'text-emerald-300' : 'text-white/30'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${(result ? 3 : step) >= s ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-500'}`}>{s}</div>
+              <span className={`text-xs font-medium ${(result ? 3 : step) >= s ? 'text-emerald-800' : 'text-slate-400'}`}>
                 {s === 1 ? 'Crop & Area' : s === 2 ? 'Soil NPK' : 'Results'}
               </span>
-              {s < 3 && <div className={`w-12 h-0.5 ${step > s ? 'bg-emerald-400' : 'bg-white/10'}`} />}
+              {s < 3 && <div className={`h-0.5 w-4 sm:w-12 ${(result ? 3 : step) > s ? 'bg-emerald-600' : 'bg-slate-200'}`} />}
             </div>
           ))}
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Left Panel */}
-          <div className="rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8">
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
             {step === 1 && (
               <div className="space-y-5">
                 <div className="flex items-center gap-3 mb-6">
@@ -142,31 +133,31 @@ const NPKCalculator = () => {
                     <Sun className="text-emerald-400" size={22} />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-white">Crop & Field Details</h2>
-                    <p className="text-sm text-white/50">Step 1 of 2</p>
+                    <h2 className="text-lg font-bold text-slate-900">Crop & Field Details</h2>
+                    <p className="text-sm text-slate-500">Step 1 of 2</p>
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">Select Crop</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Select Crop</label>
                   <select name="crop" value={form.crop} onChange={handleChange}
-                    className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 appearance-none cursor-pointer">
-                    <option value="" className="bg-slate-800">Choose your crop...</option>
-                    {CROPS.map(c => <option key={c} value={c} className="bg-slate-800">{c}</option>)}
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 appearance-none cursor-pointer">
+                    <option value="" className="bg-white text-slate-900">Choose your crop...</option>
+                    {CROPS.map(c => <option key={c} value={c} className="bg-white text-slate-900">{c}</option>)}
                   </select>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">Field Area</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Field Area</label>
                     <input type="number" name="area" value={form.area} onChange={handleChange} min="0" step="0.1"
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-white/30"
+                      className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-slate-400"
                       placeholder="e.g. 2.5" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">Unit</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Unit</label>
                     <select name="area_unit" value={form.area_unit} onChange={handleChange}
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 appearance-none cursor-pointer">
-                      <option value="acre" className="bg-slate-800">Acres</option>
-                      <option value="hectare" className="bg-slate-800">Hectares</option>
+                      className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 appearance-none cursor-pointer">
+                      <option value="acre" className="bg-white text-slate-900">Acres</option>
+                      <option value="hectare" className="bg-white text-slate-900">Hectares</option>
                     </select>
                   </div>
                 </div>
@@ -184,34 +175,34 @@ const NPKCalculator = () => {
                     <TestTube className="text-blue-400" size={22} />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-white">Soil Nutrient Levels</h2>
-                    <p className="text-sm text-white/50">Step 2 of 2</p>
+                    <h2 className="text-lg font-bold text-slate-900">Soil Nutrient Levels</h2>
+                    <p className="text-sm text-slate-500">Step 2 of 2</p>
                   </div>
                 </div>
-                <p className="text-sm text-white/60">Enter current soil NPK values from your soil test report (optional).</p>
-                <div className="grid grid-cols-3 gap-4">
+                <p className="text-sm text-slate-600">Enter current soil NPK values from your soil test report (optional).</p>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {[
-                    { key: 'nitrogen', label: 'Nitrogen (N)', icon: Beaker, color: 'text-blue-400', border: 'focus:border-blue-400 focus:ring-blue-400/30' },
-                    { key: 'phosphorus', label: 'Phosphorus (P)', icon: Droplets, color: 'text-red-400', border: 'focus:border-red-400 focus:ring-red-400/30' },
-                    { key: 'potassium', label: 'Potassium (K)', icon: Leaf, color: 'text-amber-400', border: 'focus:border-amber-400 focus:ring-amber-400/30' },
+                    { key: 'nitrogen', label: 'Nitrogen (N)', icon: Beaker, color: 'text-blue-700', border: 'focus:border-blue-400 focus:ring-blue-400/30' },
+                    { key: 'phosphorus', label: 'Phosphorus (P)', icon: Droplets, color: 'text-red-700', border: 'focus:border-red-400 focus:ring-red-400/30' },
+                    { key: 'potassium', label: 'Potassium (K)', icon: Leaf, color: 'text-amber-700', border: 'focus:border-amber-400 focus:ring-amber-400/30' },
                   ].map(({ key, label, icon: Icon, color, border }) => (
                     <div key={key}>
                       <label className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider ${color} mb-2`}><Icon size={14} /> {label}</label>
                       <input type="number" name={key} value={form[key]} onChange={handleChange}
-                        className={`w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none ${border} placeholder:text-white/30`}
+                        className={`w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none ${border} placeholder:text-slate-400`}
                         placeholder="0" />
                     </div>
                   ))}
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">Target Yield (optional)</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Target Yield (optional)</label>
                   <input type="number" name="target_yield" value={form.target_yield} onChange={handleChange}
-                    className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-white/30"
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-slate-400"
                     placeholder="e.g. 5 tons/hectare" />
                 </div>
-                {error && (<div className="p-4 bg-red-500/20 border border-red-500/30 text-red-300 text-sm rounded-xl flex items-start gap-2"><AlertCircle size={16} className="mt-0.5 shrink-0" /> {error}</div>)}
+                {error && (<div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl flex items-start gap-2"><AlertCircle size={16} className="mt-0.5 shrink-0" /> {error}</div>)}
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(1)} className="flex-1 rounded-xl bg-white/10 px-5 py-4 text-sm font-bold text-white hover:bg-white/20 transition-all">← Back</button>
+                  <button onClick={() => setStep(1)} className="flex-1 rounded-xl bg-slate-100 px-5 py-4 text-sm font-bold text-slate-700 hover:bg-slate-200 transition-all">← Back</button>
                   <button onClick={handleCalculate} disabled={isLoading}
                     className="flex-[2] rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 transition-all disabled:opacity-40">
                     {isLoading ? <><Loader2 size={18} className="animate-spin inline mr-2" /> Calculating...</> : <><Calculator size={18} className="inline mr-2" /> Calculate NPK</>}
@@ -222,13 +213,14 @@ const NPKCalculator = () => {
           </div>
 
           {/* Right Panel - Results */}
-          <div className="rounded-2xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-slate-800 border border-white/10 p-6 sm:p-8">
+          <div className="rounded-2xl bg-gradient-to-br from-emerald-800 via-emerald-900 to-emerald-950 border border-emerald-800 p-6 sm:p-8">
             {result ? (
               <div className="space-y-5">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={18} className="text-emerald-400" />
-                  <span className="text-sm font-bold text-emerald-300">Calculation Complete</span>
+                  <span className="text-sm font-bold text-emerald-200">{result.isEstimate ? 'Illustrative estimate' : 'Calculation complete'}</span>
                 </div>
+                {result.isEstimate && <p className="rounded-xl bg-amber-100/10 p-3 text-xs leading-relaxed text-amber-100">The service was unavailable, so this uses example crop values. It is not a fertilizer prescription. Confirm results and units with a local agronomist and a current soil test.</p>}
                 <div className="rounded-xl bg-white/5 border border-white/10 p-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">Required Nutrients for {form.crop}</h3>
                   <div className="grid grid-cols-3 gap-4 text-center">
@@ -296,7 +288,8 @@ const NPKCalculator = () => {
             )}
           </div>
         </div>
-      </div>
+        </div>
+      </main>
     </div>
   );
 };

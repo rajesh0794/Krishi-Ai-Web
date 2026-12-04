@@ -2,14 +2,12 @@ import React from 'react';
 import bgHero from '../../assets/bgHero.png';
 import '../../styles/CropDashboard.css';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bug, Activity, Pill, Shield, Bot, FileText, BarChart3, Leaf, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Search, Bug, Activity, Bot, FileText, BarChart3, Leaf, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const modules = [
   { path: '/disease/identify', icon: Search, label: 'Plant Detection', desc: 'Identify plant species, detect diseases, and get remedies from photos', color: 'from-emerald-500 to-emerald-600', shadow: 'shadow-emerald-100' },
   { path: '/disease/detect', icon: Bug, label: 'Disease Detection', desc: 'Detect and classify plant diseases with AI', color: 'from-red-500 to-red-600', shadow: 'shadow-red-100' },
   { path: '/disease/severity', icon: Activity, label: 'Severity Assessment', desc: 'Assess disease severity and affected area percentage', color: 'from-orange-500 to-orange-600', shadow: 'shadow-orange-100' },
-  { path: '/disease/treatment', icon: Pill, label: 'Treatment', desc: 'Get chemical and organic treatment recommendations', color: 'from-blue-500 to-blue-600', shadow: 'shadow-blue-100' },
-  { path: '/disease/prevention', icon: Shield, label: 'Prevention Guide', desc: 'Learn prevention methods and best practices', color: 'from-teal-500 to-teal-600', shadow: 'shadow-teal-100' },
   { path: '/disease/chatbot', icon: Bot, label: 'AI Plant Doctor', desc: 'Chat with AI assistant about plant health', color: 'from-purple-500 to-purple-600', shadow: 'shadow-purple-100' },
   { path: '/disease/history', icon: FileText, label: 'Disease Report', desc: 'Download comprehensive PDF reports', color: 'from-indigo-500 to-indigo-600', shadow: 'shadow-indigo-100' },
   { path: '/disease/history', icon: BarChart3, label: 'History', desc: 'View disease history and analytics dashboard', color: 'from-cyan-500 to-cyan-600', shadow: 'shadow-cyan-100' },
@@ -19,8 +17,6 @@ const cardStyles = [
   ['from-emerald-600 to-emerald-700', 'bg-emerald-50 text-emerald-600', ['Plant identification', 'Photo analysis', 'Health insights']],
   ['from-red-600 to-red-700', 'bg-red-50 text-red-600', ['Image analysis', 'Disease identification', 'Crop selection']],
   ['from-amber-600 to-amber-700', 'bg-amber-50 text-amber-600', ['Affected area', 'Severity assessment', 'Visual analysis']],
-  ['from-blue-600 to-blue-700', 'bg-blue-50 text-blue-600', ['Treatment options', 'Crop-specific guidance', 'Care recommendations']],
-  ['from-teal-600 to-teal-700', 'bg-teal-50 text-teal-600', ['Preventive practices', 'Crop protection', 'Disease guidance']],
   ['from-purple-600 to-purple-700', 'bg-purple-50 text-purple-600', ['Plant health questions', 'Treatment guidance', 'Prevention advice']],
   ['from-indigo-600 to-indigo-700', 'bg-indigo-50 text-indigo-600', ['Disease reports']],
   ['from-cyan-600 to-cyan-700', 'bg-cyan-50 text-cyan-600', ['Disease history']],

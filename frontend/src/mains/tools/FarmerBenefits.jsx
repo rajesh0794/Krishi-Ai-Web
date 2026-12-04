@@ -1,6 +1,6 @@
+import CropPageHero from '../crop/CropPageHero';
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Heart, Search, ArrowLeft, Sparkles, Loader2, AlertCircle, User, MapPin, DollarSign, CheckCircle2, XCircle, HelpCircle } from 'lucide-react';
+import { Heart, Search, Loader2, AlertCircle, User, MapPin, DollarSign, CheckCircle2, XCircle, HelpCircle } from 'lucide-react';
 
 const INDIAN_STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
@@ -59,7 +59,6 @@ const DEMO_PROGRAMS = [
 ];
 
 const FarmerBenefits = () => {
-  const navigate = useNavigate();
   const [programs, setPrograms] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -127,25 +126,15 @@ const FarmerBenefits = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 pt-20 font-sans">
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <button onClick={() => navigate(-1)} className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white/80 backdrop-blur-sm hover:bg-white/20 transition-all">
-          <ArrowLeft size={16} /> Back
-        </button>
-
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400/20 to-teal-400/20 border border-emerald-400/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300 mb-4">
-            <Sparkles size={14} /> Farmer Welfare
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white">Farmer Benefit Programs</h1>
-          <p className="mt-3 text-emerald-200/70 max-w-xl mx-auto">Check eligibility for PM-KISAN, PM-JAY, Rythu Bharosa, and more welfare schemes</p>
-        </div>
-
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
+      <CropPageHero label="Farmer benefits" title="Explore programs for farmers." description="Browse benefit programs and check the available eligibility information." />
+      <main className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-8">
         <div className="relative max-w-md mx-auto mb-10">
-          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
+          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
           <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
             placeholder="Search benefit programs..."
-            className="w-full rounded-xl bg-white/10 border border-white/20 pl-11 pr-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-white/30" />
+            className="w-full rounded-xl bg-slate-50 border border-slate-200 pl-11 pr-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-slate-400" />
         </div>
 
         {isLoading && (<div className="flex items-center justify-center py-20"><Loader2 size={36} className="animate-spin text-emerald-400" /></div>)}
@@ -154,17 +143,17 @@ const FarmerBenefits = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPrograms.length === 0 ? (
               <div className="col-span-full text-center py-20">
-                <Heart size={48} className="mx-auto mb-4 text-white/20" />
-                <p className="text-white/60 font-medium">No programs found.</p>
+                <Heart size={48} className="mx-auto mb-4 text-slate-300" />
+                <p className="text-slate-600 font-medium">No programs found.</p>
               </div>
             ) : (
               filteredPrograms.map((program, idx) => (
-                <div key={idx} className="group relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/10">
+                <div key={idx} className="group relative rounded-2xl bg-white border border-slate-200 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/10">
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-t-2xl" />
-                  <h3 className="text-base font-extrabold text-white mb-2 leading-snug">{program.name}</h3>
-                  <p className="text-sm text-white/60 leading-relaxed mb-4">{program.description}</p>
+                  <h3 className="text-base font-extrabold text-slate-900 mb-2 leading-snug">{program.name}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{program.description}</p>
                   {program.benefit_amount && (
-                    <p className="text-sm font-bold text-emerald-400 mb-4 flex items-center gap-1">
+                    <p className="text-sm font-bold text-emerald-700 mb-4 flex items-center gap-1">
                       <DollarSign size={14} /> {program.benefit_amount}
                     </p>
                   )}
@@ -178,48 +167,49 @@ const FarmerBenefits = () => {
           </div>
         )}
 
+        </div>
         {/* Eligibility Form Modal */}
         {showEligibilityForm !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setShowEligibilityForm(null)}>
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 border border-white/10 shadow-2xl" onClick={e => e.stopPropagation()}>
-              <h2 className="text-xl font-extrabold text-white mb-2">Check Eligibility</h2>
-              <p className="text-sm text-white/50 mb-6">Fill in your details to check eligibility for this program.</p>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-emerald-950/55 p-4" onClick={() => setShowEligibilityForm(null)}>
+            <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl border border-emerald-100 bg-white p-6 shadow-2xl sm:p-8" onClick={e => e.stopPropagation()}>
+              <h2 className="text-xl font-extrabold text-slate-900 mb-2">Check Eligibility</h2>
+              <p className="text-sm text-slate-500 mb-6">Fill in your details to check eligibility for this program.</p>
               <div className="space-y-4">
                 <div>
-                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-400 mb-1"><MapPin size={14} /> State</label>
+                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-700 mb-1"><MapPin size={14} /> State</label>
                   <select value={eligibilityInput.state} onChange={(e) => setEligibilityInput({...eligibilityInput, state: e.target.value})}
-                    className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 appearance-none cursor-pointer">
-                    <option value="" className="bg-slate-800">Select state...</option>
-                    {INDIAN_STATES.map(s => <option key={s} value={s} className="bg-slate-800">{s}</option>)}
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 appearance-none cursor-pointer">
+                    <option value="" className="bg-white text-slate-900">Select state...</option>
+                    {INDIAN_STATES.map(s => <option key={s} value={s} className="bg-white text-slate-900">{s}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-400 mb-1"><User size={14} /> Farmer Category</label>
+                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-700 mb-1"><User size={14} /> Farmer Category</label>
                   <select value={eligibilityInput.category} onChange={(e) => setEligibilityInput({...eligibilityInput, category: e.target.value})}
-                    className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 appearance-none cursor-pointer">
-                    <option value="" className="bg-slate-800">Select category...</option>
-                    {FARMER_CATEGORIES.map(c => <option key={c} value={c} className="bg-slate-800">{c}</option>)}
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 appearance-none cursor-pointer">
+                    <option value="" className="bg-white text-slate-900">Select category...</option>
+                    {FARMER_CATEGORIES.map(c => <option key={c} value={c} className="bg-white text-slate-900">{c}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-400 mb-1"><MapPin size={14} /> Land Size (acres)</label>
+                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-700 mb-1"><MapPin size={14} /> Land Size (acres)</label>
                   <input type="number" value={eligibilityInput.land_size} onChange={(e) => setEligibilityInput({...eligibilityInput, land_size: e.target.value})}
-                    min="0" step="0.1" className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 placeholder:text-white/30" placeholder="e.g. 2.5" />
+                    min="0" step="0.1" className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 placeholder:text-slate-400" placeholder="e.g. 2.5" />
                 </div>
                 <div>
-                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-400 mb-1"><DollarSign size={14} /> Annual Income</label>
+                  <label className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.1em] text-emerald-700 mb-1"><DollarSign size={14} /> Annual Income</label>
                   <input type="number" value={eligibilityInput.income} onChange={(e) => setEligibilityInput({...eligibilityInput, income: e.target.value})}
-                    min="0" className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 placeholder:text-white/30" placeholder="e.g. 50000" />
+                    min="0" className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 placeholder:text-slate-400" placeholder="e.g. 50000" />
                 </div>
                 <button onClick={() => handleCheckEligibility(showEligibilityForm)} disabled={isChecking}
                   className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 transition-all disabled:opacity-60">
                   {isChecking ? <><Loader2 size={16} className="animate-spin inline mr-2" />Checking...</> : 'Check Eligibility'}
                 </button>
-                {eligibilityError && (<div className="p-3 bg-red-500/20 border border-red-500/30 text-red-300 text-sm rounded-xl flex items-start gap-2"><AlertCircle size={14} className="mt-0.5 shrink-0" /> {eligibilityError}</div>)}
+                {eligibilityError && (<div className="p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl flex items-start gap-2"><AlertCircle size={14} className="mt-0.5 shrink-0" /> {eligibilityError}</div>)}
                 {eligibilityResult && (
                   <div className="space-y-2">
                     {eligibilityResult.results?.map((r, i) => (
-                      <div key={i} className={`p-4 rounded-xl border text-sm ${r.status === 'eligible' ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300' : 'bg-red-500/20 border-red-500/30 text-red-300'}`}>
+                      <div key={i} className={`p-4 rounded-xl border text-sm ${r.status === 'eligible' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-700'}`}>
                         <div className="flex items-center gap-2 mb-1">
                           {r.status === 'eligible' ? <CheckCircle2 size={16} className="text-emerald-400" /> : <XCircle size={16} className="text-red-400" />}
                           <p className="font-bold">{r.program}</p>
@@ -230,13 +220,13 @@ const FarmerBenefits = () => {
                   </div>
                 )}
               </div>
-              <button onClick={() => setShowEligibilityForm(null)} className="w-full mt-4 rounded-xl bg-white/10 px-4 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition-all">
+              <button onClick={() => setShowEligibilityForm(null)} className="w-full mt-4 rounded-xl bg-slate-100 px-4 py-3.5 text-sm font-bold text-slate-700 hover:bg-slate-200 transition-all">
                 Close
               </button>
             </div>
           </div>
         )}
-      </div>
+      </main>
     </div>
   );
 };

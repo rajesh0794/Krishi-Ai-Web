@@ -1,9 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import farmerNews from './api/farmer-news.js'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'farmer-news-dev',
+    configureServer(server) {
+      server.middlewares.use('/api/farmer-news', (req, res) => { void farmerNews(req, res) })
+    },
+  }],
   server: {
     proxy: {
       '/gradio-api': {

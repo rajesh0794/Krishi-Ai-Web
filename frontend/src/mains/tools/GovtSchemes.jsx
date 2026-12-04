@@ -1,14 +1,14 @@
+import CropPageHero from '../crop/CropPageHero';
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Landmark, Search, ArrowLeft, Sparkles, ExternalLink, Loader2, Filter, Shield, Banknote, Umbrella, Cog } from 'lucide-react';
+import { Landmark, Search, ExternalLink, Loader2, Filter, Shield, Banknote, Umbrella, Cog } from 'lucide-react';
 
 const CATEGORIES = ['all', 'subsidy', 'insurance', 'loan', 'equipment'];
 
 const CATEGORY_META = {
-  subsidy: { icon: Banknote, color: 'from-green-400 to-emerald-500', bg: 'bg-green-500/20', text: 'text-green-400', label: 'Subsidy' },
-  insurance: { icon: Umbrella, color: 'from-blue-400 to-cyan-500', bg: 'bg-blue-500/20', text: 'text-blue-400', label: 'Insurance' },
-  loan: { icon: Landmark, color: 'from-purple-400 to-violet-500', bg: 'bg-purple-500/20', text: 'text-purple-400', label: 'Loan' },
-  equipment: { icon: Cog, color: 'from-amber-400 to-orange-500', bg: 'bg-amber-500/20', text: 'text-amber-400', label: 'Equipment' },
+  subsidy: { icon: Banknote, color: 'from-green-400 to-emerald-500', bg: 'bg-green-500/20', text: 'text-green-700', label: 'Subsidy' },
+  insurance: { icon: Umbrella, color: 'from-blue-400 to-cyan-500', bg: 'bg-blue-500/20', text: 'text-blue-700', label: 'Insurance' },
+  loan: { icon: Landmark, color: 'from-purple-400 to-violet-500', bg: 'bg-purple-500/20', text: 'text-purple-700', label: 'Loan' },
+  equipment: { icon: Cog, color: 'from-amber-400 to-orange-500', bg: 'bg-amber-500/20', text: 'text-amber-700', label: 'Equipment' },
 };
 
 const DEMO_SCHEMES = [
@@ -95,7 +95,6 @@ const DEMO_SCHEMES = [
 ];
 
 const GovtSchemes = () => {
-  const navigate = useNavigate();
   const [schemes, setSchemes] = useState([]);
   const [filteredSchemes, setFilteredSchemes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -131,32 +130,22 @@ const GovtSchemes = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 pt-20 font-sans">
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <button onClick={() => navigate(-1)} className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white/80 backdrop-blur-sm hover:bg-white/20 transition-all">
-          <ArrowLeft size={16} /> Back
-        </button>
-
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400/20 to-teal-400/20 border border-emerald-400/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300 mb-4">
-            <Sparkles size={14} /> Government Schemes
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white">Agriculture Schemes India</h1>
-          <p className="mt-3 text-emerald-200/70 max-w-xl mx-auto">Browse subsidies, insurance plans, loans, and equipment support for farmers</p>
-        </div>
-
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
+      <CropPageHero label="Government schemes" title="Explore support for your farm." description="Browse agricultural subsidies, insurance, loans and equipment support." />
+      <main className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-8">
         {/* Search & Filter */}
         <div className="flex flex-col sm:flex-row gap-4 mb-8">
           <div className="relative flex-1">
-            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
+            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
             <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
               placeholder="Search schemes..."
-              className="w-full rounded-xl bg-white/10 border border-white/20 pl-11 pr-4 py-3.5 text-sm text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-white/30" />
+              className="w-full rounded-xl bg-slate-50 border border-slate-200 pl-11 pr-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-slate-400" />
           </div>
           <div className="flex gap-2 flex-wrap">
             {CATEGORIES.map(c => (
               <button key={c} onClick={() => setCategory(c)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${category === c ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}>
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${category === c ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50'}`}>
                 {c === 'all' ? 'All' : c}
               </button>
             ))}
@@ -169,36 +158,36 @@ const GovtSchemes = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredSchemes.length === 0 ? (
               <div className="col-span-full text-center py-20">
-                <Landmark size={48} className="mx-auto mb-4 text-white/20" />
-                <p className="text-white/60 font-medium">No schemes found.</p>
+                <Landmark size={48} className="mx-auto mb-4 text-slate-300" />
+                <p className="text-slate-600 font-medium">No schemes found.</p>
               </div>
             ) : (
               filteredSchemes.map((scheme, idx) => {
                 const meta = CATEGORY_META[scheme.category] || CATEGORY_META.subsidy;
                 const Icon = meta.icon;
                 return (
-                  <div key={idx} className="group relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/10">
+                  <div key={idx} className="group relative rounded-2xl bg-white border border-slate-200 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/10">
                     <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${meta.color} rounded-t-2xl`} />
                     <div className="flex items-center gap-2 mb-3">
                       <div className={`p-1.5 rounded-lg ${meta.bg}`}><Icon size={16} className={meta.text} /></div>
                       <span className={`text-[10px] font-bold uppercase tracking-widest ${meta.text}`}>{meta.label}</span>
                     </div>
-                    <h3 className="text-base font-extrabold text-white mb-2 leading-snug">{scheme.name}</h3>
-                    <p className="text-sm text-white/60 leading-relaxed mb-4">{scheme.description}</p>
+                    <h3 className="text-base font-extrabold text-slate-900 mb-2 leading-snug">{scheme.name}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{scheme.description}</p>
                     {scheme.eligibility && (
-                      <div className="rounded-xl bg-white/5 border border-white/10 p-3 mb-3">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Who can apply</p>
-                        <p className="text-sm text-white/70">{scheme.eligibility}</p>
+                      <div className="rounded-xl bg-emerald-50/60 border border-emerald-100 p-3 mb-3">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Who can apply</p>
+                        <p className="text-sm text-slate-600">{scheme.eligibility}</p>
                       </div>
                     )}
                     {scheme.benefit && (
-                      <p className="text-sm font-bold text-emerald-400 mb-3 flex items-center gap-1">
+                      <p className="text-sm font-bold text-emerald-700 mb-3 flex items-center gap-1">
                         <Shield size={14} /> {scheme.benefit}
                       </p>
                     )}
                     {scheme.application_link && (
                       <a href={scheme.application_link} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors group/link">
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-900 transition-colors group/link">
                         Apply Now <ExternalLink size={14} className="group-hover/link:translate-x-0.5 transition-transform" />
                       </a>
                     )}
@@ -208,7 +197,8 @@ const GovtSchemes = () => {
             )}
           </div>
         )}
-      </div>
+        </div>
+      </main>
     </div>
   );
 };

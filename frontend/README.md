@@ -10,3 +10,7 @@ Mobile Google sign-in uses Firebase redirect authentication. For `https://krishi
 
 Deploy the frontend with `frontend` as the Vercel project root so its `vercel.json` proxies `/__/auth/*` and `/__/firebase/init.json` to the Firebase hosting domain before the SPA fallback. A browser redirect alone is not a proxy. Redeploy after changing this configuration. Desktop sign-in still uses a popup; localhost development uses the Firebase auth domain. Some embedded in-app browsers block Google sign-in and users should open Chrome or Safari instead.
 
+# Farmer news
+
+The News page displays headlines from ET Agriculture's public RSS feeds through the fixed-source `/api/farmer-news` endpoint. `frontend/api/farmer-news.js` is a Vercel Function when `frontend` is the Vercel project root; the Vite configuration registers the same handler locally. Restart the Vite server after changing `vite.config.js`. Feed availability depends on the publisher; if it is unavailable the page shows an error and links to the source. Search filters the currently loaded topic, rather than the entire archive.
+

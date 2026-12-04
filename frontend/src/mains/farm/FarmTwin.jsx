@@ -2,7 +2,7 @@
 import { MapContainer, TileLayer, Polygon, Polyline, CircleMarker, Marker, useMap, useMapEvents } from 'react-leaflet';
 import { divIcon } from 'leaflet';
 import { jsPDF } from 'jspdf';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowDownToLine, Compass, LocateFixed, MapPin, RotateCcw, Sprout, TriangleAlert, Undo2 } from 'lucide-react';
 import 'leaflet/dist/leaflet.css';
 import './farm-map.css';
@@ -158,7 +158,7 @@ export default function FarmTwin() {
       {activeView && <section className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div><p className="text-xs font-bold uppercase tracking-widest text-emerald-700">03 / Your farm plan</p><h2 className="mt-2 text-2xl font-bold text-slate-900">Explore the layout</h2></div>
-          {activeView === 'map' && <div className="flex flex-wrap gap-2"><button onClick={exportGeoJSON} className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><ArrowDownToLine size={16} /> GeoJSON</button><button onClick={exportPDF} className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><ArrowDownToLine size={16} /> PDF</button></div>}
+          {activeView === 'map' && <div className="flex flex-wrap gap-2"><Link to="/irrigation-planner" state={{ farm: { boundary: points, crop, spacing, rowSpacing } }} className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900">Explore irrigation</Link><button onClick={exportGeoJSON} className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><ArrowDownToLine size={16} /> GeoJSON</button><button onClick={exportPDF} className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><ArrowDownToLine size={16} /> PDF</button></div>}
         </div>
         <div className="mt-5 flex flex-wrap gap-2" aria-label="Choose a 3D view">
           <button type="button" aria-pressed={activeView === 'map'} disabled={!layout} onClick={() => setViewMode('map')} className={`rounded-xl border px-4 py-2 text-sm font-semibold disabled:opacity-40 ${activeView === 'map' ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-slate-200 text-slate-700 hover:bg-emerald-50'}`}>Mapped field</button>

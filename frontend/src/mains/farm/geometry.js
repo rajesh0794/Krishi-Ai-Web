@@ -72,6 +72,11 @@ function inside(point, polygon) {
   }
   return result;
 }
+
+export function isSegmentInsidePolygon(a, b, polygon) {
+  if (!inside(a, polygon) || !inside(b, polygon)) return false;
+  return !polygon.some((point, index) => intersects(a, b, point, polygon[(index + 1) % polygon.length]));
+}
 function edgeDistance(p, a, b) {
   const dx = b.x - a.x, dy = b.y - a.y;
   const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));

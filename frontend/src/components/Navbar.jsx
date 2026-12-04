@@ -42,7 +42,7 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   const protectedPaths = new Set([
-    '/chatbot', '/crop', '/crop_recommendation', '/crop_Rotation_AI',
+    '/chatbot', '/crop_recommendation', '/crop-rotation-recommendation', '/crop_Rotation_AI',
     '/crop-identification', '/water-management', '/soil',
     '/disease', '/TaskReminder', '/GeminiChat',
     '/PlantTaskReminder', '/Climate', '/nursery', '/nursery/search', '/nursery/orders',
@@ -105,12 +105,12 @@ const Navbar = () => {
     {
       key: "crop",
       label: "Crops",
-      paths: ["/crop/dashboard", "/crop", "/crop_Rotation_AI", "/crop_recommendation", "/crop-identification", "/prices"],
+      paths: ["/crop/dashboard", "/crop_recommendation", "/crop_Rotation_AI", "/crop-rotation-recommendation", "/crop-identification", "/prices"],
       items: [
         { to: "/crop/dashboard", label: "Crop Dashboard" },
-        { to: "/crop", label: "Crop Recommendation" },
+        { to: "/crop_recommendation", label: "Crop Recommendation" },
         { to: "/crop_Rotation_AI", label: "Crop Rotation" },
-        { to: "/crop_recommendation", label: "Rotation Recommendation" },
+        { to: "/crop-rotation-recommendation", label: "Rotation Recommendation" },
         { to: "/crop-identification", label: "Crop Identification" },
         { to: "/prices", label: "Price Prediction" },
       ],

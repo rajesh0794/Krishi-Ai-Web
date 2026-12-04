@@ -1,24 +1,6 @@
 import React, { useState } from 'react';
-import bgHero from "../../assets/bgHero.png";
 import AdvantagesDisadvantages from '../../components/models/AdvantagesDisadvantages';
-import { ArrowRight, CheckCircle2, FlaskConical, Leaf, Sparkles } from 'lucide-react';
-
-// High-resolution remote crop imagery. Keeping these as URLs avoids bundling
-// large image files and lets the browser load only the images it needs.
-const cropImages = [
-    {
-        src: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=90',
-        alt: 'Green crop field at sunrise',
-    },
-    {
-        src: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=90',
-        alt: 'Fresh crops growing in a field',
-    },
-    {
-        src: 'https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=900&q=90',
-        alt: 'Agricultural field landscape',
-    },
-];
+import { ArrowRight, FlaskConical, Leaf, Sprout } from 'lucide-react';
 
 const soilFields = [
     { key: 'Nitrogen', label: 'Nitrogen', unit: 'kg/ha', placeholder: 'e.g. 90' },
@@ -459,32 +441,22 @@ const CropRecommendation = () => {
 
     return (
         <div className="w-full min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
-                    <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
-                        <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
-                        <div className="absolute -top-24 right-0 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl" />
-                        <div className="absolute -bottom-32 left-1/4 -z-10 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
-                        <div className="mx-auto max-w-7xl">
-                            <div className="max-w-3xl">
-                                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-                                    <Sparkles size={14} className="text-lime-300" /> AI crop intelligence
-                                </div>
-                                <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                                    Grow with confidence, backed by your soil data.
-                                </h1>
-                                <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
-                                    Receive a crop recommendation tailored to your soil nutrients and local growing conditions.
-                                </p>
+                    <section className="bg-[#e8f1e8] px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
+                        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-end">
+                            <div className="max-w-2xl">
+                                <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Crop recommendation</p>
+                                <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-emerald-950 sm:text-5xl lg:text-6xl">Find the right crop for your soil.</h1>
+                                <p className="mt-5 max-w-xl text-base leading-relaxed text-emerald-900/70 sm:text-lg">Enter your soil and weather readings to explore a recommendation for your field.</p>
                             </div>
-                            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-emerald-100">
-                                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Soil-led insights</span>
-                                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Clear next steps</span>
-                                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Yield-aware planning</span>
+                            <div className="flex max-w-xs items-center gap-4 rounded-2xl border border-emerald-900/10 bg-white/65 p-4">
+                                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-800 text-lime-200"><Sprout size={24} /></span>
+                                <p className="text-sm leading-relaxed text-emerald-900/75">Start with your latest soil test and local growing conditions.</p>
                             </div>
                         </div>
                     </section>
 
                     <main className="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
-                        <div className="-mt-7 grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10 lg:grid-cols-[1.25fr_0.75fr]">
+                        <div className="-mt-7 grid overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5 lg:grid-cols-[1.4fr_0.6fr]">
                             <section className="p-5 sm:p-8 lg:p-10">
                                 <div className="mb-8 flex items-start gap-4">
                                     <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><FlaskConical size={22} /></div>
@@ -497,7 +469,7 @@ const CropRecommendation = () => {
                                 <form className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6" onSubmit={handlePredictClick}>
                                     <div className="sm:col-span-2 space-y-2 mb-2">
                                         <label className="text-xs font-extrabold uppercase tracking-[0.1em] text-slate-600">What are you growing?</label>
-                                        <div className="grid grid-cols-3 gap-2 mt-2">
+                                        <div className="grid grid-cols-1 gap-2 mt-2 sm:grid-cols-3">
                                             {[
                                                 { value: 'field_crops', label: '🌾 Field Crops', desc: 'Rice, Wheat, Maize...' },
                                                 { value: 'vegetables',  label: '🥦 Vegetables',  desc: 'Tomato, Potato...' },
@@ -547,19 +519,16 @@ const CropRecommendation = () => {
                                     )}
                             </section>
 
-                            <aside className="relative overflow-hidden bg-emerald-900 p-6 text-white sm:p-8 lg:p-10">
-                                <div className="absolute inset-0 bg-gradient-to-b from-emerald-800/35 to-emerald-950/85" />
-                                <img src={cropImages[0].src} className="absolute inset-0 h-full w-full object-cover opacity-30" alt="" aria-hidden="true" />
-                                <div className="relative flex h-full flex-col">
-                                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-50"><Leaf size={14} className="text-lime-300" /> Precision farming</div>
-                                    <div className="my-10 grid grid-cols-2 gap-3">
-                                        <img src={cropImages[1].src} className="aspect-square w-full rounded-2xl border-2 border-white/60 object-cover shadow-xl" alt={cropImages[1].alt} loading="lazy" />
-                                        <img src={cropImages[2].src} className="mt-8 aspect-square w-full rounded-2xl border-2 border-white/60 object-cover shadow-xl" alt={cropImages[2].alt} loading="lazy" />
-                                    </div>
-                                    <div className="mt-auto">
-                                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-lime-300">Better inputs, better decisions</p>
-                                        <h3 className="mt-3 text-2xl font-extrabold leading-tight">Turn soil values into a practical crop plan.</h3>
-                                        <p className="mt-3 text-sm leading-relaxed text-emerald-50/80">We assess crop suitability, expected yield, fertilizer needs and water requirements in one report.</p>
+                            <aside className="bg-[#143c2b] p-6 text-white sm:p-8 lg:p-10">
+                                <div className="flex h-full flex-col">
+                                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-lime-200"><Leaf size={24} /></div>
+                                    <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-lime-200">Your field guide</p>
+                                    <h3 className="mt-3 text-2xl font-bold leading-tight">Better decisions start with good data.</h3>
+                                    <p className="mt-4 text-sm leading-relaxed text-emerald-100/75">Enter the values from your soil test along with local weather conditions to generate your crop report.</p>
+                                    <div className="mt-8 space-y-5 border-t border-white/15 pt-7">
+                                        <div><span className="text-xs font-bold text-lime-200">01</span><p className="mt-1 text-sm font-semibold">Choose a crop category</p></div>
+                                        <div><span className="text-xs font-bold text-lime-200">02</span><p className="mt-1 text-sm font-semibold">Add soil and climate readings</p></div>
+                                        <div><span className="text-xs font-bold text-lime-200">03</span><p className="mt-1 text-sm font-semibold">Review your recommendation</p></div>
                                     </div>
                                 </div>
                             </aside>

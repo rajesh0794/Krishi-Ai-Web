@@ -19,7 +19,7 @@ const Footer = () => {
     { name: 'Why AI?', path: '/whyai' },
   ];
   const quickLinks = [
-    { name: 'Crop Recommendation', path: '/crop' },
+    { name: 'Crop Recommendation', path: '/crop_recommendation' },
     { name: 'Fertilizer Recommendation', path: '/fertilizer' },
     { name: 'Soil Quality', path: '/soil' },
     { name: 'Price Prediction', path: '/prices' },

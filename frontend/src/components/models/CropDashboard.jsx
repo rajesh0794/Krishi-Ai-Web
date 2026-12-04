@@ -17,7 +17,7 @@ const cropModules = [
     gradient: 'from-emerald-600 to-emerald-700',
     lightBg: 'bg-emerald-50',
     lightText: 'text-emerald-600',
-    path: '/crop',
+    path: '/crop_recommendation',
     features: ['Soil-based prediction', 'Climate analysis', 'Multi-crop suggestions'],
   },
   {
@@ -41,7 +41,7 @@ const cropModules = [
     gradient: 'from-purple-600 to-purple-700',
     lightBg: 'bg-purple-50',
     lightText: 'text-purple-600',
-    path: '/crop_recommendation',
+    path: '/crop-rotation-recommendation',
     features: ['Rotation planning', 'Soil fertility focus', 'Disease prevention'],
   },
   {

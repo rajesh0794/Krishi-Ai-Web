@@ -1,5 +1,5 @@
 import './App.css';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Crop from './mains/crop/CropRecommendation';
 import Cropidentification from "./mains/crop/CropIdentification";
@@ -130,7 +130,8 @@ const MainContent = () => {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/contributor" element={<Contributor />} />
                 <Route path="/about" element={<About />} />
-                <Route path="/crop" element={<ProtectedRoute><Crop /></ProtectedRoute>} />
+                <Route path="/crop" element={<Navigate to="/crop_recommendation" replace />} />
+                <Route path="/crop_recommendation" element={<ProtectedRoute><Crop /></ProtectedRoute>} />
                 {/* <Route path="/water-management" element={<ProtectedRoute><WaterManagement /></ProtectedRoute>} /> */}
                 {/* Soil Hub */}
                 <Route path="/soil" element={<ProtectedRoute><SoilHub /></ProtectedRoute>} />
@@ -165,7 +166,7 @@ const MainContent = () => {
                 {/* <Route path="/nursery/notifications" element={<ProtectedRoute><NurseryProvider><NotificationsPage /></NurseryProvider></ProtectedRoute>} /> */}
                 {/* <Route path="/nursery/chat/:id" element={<ProtectedRoute><NurseryProvider><ChatPage /></NurseryProvider></ProtectedRoute>} /> */}
                 <Route path="/crop/dashboard" element={<ProtectedRoute><CropHub /></ProtectedRoute>} />
-                <Route path="/crop_recommendation" element={<ProtectedRoute><CropRotationRecommendation /></ProtectedRoute>} />
+                <Route path="/crop-rotation-recommendation" element={<ProtectedRoute><CropRotationRecommendation /></ProtectedRoute>} />
                 <Route path="/crop-identification" element={<ProtectedRoute><Cropidentification /></ProtectedRoute>} />
                 <Route path="/crop_Rotation_AI" element={<ProtectedRoute><CropRotationPlan /></ProtectedRoute>} />
                 <Route path="/code-of-conduct" element={<CodeOfConduct />} />

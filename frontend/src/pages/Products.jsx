@@ -9,14 +9,14 @@ const cardData = [
     image: 'https://storage.googleapis.com/kaggle-datasets-images/2891746/4985987/b2d60ecb83da08b41502185097895593/dataset-cover.jpeg?t=2023-02-13-07-14-27',
     title: 'Crop Recommendation',
     description: 'Find the best crops based on soil and environmental data.',
-    link: '/crop',
+    link: '/crop_recommendation',
     details: ['Nitrogen, Phosphorus, Potassium (NPK) levels', 'Soil pH and moisture levels', 'Temperature and rainfall data', 'Crop adaptability to local conditions'],
   },
   {
     image: 'https://cloudinary.propane.com/images/w_637,h_247,c_fill/f_auto,q_auto/v1651243734/website-media/PERC_Renewable-Propane_Plant-Based-Header-Image_4-29-22/PERC_Renewable-Propane_Plant-Based-Header-Image_4-29-22.jpeg',
     title: 'Crop Rotation Recommendation',
     description: 'Optimal crop rotation strategies to improve soil quality.',
-    link: '/crop_recommendation',
+    link: '/crop-rotation-recommendation',
     details: ['Balance nutrient depletion and replenishment', 'Reduce soil-borne diseases and pests', 'Maintain soil structure and organic matter', 'Climate-adapted rotation plans'],
   },
   {

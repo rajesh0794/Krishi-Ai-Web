@@ -7,6 +7,7 @@ import { ArrowDownToLine, Compass, Droplets, LocateFixed, MapPin, RotateCcw, Tri
 import 'leaflet/dist/leaflet.css';
 import '../farm/farm-map.css';
 import FarmMapSearch from '../farm/FarmMapSearch';
+import PreviewBoundary from '../farm/PreviewBoundary';
 import { unproject, validateBoundary } from '../farm/geometry';
 import { buildIrrigationSketch, IRRIGATION_METHODS, parseGeoJSONBoundary } from './irrigation';
 
@@ -50,6 +51,14 @@ export default function IrrigationPlanner() {
   const validation = useMemo(() => validateBoundary(boundary), [boundary]);
   const updateBoundary = next => { terrainRequest.current += 1; setBoundary(next); setPlan(null); setTerrain(null); setLoadingTerrain(false); setTerrainStatus(''); setError(''); };
   const changeParameter = (setter, value) => { setter(value); setPlan(null); setError(''); };
+  const chooseMethod = nextMethod => {
+    setMethod(nextMethod);
+    if (!plan) { setError(''); return; }
+    try {
+      setPlan(buildIrrigationSketch(boundary, nextMethod, ...[pointSpacing, rowSpacing, setback, radius].map(Number)));
+      setError('');
+    } catch (err) { setPlan(null); setError(err.message); }
+  };
   const onMapClick = point => {
     if (mode === 'boundary') updateBoundary([...boundary, point]);
     if (mode === 'source') { setWaterSource(point); setMode('view'); }
@@ -108,7 +117,15 @@ export default function IrrigationPlanner() {
   };
   const optionalValue = input => input.trim() !== '' && Number.isFinite(Number(input)) && Number(input) >= 0 ? Number(input) : null;
   const cost = optionalValue(pricePerMetre), water = optionalValue(waterPerPoint);
-  const kind = IRRIGATION_METHODS[method].kind;
+  const kind = IRRIGATION_METHODS[plan?.method || method].kind;
+  const sketchColors = {
+    drip: { color: '#38bdf8', point: '#7dd3fc' },
+    subsurface: { color: '#c084fc', point: '#e9d5ff', dashArray: '6 7' },
+    furrow: { color: '#fbbf24', point: '#fde68a' },
+    sprinkler: { color: '#38bdf8', point: '#7dd3fc' },
+    basin: { color: '#fbbf24', point: '#bef264' },
+  };
+  const sketchStyle = sketchColors[plan?.method || method];
   return <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20">
     <section className="bg-[#e8f1e8] px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16"><div className="mx-auto max-w-7xl"><p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Map-based irrigation planning</p><h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-emerald-950 sm:text-5xl">Explore irrigation options for your field.</h1><p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-900/70">Draw or import a boundary and compare illustrative layouts in 2D and 3D.</p></div></section>
     <main className="relative z-10 mx-auto -mt-7 max-w-7xl space-y-6 px-4 pb-20 sm:px-6">
@@ -135,15 +152,15 @@ export default function IrrigationPlanner() {
           {boundary.length === 2 && <Polyline positions={boundary} pathOptions={{ color: '#10b981' }} />}
           {boundary.map((p, i) => <Marker key={i} position={p} icon={markerIcon(i + 1)} draggable title={`Drag corner ${i + 1}`} eventHandlers={{ dragend: e => { const { lat, lng } = e.target.getLatLng(); updateBoundary(boundary.map((value, index) => index === i ? [lat, lng] : value)); } }} />)}
           {waterSource && <CircleMarker center={waterSource} radius={8} pathOptions={{ color: '#fff', weight: 2, fillColor: '#2563eb', fillOpacity: 1 }} />}
-          {plan?.lines.slice(0, 1000).map(([a, b], i) => <Polyline key={`line${i}`} positions={[[a.coordinates[1], a.coordinates[0]], [b.coordinates[1], b.coordinates[0]]]} pathOptions={{ color: method === 'furrow' ? '#e7b16d' : '#38bdf8', weight: 3 }} />)}
-          {plan?.plants.slice(0, 1000).map((p, i) => <CircleMarker key={`point${i}`} center={[p.coordinates[1], p.coordinates[0]]} radius={3} pathOptions={{ color: '#0c4a6e', weight: 1, fillColor: '#7dd3fc', fillOpacity: 1 }} />)}
-          {plan && kind === 'circles' && plan.plants.slice(0, 200).map((p, i) => <Circle key={`radius${i}`} center={[p.coordinates[1], p.coordinates[0]]} radius={plan.radius} pathOptions={{ color: '#38bdf8', weight: 1, fillOpacity: 0.04, interactive: false }} />)}
+          {plan?.lines.slice(0, 1000).map(([a, b], i) => <Polyline key={`line${i}`} positions={[[a.coordinates[1], a.coordinates[0]], [b.coordinates[1], b.coordinates[0]]]} pathOptions={{ color: sketchStyle.color, dashArray: sketchStyle.dashArray, weight: plan.method === 'furrow' ? 5 : 3, interactive: false }} />)}
+          {plan?.plants.slice(0, 1000).map((p, i) => <CircleMarker key={`point${i}`} center={[p.coordinates[1], p.coordinates[0]]} radius={3} pathOptions={{ color: '#164e63', weight: 1, fillColor: sketchStyle.point, fillOpacity: 1, interactive: false }} />)}
+          {plan && kind === 'circles' && plan.plants.slice(0, 200).map((p, i) => <Circle key={`radius${i}`} center={[p.coordinates[1], p.coordinates[0]]} radius={plan.radius} pathOptions={{ color: sketchStyle.color, weight: plan.method === 'basin' ? 3 : 1, fillColor: sketchStyle.color, fillOpacity: 0.06, interactive: false }} />)}
         </MapContainer></div>
         <p className="mt-3 text-xs text-slate-500"><MapPin size={13} className="mr-1 inline" />{boundary.length} corners · {mode === 'boundary' ? 'Click map to add corners.' : mode === 'source' ? 'Click map to mark the water source.' : 'Map clicks will not add points.'} {waterSource ? `${sourceType} marked (not connected to the sketch).` : 'Water source not marked.'}</p>
         {mapError && <p role="status" className="mt-2 text-xs text-amber-800">{mapError}</p>}{boundary.length > 0 && validation && <p role="status" className="mt-2 text-xs text-red-700">{validation}</p>}
       </section>
-      <section className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:p-8"><p className="text-xs font-bold uppercase tracking-widest text-emerald-700">02 / Compare irrigation methods</p><h2 className="mt-2 text-2xl font-bold text-slate-900">Choose a method</h2><p className="mt-2 text-sm text-slate-500">Switch methods and generate a new sketch using the same boundary. Spacing and radius are user inputs, not recommendations.</p>
-        <form onSubmit={generate} className="mt-5 space-y-5"><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{Object.entries(IRRIGATION_METHODS).map(([key, option]) => <button key={key} type="button" aria-pressed={method === key} onClick={() => changeParameter(setMethod, key)} className={`rounded-xl border p-4 text-left transition ${method === key ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 hover:border-emerald-300'}`}><span className="block text-sm font-bold text-slate-900">{option.label}</span><span className="mt-1 block text-xs leading-relaxed text-slate-500">{option.description}</span></button>)}</div>
+      <section className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:p-8"><p className="text-xs font-bold uppercase tracking-widest text-emerald-700">02 / Compare irrigation methods</p><h2 className="mt-2 text-2xl font-bold text-slate-900">Choose a method</h2><p className="mt-2 text-sm text-slate-500">Generate a sketch, then switch methods to update it immediately. Spacing and radius are user inputs, not recommendations.</p>
+        <form onSubmit={generate} className="mt-5 space-y-5"><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{Object.entries(IRRIGATION_METHODS).map(([key, option]) => <button key={key} type="button" aria-pressed={method === key} onClick={() => chooseMethod(key)} className={`rounded-xl border p-4 text-left transition ${method === key ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 hover:border-emerald-300'}`}><span className="block text-sm font-bold text-slate-900">{option.label}</span><span className="mt-1 block text-xs leading-relaxed text-slate-500">{option.description}</span></button>)}</div>
           <p className="text-xs text-slate-500">Centre pivot and contour-based layouts are not yet available.</p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label className="text-xs font-semibold text-slate-600">Crop (optional)<input value={crop} onChange={e => setCrop(e.target.value)} placeholder="e.g. Mango" className={inputStyle} /></label>
@@ -159,7 +176,7 @@ export default function IrrigationPlanner() {
       {plan && <section className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:p-8"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-emerald-700">03 / Irrigation sketch</p><h2 className="mt-2 text-2xl font-bold text-slate-900">{IRRIGATION_METHODS[plan.method].label}</h2><p className="mt-2 text-sm text-slate-500">Illustrative positions and {kind === 'lines' ? 'row segments' : 'circles'}; not an equipment or hydraulic design.</p></div><div className="flex flex-wrap gap-2"><button onClick={exportGeoJSON} className="rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800"><ArrowDownToLine size={16} className="mr-1 inline" /> GeoJSON</button><button onClick={exportPDF} className="rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800"><ArrowDownToLine size={16} className="mr-1 inline" /> PDF</button></div></div>
         <div className="my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[['Field area', `${number(plan.area)} m²`, `${number(plan.area / 4046.8564224, 2)} acres`], ['Illustrative points', number(plan.plants.length, 0), 'Based on entered grid spacing'], ['Row segments', kind === 'lines' ? `${number(plan.lineLength)} m` : 'Not calculated', kind === 'lines' ? 'Segments only; excludes mainline' : 'Circles are not a pipe layout'], ['Input-based water total', water !== null ? `${number(water * plan.plants.length)} L/day` : 'Not entered', 'Your value × illustrative points']].map(([label,value,note]) => <div key={label} className="rounded-2xl bg-emerald-50 p-4"><p className="text-xs font-semibold text-emerald-700">{label}</p><p className="mt-2 text-xl font-bold text-emerald-950">{value}</p><p className="mt-1 text-xs text-emerald-800/70">{note}</p></div>)}</div>
         {cost !== null && kind === 'lines' && <p className="mb-4 text-sm text-slate-600">Illustrative row-segment material cost: <strong>₹{number(cost * plan.lineLength)}</strong> (entered price × segment length only; excludes mainline, equipment and labor).</p>}
-        <Suspense fallback={<div className="grid h-80 place-items-center rounded-2xl bg-slate-50 text-sm text-slate-500">Loading 3D preview…</div>}><FarmPreview layout={plan} terrain={terrain} irrigation={plan} /></Suspense>
+        <PreviewBoundary><Suspense fallback={<div className="grid h-80 place-items-center rounded-2xl bg-slate-50 text-sm text-slate-500">Loading 3D preview…</div>}><FarmPreview layout={plan} terrain={terrain} irrigation={plan} /></Suspense></PreviewBoundary>
         <p className="mt-3 text-xs leading-relaxed text-slate-500">Drag to rotate; scroll or pinch to zoom. The field is flat and the water source is not connected. {kind === 'circles' ? 'Circles show the entered radius, not verified coverage, and may extend beyond the boundary. Up to 200 circles are displayed.' : 'Row segments do not include a mainline, pipe sizing, flow or pressure.'} Up to 1,000 points and segments are drawn on the map; up to 1,000 points are shown in 3D.</p>
         <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" onClick={loadTerrain} disabled={loadingTerrain} className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Compass size={16} />{loadingTerrain ? 'Loading elevation…' : 'Load elevation samples'}</button><span role="status" className="text-xs text-slate-500">{terrainStatus}</span></div>
         {terrain && <p className="mt-3 text-sm text-slate-600">Elevation sample: {number(Math.min(...terrain))}–{number(Math.max(...terrain))} m. The separate wireframe shows coarse 90 m SRTM samples with 2× vertical exaggeration; they do not affect this sketch. <a href="https://www.opentopodata.org/datasets/srtm/" target="_blank" rel="noreferrer" className="text-emerald-700 underline">Source</a>.</p>}

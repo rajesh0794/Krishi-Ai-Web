@@ -4,6 +4,10 @@ import farmerNews from './api/farmer-news.js'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Prepare 3D dependencies before the lazy preview is opened.
+  optimizeDeps: {
+    include: ['@react-three/fiber', 'three', 'three/examples/jsm/controls/OrbitControls.js'],
+  },
   plugins: [react(), {
     name: 'farmer-news-dev',
     configureServer(server) {

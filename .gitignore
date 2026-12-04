@@ -1,0 +1,109 @@
+# === Dependencies ===
+node_modules/
+frontend/node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# === Build Output ===
+dist/
+dist-ssr
+build/
+.vite/
+frontend/.vite/
+.out/
+.next/
+out/
+
+# === Environment Files ===
+.env
+.env.local
+.env.*.local
+.env.sample
+.env.example
+
+# === Logs ===
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# === Editor / IDE ===
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+.venv_py315/
+venv/
+env/
+myenv/
+.venv*/
+Include/
+Lib/
+Scripts/
+share/
+Library/
+
+# Keep frontend source under `lib` visible despite the Python `Lib` ignore rule.
+!frontend/src/lib/
+!frontend/src/lib/nurseryApi.js
+
+# === ML Models ===
+*.tflite
+*.h5
+*.pt
+*.pkl
+*.joblib
+
+# === Datasets / Uploads ===
+*.csv
+uploads/
+detections/
+
+# === OS ===
+Thumbs.db
+Desktop.ini
+
+# === Misc ===
+*.local
+*.pem
+
+# Preserve versioned legacy sample data when the services are relocated.
+!legacy/irrigation-api/simulated_irrigation_data.csv
+!legacy/krishi-ai-apis/Crop_recommendation.csv
+!legacy/krishi-ai-apis/data/mushrooms.csv
+!legacy/disease-prediction-api/disease_info.csv
+!legacy/disease-prediction-api/supplement_info.csv
+!legacy/disease-prediction-api/static/uploads/
+
+# Local diagnostic output
+/backend/firebase_test.txt
+/backend/root_check.txt
+/backend/search_api_result.txt
+/backend/server_log.txt
+/backend/server_start.txt
+/backend/verify_out.txt
+/backend/verify_result.txt
+/frontend/build_*.txt
+/krishi-ai-api/plant_detection_debug.txt
+/krishi-ai-api/plant_detection_test.txt
+/krishi-ai-api/route_check.txt
+/krishi-ai-api/test_plant_detection_out.txt

@@ -1,12 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  Camera, FileText, Activity, Sprout, 
-  Leaf, ArrowRight, Sparkles, CheckCircle2,
-  Droplets, Thermometer, Beaker, Shield,
-  Search, Heart, Star, Eye
+  Camera, FileText, Sprout, 
+  ArrowRight, CheckCircle2, Shield,
+  Search
 } from 'lucide-react';
 import bgHero from "../../assets/bgHero.png";
+import '../../styles/SoilHub.css';
 
 const soilModules = [
   {
@@ -33,7 +33,7 @@ const soilModules = [
     path: '/soil/test-input',
     features: ['Manual entry form', 'PDF OCR parsing', 'Validation & review'],
   },
-  {
+  /* {
     id: 'health-analyzer',
     title: 'AI Soil Health Analyzer',
     description: 'Get a comprehensive health score with per-nutrient breakdown and recommendations.',
@@ -44,7 +44,7 @@ const soilModules = [
     lightText: 'text-emerald-600',
     path: '/soil/health-analyzer',
     features: ['Health score 0-100', 'Nutrient status cards', 'Actionable insights'],
-  },
+  }, */
   {
     id: 'fertilizer',
     title: 'Fertilizer Recommendation',
@@ -81,42 +81,6 @@ const soilModules = [
     path: '/soil/detection',
     features: ['Soil type classification', 'Texture & mineral properties', 'Crop suitability list'],
   },
-  {
-    id: 'health-analysis',
-    title: 'Soil Health Analysis (Vision)',
-    description: 'Get a full soil profile — type, color, texture, health, and next steps from a photo.',
-    icon: Heart,
-    color: 'bg-blue-500',
-    gradient: 'from-blue-600 to-blue-700',
-    lightBg: 'bg-blue-50',
-    lightText: 'text-blue-600',
-    path: '/soil/health-analysis',
-    features: ['Soil type & color', 'Texture & health', 'Confidence & crop suitability'],
-  },
-  {
-    id: 'health-rating',
-    title: 'Soil Health Rating (Vision)',
-    description: 'Assess visible structure, organic matter, compaction, and biological indicators via AI vision.',
-    icon: Star,
-    color: 'bg-emerald-500',
-    gradient: 'from-emerald-600 to-emerald-700',
-    lightBg: 'bg-emerald-50',
-    lightText: 'text-emerald-600',
-    path: '/soil/health-rating',
-    features: ['Structure analysis', 'Organic matter indicators', 'Excellent-to-Poor rating'],
-  },
-  {
-    id: 'visual-analysis',
-    title: 'Soil Visual Analysis (Vision)',
-    description: 'Analyze color, texture, moisture, erosion risk, and tillage recommendations from a soil image.',
-    icon: Eye,
-    color: 'bg-rose-500',
-    gradient: 'from-rose-600 to-rose-700',
-    lightBg: 'bg-rose-50',
-    lightText: 'text-rose-600',
-    path: '/soil/visual-analysis',
-    features: ['Color & texture', 'Moisture estimation', 'Erosion risk & tillage advice'],
-  },
 ];
 
 const SoilHub = () => {
@@ -127,13 +91,8 @@ const SoilHub = () => {
       {/* Hero Section */}
       <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
         <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
-        <div className="absolute -top-24 right-0 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 -z-10 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-10">
           <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Sparkles size={14} className="text-lime-300" /> AI soil intelligence suite
-            </div>
             <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Complete Soil Intelligence Platform
             </h1>
@@ -141,10 +100,13 @@ const SoilHub = () => {
               From image analysis to fertilizer recommendations — manage every aspect of your soil health in one place.
             </p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-emerald-100">
-            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> AI-powered analysis</span>
-            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Lab-accurate insights</span>
-            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Actionable recommendations</span>
+          <div className="soil-profile hidden h-48 w-72 shrink-0 overflow-hidden rounded-3xl border border-emerald-200/20 md:block" aria-hidden="true">
+            <div className="soil-profile-sun" />
+            <Sprout className="soil-profile-plant" />
+            <div className="soil-profile-layers" />
+            <svg className="soil-profile-roots" viewBox="0 0 100 70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M50 0v46m0-27L32 7m18 27 17-18M50 46 39 61m11-15 12 17M32 7l-8 13m43-4 10 11" />
+            </svg>
           </div>
         </div>
       </section>
@@ -207,8 +169,7 @@ const SoilHub = () => {
         <div className="mt-10 bg-gradient-to-br from-green-700 to-emerald-600 rounded-3xl p-8 sm:p-12 text-white text-center">
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Modules work together seamlessly</h2>
           <p className="max-w-2xl mx-auto text-sm leading-relaxed text-emerald-50/80">
-            Start with soil image analysis or manual test input, then feed those results into the health analyzer 
-            and fertilizer recommendation engine — all within the same integrated platform.
+            Start with soil image analysis or manual test input, then explore fertilizer recommendations and soil quality tools.
           </p>
         </div>
       </main>

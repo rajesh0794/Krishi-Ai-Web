@@ -1,3 +1,4 @@
+import CropPageHero from '../../mains/crop/CropPageHero';
 import React, { useState, useContext } from 'react';
 import { Activity, Upload, X, ArrowRight, AlertTriangle, AlertCircle, Info, Sparkles } from 'lucide-react';
 import { DiseaseContext } from '../../context/DiseaseContext';
@@ -61,20 +62,17 @@ export default function DiseaseSeverity() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] pt-20 sm:pt-24 font-sans">
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl flex flex-wrap items-center gap-2 sm:gap-3 leading-tight">
-            <Activity className="text-lime-300" /> Severity Assessment
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/80">
-            Analyze how severely a plant is affected by disease.
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
+      <CropPageHero
+        label="Severity assessment"
+        title="Understand the extent of disease."
+        description="Analyze an affected plant image to assess the visible severity of disease."
+        backTo="/disease"
+        backLabel="Back to Disease Hub"
+      />
 
-      <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
-        <div className="grid lg:grid-cols-[1.25fr_0.75fr] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10">
+      <main className="relative z-10 mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
+        <div className="grid lg:grid-cols-[1.25fr_0.75fr] overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5">
           <section className="p-5 sm:p-8 lg:p-10">
             {disease && (
               <div className="mb-4 rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-700">

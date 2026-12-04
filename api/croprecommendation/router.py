@@ -31,7 +31,7 @@ async def crop_predict(data: CropPredictRequest):
             Source=result.get("Source", "ML"),
         )
     except FileNotFoundError as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=503, detail="Crop prediction model is unavailable. Run 'python -m croprecommendation.trainer' from the API directory.") from e
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import krishiLogo from "../assets/Krishi-logo.svg";
+import { getGoogleAuthError } from '../lib/authFlow';
 
 const EyeIcon = () => (
   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -69,7 +70,7 @@ const FIREBASE_ERRORS = {
 
 const SignUpPage = () => {
   const navigate = useNavigate();
-  const { signup, loginWithGoogle } = useAuth();
+  const { signup, loginWithGoogle, isLoggedIn, googleAuthError, clearGoogleAuthError } = useAuth();
   const [formData, setFormData] = useState({ firstName: "", lastName: "", email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -92,6 +93,7 @@ const SignUpPage = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setMessage("");
+    clearGoogleAuthError();
     try {
       await signup(formData.email, formData.password, formData.firstName, formData.lastName);
       setMessage("Account created! Redirecting…");
@@ -108,16 +110,19 @@ const SignUpPage = () => {
   const handleGoogle = async () => {
     setGoogleLoading(true);
     setMessage("");
+    clearGoogleAuthError();
     try {
-      await loginWithGoogle();
-      navigate("/");
+      const result = await loginWithGoogle('/');
+      if (!result?.redirecting) navigate("/");
     } catch (err) {
-      setMessage(FIREBASE_ERRORS[err.code] || "Google sign-in failed.");
+      setMessage(getGoogleAuthError(err));
       setMessageType("error");
     } finally {
       setGoogleLoading(false);
     }
   };
+
+  if (isLoggedIn) return <Navigate to="/" replace />;
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F7F2E7] p-6 lg:p-10 font-['Poppins']">
@@ -142,9 +147,9 @@ const SignUpPage = () => {
             Join the growers already using <span className="font-semibold text-[#1F5E3E]">Krishi AI</span> to plan smarter, season after season.
           </p>
 
-          {message && (
+          {(message || googleAuthError) && (
             <div className={`mb-5 px-4 py-3 rounded-[12px] text-[13.5px] font-medium border ${messageType === "success" ? "bg-[#E9F5EC] text-[#1F5E3E] border-[#BFE0CB]" : "bg-[#FDEDEA] text-[#B3401F] border-[#F3CFC4]"}`}>
-              {message}
+              {message || googleAuthError}
             </div>
           )}
 

@@ -22,6 +22,9 @@ out/
 .env.sample
 .env.example
 
+# Firebase Admin service account credentials must stay local.
+/backend/config/service-account.json
+
 # === Logs ===
 logs
 *.log

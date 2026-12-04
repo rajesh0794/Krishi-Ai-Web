@@ -1,8 +1,9 @@
+import CropPageHero from './CropPageHero';
 import React, { useRef, useState } from "react";
 import {
   Leaf, UploadCloud, Camera, Sparkles, RotateCcw,
   CheckCircle2, AlertTriangle, X, ImageOff, Send, Trash2,
-  MessageCircle, Info, Crop,
+  MessageCircle, Info,
 } from "lucide-react";
 
 const API_BASE = import.meta.env.VITE_CROP_API_URL || "http://localhost:8000";
@@ -157,25 +158,18 @@ const CropIdentification = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white pt-20 pb-16 px-4 sm:px-6 font-poppins">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-100/60 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-green-700 mb-4">
-            <Crop size={14} /> AI Crop Analyzer
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-800">
-            Crop Identification <span className="text-green-700">&amp; Farming Assistant</span>
-          </h1>
-          <p className="mt-2 text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
-            Upload a photo to identify crops, then ask our AI farming assistant for advice on diseases, soil, pests & more.
-          </p>
-        </div>
-
+    <div className="min-h-screen bg-[#f7faf8] pt-16 pb-16 sm:pt-20">
+      <CropPageHero
+        label="Crop identification"
+        title="Get to know your crop."
+        description="Upload a crop photo for identification, then ask the farming assistant about crop care."
+        tip="Use a clear, well-lit photo that shows the plant or its leaves."
+      />
+      <div className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 sm:px-6">
         {/* Main Grid - Dual Panel */}
         <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-6">
           {/* Left Panel - Crop Analyzer */}
-          <div className="bg-white rounded-3xl shadow-xl border border-green-100 p-6 sm:p-8">
+          <div className="bg-white rounded-3xl shadow-xl shadow-emerald-950/5 border border-emerald-900/10 p-6 sm:p-8">
             <div className="flex items-center gap-2 mb-5">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-100 text-green-700">
                 <Leaf size={20} />
@@ -292,7 +286,7 @@ const CropIdentification = () => {
           </div>
 
           {/* Right Panel - Farming Assistant Chat */}
-          <div className="bg-white rounded-3xl shadow-xl border border-green-100 p-6 sm:p-8 flex flex-col">
+          <div className="bg-white rounded-3xl shadow-xl shadow-emerald-950/5 border border-emerald-900/10 p-6 sm:p-8 flex flex-col">
             <div className="flex items-center gap-2 mb-5">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
                 <MessageCircle size={20} />

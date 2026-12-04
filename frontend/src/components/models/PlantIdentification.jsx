@@ -1,3 +1,4 @@
+import CropPageHero from '../../mains/crop/CropPageHero';
 import React, { useState, useRef, useContext } from 'react';
 import {
   Upload, X, Search, ArrowRight, CheckCircle2, Sparkles,
@@ -97,33 +98,18 @@ export default function PlantIdentification() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] pt-20 sm:pt-24 font-sans">
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-16">
-        <div className="absolute inset-0 -z-10 bg-[url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1920')] bg-cover bg-center opacity-15" />
-        <div className="absolute -top-24 right-0 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Sparkles size={14} className="text-lime-300" /> Module 1
-            </div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-              Plant Detection <span className="text-lime-300">&amp; Health</span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/80">
-              Upload a leaf, fruit, or stem photo to identify the plant species, detect diseases, and get instant remedies.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-emerald-100">
-              <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime-300" /> Plant identification</span>
-              <span className="flex items-center gap-2"><Bug size={16} className="text-lime-300" /> Disease detection</span>
-              <span className="flex items-center gap-2"><FlaskConical size={16} className="text-lime-300" /> Remedy suggestions</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CropPageHero
+        label="Plant identification"
+        title="Get to know your plant."
+        description="Upload a leaf, fruit, or stem photo to identify the plant and explore its health."
+        backTo="/disease"
+        backLabel="Back to Disease Hub"
+      />
 
-      <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
-        <div className="grid lg:grid-cols-[1.1fr_0.9fr] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5">
           {/* Left Panel — Upload & Analyze */}
           <section className="p-5 sm:p-8 lg:p-10">
             <div className="mb-6 flex items-center gap-3">

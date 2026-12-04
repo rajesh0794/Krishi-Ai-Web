@@ -21,9 +21,9 @@ const cardData = [
   },
   {
     image: 'https://th.bing.com/th/id/OIP.QkxKnS7kskNm9wNwypEncwHaF7?rs=1&pid=ImgDetMain',
-    title: 'Crop Price Prediction',
+    title: 'Crop Prices',
     description: 'Predict future prices for crops based on market trends.',
-    link: '/prices',
+    link: '/crop_prices',
     details: ['Historical price fluctuations', 'Supply-demand ratios by region', 'Weather impact on crop yields', 'Government policies and global trade'],
   },
   {

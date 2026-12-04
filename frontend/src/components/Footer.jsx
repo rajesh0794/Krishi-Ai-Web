@@ -22,7 +22,7 @@ const Footer = () => {
     { name: 'Crop Recommendation', path: '/crop_recommendation' },
     { name: 'Fertilizer Recommendation', path: '/fertilizer' },
     { name: 'Soil Quality', path: '/soil' },
-    { name: 'Price Prediction', path: '/prices' },
+    { name: 'Crop Prices', path: '/crop_prices' },
     { name: 'Climate Forecast', path: '/Climate' },
     { name: 'Disease Detection', path: '/disease' },
     // { name: 'Discussion Forum', path: '/discussion' },

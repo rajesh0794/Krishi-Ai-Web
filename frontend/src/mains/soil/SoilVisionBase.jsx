@@ -1,7 +1,7 @@
+import CropPageHero from '../crop/CropPageHero';
 import React, { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
-  Camera, Upload, Image as ImageIcon, Loader2, ArrowLeft, Sparkles,
+  Camera, Upload, Image as ImageIcon, Loader2, Sparkles,
   CheckCircle2, Leaf, Send, Trash2, Bot
 } from 'lucide-react';
 import bgHero from "../../assets/bgHero.png";
@@ -32,7 +32,6 @@ const SoilVisionBase = ({
   howItWorks = [],
   backTo = '/soil',
 }) => {
-  const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState(null);
   const [preview, setPreview] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -189,30 +188,16 @@ const SoilVisionBase = ({
   return (
     <div className="w-full min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
-        <div className="absolute -top-24 right-0 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 -z-10 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl">
-          <button onClick={() => navigate(backTo)} className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 hover:text-white transition-colors">
-            <ArrowLeft size={16} /> Back to Soil Hub
-          </button>
-          <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Sparkles size={14} className="text-lime-300" /> {badge}
-            </div>
-            <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {title}
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
-              {subtitle}
-            </p>
-          </div>
-        </div>
-      </section>
+      <CropPageHero
+        label={badge}
+        title={title}
+        description={subtitle}
+        backTo={backTo}
+        backLabel="Back to Soil Hub"
+      />
 
       <main className="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="-mt-7 grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="-mt-7 grid overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5 lg:grid-cols-[1.25fr_0.75fr]">
           {/* Left: Upload & Preview */}
           <section className="p-5 sm:p-8 lg:p-10">
             <div className="mb-8 flex items-start gap-4">

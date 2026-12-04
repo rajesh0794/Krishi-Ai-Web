@@ -1,10 +1,10 @@
-import bgHero from "../../assets/bgHero.png";
+import CropPageHero from './CropPageHero';
 import img1 from "../../assets/img1.jpg";
 import img2 from "../../assets/img2.jpg";
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   ArrowRight, TrendingUp, Droplets, ShieldAlert, Wallet, Calendar,
-  Printer, RotateCw, Leaf, CheckCircle2, AlertCircle, Sprout,
+  Printer, Leaf, CheckCircle2, AlertCircle, Sprout,
   Zap, TrendingDown, BarChart3, Clock, BookOpen, Search, X,
 } from 'lucide-react';
 
@@ -341,7 +341,7 @@ const CropSearchInput = ({ value, onChange, onSelect }) => {
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          className="w-full rounded-lg border border-slate-300 bg-slate-50 pl-9 pr-9 py-3 text-sm font-medium text-slate-800 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-9 py-3 text-sm font-medium text-slate-800 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
           placeholder="Start typing... e.g. Rice, Wheat, Maize"
           autoComplete="off"
           role="combobox"
@@ -669,28 +669,16 @@ export default function CropRotation() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 pt-16 sm:pt-20">
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 px-4 py-16 sm:px-6 sm:py-24">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `url(${bgHero})` }} />
-        <div className="absolute -top-40 right-0 h-80 w-80 rounded-full bg-green-500/20 blur-3xl" />
-        <div className="absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-green-300/30 bg-green-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-green-300">
-              <RotateCw size={14} /> Sustainable Agriculture
-            </div>
-            <h1 className="text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl leading-tight">
-              Plan your fields for 3 years. Build wealth <span className="text-green-400">sustainably.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200">
-              See exactly how crop rotation improves soil health, cuts fertilizer costs, and boosts profitability—mapped month by month for the next three seasons.
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="w-full min-h-screen bg-[#f7faf8] pt-16 sm:pt-20">
+      <CropPageHero
+        label="AI crop rotation plan"
+        title="Plan your next growing seasons."
+        description="Use your current crop and soil readings to generate a three-year rotation plan."
+        tip="Have your current crop and recent soil test values ready."
+      />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-10 mb-10">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="-mt-7 mb-10 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-10">
           <div className="mb-8">
             <h2 className="text-2xl font-extrabold text-slate-900">Field Information</h2>
             <p className="text-slate-500 mt-1">Enter your current crop and soil test data to generate a 3-year rotation plan.</p>
@@ -718,7 +706,7 @@ export default function CropRotation() {
                   name={field}
                   value={formData[field]}
                   onChange={handleChange}
-                  className="mt-2 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
+                  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
                   placeholder="Value"
                   step="any"
                   required
@@ -730,7 +718,7 @@ export default function CropRotation() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-green-800 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full rounded-xl bg-emerald-700 px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-green-800 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? 'Generating plan...' : 'Generate 3-Year Rotation Plan'}
                 {!isLoading && <ArrowRight size={18} />}

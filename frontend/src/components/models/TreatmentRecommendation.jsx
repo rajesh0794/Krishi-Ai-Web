@@ -1,3 +1,4 @@
+import CropPageHero from '../../mains/crop/CropPageHero';
 import React, { useState, useContext } from 'react';
 import { Pill, FlaskConical, Leaf, Calendar, X, AlertTriangle, ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
 import { DiseaseContext } from '../../context/DiseaseContext';
@@ -40,20 +41,17 @@ export default function TreatmentRecommendation() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] pt-20 sm:pt-24 font-sans">
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl flex flex-wrap items-center gap-2 sm:gap-3 leading-tight">
-            <Pill className="text-lime-300" /> Treatment Recommendation
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/80">
-            Get chemical and organic treatment plans for any crop disease.
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
+      <CropPageHero
+        label="Treatment recommendation"
+        title="Explore treatment options."
+        description="Find treatment recommendations for your crop and the identified disease."
+        backTo="/disease"
+        backLabel="Back to Disease Hub"
+      />
 
-      <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10 p-6 sm:p-8">
+      <main className="relative z-10 mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
+        <div className="overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5 p-6 sm:p-8">
           {plant && disease && (
             <div className="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-700">
               From diagnosis: <strong>{plant}</strong> — <strong>{disease}</strong>

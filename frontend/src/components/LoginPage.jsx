@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import krishiLogo from "../assets/Krishi-logo.svg";
+import { AUTH_RETURN_KEY, getGoogleAuthError, safeReturnPath } from '../lib/authFlow';
 
 const EyeIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -57,9 +58,12 @@ const LoginPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const { isLoggedIn, login, loginWithGoogle } = useAuth();
+  const { isLoggedIn, login, loginWithGoogle, googleAuthError, clearGoogleAuthError } = useAuth();
   const location = useLocation();
-  const from = location.state?.from || "/";
+  const [savedReturnPath] = useState(() => {
+    try { const path = sessionStorage.getItem(AUTH_RETURN_KEY); sessionStorage.removeItem(AUTH_RETURN_KEY); return path; } catch { return null; }
+  });
+  const from = safeReturnPath(location.state?.from || savedReturnPath || '/');
 
   if (isLoggedIn) return <Navigate to={from} replace />;
 
@@ -67,6 +71,7 @@ const LoginPage = () => {
     e.preventDefault();
     setIsLoading(true);
     setMessage("");
+    clearGoogleAuthError();
     try {
       await login(form.email, form.password);
     } catch (err) {
@@ -79,10 +84,11 @@ const LoginPage = () => {
   const handleGoogle = async () => {
     setGoogleLoading(true);
     setMessage("");
+    clearGoogleAuthError();
     try {
-      await loginWithGoogle();
+      await loginWithGoogle(from);
     } catch (err) {
-      setMessage(FIREBASE_ERRORS[err.code] || "Google sign-in failed.");
+      setMessage(getGoogleAuthError(err));
     } finally {
       setGoogleLoading(false);
     }
@@ -111,9 +117,9 @@ const LoginPage = () => {
             Track soil health, weather windows, and mandi prices in one place.
           </p>
 
-          {message && (
-            <div className="mb-5 px-4 py-3 rounded-[12px] text-[13.5px] font-medium border bg-[#FDEDEA] text-[#B3401F] border-[#F3CFC4]">
-              {message}
+          {(message || googleAuthError) && (
+            <div role="alert" className="mb-5 px-4 py-3 rounded-[12px] text-[13.5px] font-medium border bg-[#FDEDEA] text-[#B3401F] border-[#F3CFC4]">
+              {message || googleAuthError}
             </div>
           )}
 

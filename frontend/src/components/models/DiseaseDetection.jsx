@@ -1,3 +1,4 @@
+import CropPageHero from '../../mains/crop/CropPageHero';
 import React, { useState, useContext } from 'react';
 import { Upload, Bug, X, ArrowRight, Sparkles, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { DiseaseContext } from '../../context/DiseaseContext';
@@ -59,21 +60,17 @@ export default function DiseaseDetection() {
   const isHealthy = result?.status === 'Healthy';
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] pt-20 sm:pt-24 font-sans">
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-16">
-        <div className="absolute inset-0 -z-10 bg-[url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1920')] bg-cover bg-center opacity-15" />
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl flex flex-wrap items-center gap-2 sm:gap-3 leading-tight">
-            <Bug className="text-lime-300" /> Disease Detection
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/80">
-            Upload a plant image and select the crop type to detect diseases with AI.
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
+      <CropPageHero
+        label="Disease detection"
+        title="Check your plants for disease."
+        description="Upload a plant image and select the crop type to analyze visible symptoms."
+        backTo="/disease"
+        backLabel="Back to Disease Hub"
+      />
 
-      <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
-        <div className="grid lg:grid-cols-[1.25fr_0.75fr] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10">
+      <main className="relative z-10 mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
+        <div className="grid lg:grid-cols-[1.25fr_0.75fr] overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5">
           <section className="p-5 sm:p-8 lg:p-10">
             <div className="mb-6">
               <h2 className="text-xl font-extrabold text-slate-900">Upload Plant Image</h2>

@@ -1,0 +1,13 @@
+.farm-corner-icon {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #047857;
+  color: #fff;
+  box-shadow: 0 1px 5px #0008;
+  font: 700 12px/1 sans-serif;
+  cursor: grab;
+}
+
+.farm-corner-icon:active { cursor: grabbing; }

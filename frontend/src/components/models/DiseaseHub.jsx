@@ -1,6 +1,8 @@
 import React from 'react';
+import bgHero from '../../assets/bgHero.png';
+import '../../styles/CropDashboard.css';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bug, Activity, Pill, Shield, Bot, FileText, BarChart3, Leaf, ArrowRight } from 'lucide-react';
+import { Search, Bug, Activity, Pill, Shield, Bot, FileText, BarChart3, Leaf, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const modules = [
   { path: '/disease/identify', icon: Search, label: 'Plant Detection', desc: 'Identify plant species, detect diseases, and get remedies from photos', color: 'from-emerald-500 to-emerald-600', shadow: 'shadow-emerald-100' },
@@ -13,81 +15,68 @@ const modules = [
   { path: '/disease/history', icon: BarChart3, label: 'History', desc: 'View disease history and analytics dashboard', color: 'from-cyan-500 to-cyan-600', shadow: 'shadow-cyan-100' },
 ];
 
-const quickLinks = [
-  { path: '/disease/detect', label: 'Disease Detection', desc: 'Detect and classify plant diseases with AI' },
-  { path: '/disease/severity', label: 'Severity Assessment', desc: 'Assess disease severity and affected area percentage' },
-  { path: '/disease/treatment', label: 'Treatment', desc: 'Get chemical and organic treatment recommendations' },
+const cardStyles = [
+  ['from-emerald-600 to-emerald-700', 'bg-emerald-50 text-emerald-600', ['Plant identification', 'Photo analysis', 'Health insights']],
+  ['from-red-600 to-red-700', 'bg-red-50 text-red-600', ['Image analysis', 'Disease identification', 'Crop selection']],
+  ['from-amber-600 to-amber-700', 'bg-amber-50 text-amber-600', ['Affected area', 'Severity assessment', 'Visual analysis']],
+  ['from-blue-600 to-blue-700', 'bg-blue-50 text-blue-600', ['Treatment options', 'Crop-specific guidance', 'Care recommendations']],
+  ['from-teal-600 to-teal-700', 'bg-teal-50 text-teal-600', ['Preventive practices', 'Crop protection', 'Disease guidance']],
+  ['from-purple-600 to-purple-700', 'bg-purple-50 text-purple-600', ['Plant health questions', 'Treatment guidance', 'Prevention advice']],
+  ['from-indigo-600 to-indigo-700', 'bg-indigo-50 text-indigo-600', ['Disease reports']],
+  ['from-cyan-600 to-cyan-700', 'bg-cyan-50 text-cyan-600', ['Disease history']],
 ];
 
 export default function DiseaseHub() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] pt-20 sm:pt-24 font-sans">
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-10 bg-[url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1920')] bg-cover bg-center opacity-15" />
-        <div className="absolute -top-24 right-0 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl">
+        <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-10">
           <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Leaf size={14} className="text-lime-300" /> AI Plant Disease Intelligence
-            </div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
-              Protect your crops with AI-powered disease insights.
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
-              Identify plants, detect diseases early, assess severity, get treatment plans, and prevent future outbreaks — all in one platform.
-            </p>
+            <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">Plant Disease Intelligence Platform</h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">Identify plants, explore disease symptoms, and find guidance to care for your crops.</p>
+          </div>
+          <div className="crop-field hidden h-48 w-72 shrink-0 overflow-hidden rounded-3xl border border-emerald-200/20 md:block" aria-hidden="true">
+            <div className="crop-field-sun" />
+            <div className="crop-field-hills" />
+            <div className="crop-field-plants"><Leaf className="crop-field-plant crop-field-plant-small" /><Leaf className="crop-field-plant" /><Leaf className="crop-field-plant crop-field-plant-small" /></div>
           </div>
         </div>
       </section>
 
-      <main className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-emerald-950/10 sm:p-10">
+          <div className="mb-10 text-center"><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-green-600">Choose a module</p><h2 className="mb-3 text-2xl font-extrabold text-slate-800 sm:text-3xl">What would you like to do?</h2><div className="mx-auto h-1 w-16 rounded-full bg-green-600" /></div>
         {/* Module Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {modules.map((mod) => {
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {modules.map((mod, index) => {
             const Icon = mod.icon;
+            const [gradient, iconStyle, features] = cardStyles[index];
             return (
               <button
-                key={mod.path}
+                key={mod.label}
                 onClick={() => navigate(mod.path)}
-                className="group relative overflow-hidden rounded-2xl bg-white border border-slate-100 p-6 text-left shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-transparent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200"
               >
-                <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${mod.color} text-white shadow-lg ${mod.shadow}`}>
-                  <Icon size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-1">{mod.label}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">{mod.desc}</p>
-                <div className="mt-4 flex items-center gap-1 text-xs font-bold text-emerald-600 transition-all group-hover:gap-2">
-                  Open <ArrowRight size={14} />
-                </div>
+                <div className={`absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r ${gradient} opacity-80`} />
+                <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl ${iconStyle}`}><Icon className="h-6 w-6" /></div>
+                <h3 className="mb-2 text-lg font-extrabold text-slate-900">{mod.label}</h3>
+                <p className="mb-4 text-sm leading-relaxed text-slate-500">{mod.desc}</p>
+                <div className="mb-4 space-y-1.5">{features.map((feature) => <div key={feature} className="flex items-center gap-2 text-xs text-slate-400"><CheckCircle2 size={12} className="shrink-0 text-green-500" /><span>{feature}</span></div>)}</div>
+                <div className="flex items-center gap-1.5 text-sm font-bold text-green-600 transition-all group-hover:gap-2">Open module <ArrowRight size={15} /></div>
               </button>
             );
           })}
         </div>
 
-        {/* Quick Links Section */}
-        <div className="mt-12 bg-white rounded-2xl border border-slate-100 p-6 sm:p-8 shadow-sm">
-          <h2 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <Leaf className="text-emerald-600" size={20} />
-            Quick Actions
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {quickLinks.map((link) => (
-              <button
-                key={link.path}
-                onClick={() => navigate(link.path)}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 hover:bg-emerald-50 hover:border-emerald-200 transition-all text-left"
-              >
-                <div>
-                  <h4 className="font-bold text-slate-800 text-sm">{link.label}</h4>
-                  <p className="text-xs text-slate-500 mt-0.5">{link.desc}</p>
-                </div>
-                <ArrowRight size={16} className="text-emerald-600 shrink-0" />
-              </button>
-            ))}
-          </div>
+        </div>
+
+        <div className="mt-10 rounded-3xl bg-gradient-to-br from-green-700 to-emerald-600 p-8 text-center text-white sm:p-12">
+          <h2 className="mb-4 text-2xl font-extrabold sm:text-3xl">Modules work together seamlessly</h2>
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-emerald-50/80">Start by identifying your plant and examining symptoms, then explore treatment options and prevention guidance.</p>
         </div>
       </main>
     </div>

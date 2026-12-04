@@ -1,6 +1,14 @@
 {
     "rewrites": [
       {
+        "source": "/__/auth/:path*",
+        "destination": "https://krishi-ai-2c085.firebaseapp.com/__/auth/:path*"
+      },
+      {
+        "source": "/__/firebase/init.json",
+        "destination": "https://krishi-ai-2c085.firebaseapp.com/__/firebase/init.json"
+      },
+      {
         "source": "/(.*)",
         "destination": "/"
       }

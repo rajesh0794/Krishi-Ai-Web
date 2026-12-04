@@ -1,0 +1,52 @@
+.soil-profile {
+  position: relative;
+  background: linear-gradient(160deg, #164c34, #0b3023);
+}
+
+.soil-profile-sun {
+  position: absolute;
+  top: 22px;
+  right: 32px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #d6eea4;
+  opacity: .85;
+}
+
+.soil-profile-plant {
+  position: absolute;
+  left: calc(50% - 28px);
+  bottom: 47%;
+  width: 56px;
+  height: 56px;
+  color: #d2f4a2;
+  transform-origin: bottom center;
+  animation: soil-sway 3.5s ease-in-out infinite alternate;
+}
+
+.soil-profile-layers {
+  position: absolute;
+  inset: 53% 0 0;
+  border-top: 6px solid #7da95d;
+  background: linear-gradient(to bottom, #72543c 0 34%, #62452f 34% 68%, #4c3527 68%);
+}
+
+.soil-profile-roots {
+  position: absolute;
+  top: 54%;
+  left: calc(50% - 50px);
+  width: 100px;
+  height: 70px;
+  color: #d6bd91;
+  opacity: .8;
+}
+
+@keyframes soil-sway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soil-profile-plant { animation: none; }
+}

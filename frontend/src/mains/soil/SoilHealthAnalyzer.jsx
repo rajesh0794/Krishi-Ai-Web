@@ -1,7 +1,8 @@
+import CropPageHero from '../crop/CropPageHero';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  Activity, Loader2, ArrowLeft, Sparkles, CheckCircle2, 
+  Activity, Loader2, Sparkles, CheckCircle2, 
   Leaf, AlertTriangle, TrendingUp, AlertCircle
 } from 'lucide-react';
 import bgHero from "../../assets/bgHero.png";
@@ -86,30 +87,17 @@ const SoilHealthAnalyzer = () => {
   return (
     <div className="w-full min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-14 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${bgHero})` }} />
-        <div className="absolute -top-24 right-0 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 -z-10 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl">
-          <button onClick={() => navigate('/soil')} className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 hover:text-white transition-colors">
-            <ArrowLeft size={16} /> Back to Soil Hub
-          </button>
-          <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
-              <Sparkles size={14} className="text-lime-300" /> AI health assessment
-            </div>
-            <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              AI Soil Health Analyzer
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
-              Get a comprehensive health score with per-nutrient breakdown and actionable recommendations.
-            </p>
-          </div>
-        </div>
-      </section>
+      <CropPageHero
+        label="Soil health analyzer"
+        title="Understand your soil health."
+        description="Review a soil health assessment with nutrient breakdowns and practical guidance."
+        tip="Add your soil test readings before running an assessment."
+        backTo="/soil"
+        backLabel="Back to Soil Hub"
+      />
 
       <main className="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="-mt-7 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10">
+        <div className="-mt-7 overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5">
           <div className="p-5 sm:p-8 lg:p-10">
             {/* Action button */}
             {!result && !isLoading && (

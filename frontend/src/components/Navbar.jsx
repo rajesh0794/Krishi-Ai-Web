@@ -103,33 +103,38 @@ const Navbar = () => {
 
   const allDropdowns = [
     {
+      key: "farm",
+      label: "Farm",
+      paths: ["/farm-twin"],
+      items: [
+        { to: "/farm-twin", label: "Digital Farm Twin & Plantation" },
+      ],
+    },
+    {
       key: "crop",
       label: "Crops",
-      paths: ["/crop/dashboard", "/crop_recommendation", "/crop_Rotation_AI", "/crop-rotation-recommendation", "/crop-identification", "/prices"],
+      paths: ["/crop/dashboard", "/crop_recommendation", "/crop_Rotation_AI", "/crop-rotation-recommendation", "/crop-identification", "/crop_prices"],
       items: [
         { to: "/crop/dashboard", label: "Crop Dashboard" },
         { to: "/crop_recommendation", label: "Crop Recommendation" },
         { to: "/crop_Rotation_AI", label: "Crop Rotation" },
         { to: "/crop-rotation-recommendation", label: "Rotation Recommendation" },
         { to: "/crop-identification", label: "Crop Identification" },
-        { to: "/prices", label: "Price Prediction" },
+        { to: "/crop_prices", label: "Crop Prices" },
       ],
     },
     {
 key: "soil",
       label: "Soil",
-      paths: ["/soil", "/soil/image-analysis", "/soil/test-input", "/soil/health-analyzer", "/soil/fertilizer", "/soil/quality", "/soil/detection", "/soil/health-analysis", "/soil/health-rating", "/soil/visual-analysis"],
+      paths: ["/soil", "/soil/image-analysis", "/soil/test-input", "/soil/fertilizer", "/soil/quality", "/soil/detection"],
       items: [
         { to: "/soil", label: "Soil Hub Dashboard" },
         { to: "/soil/image-analysis", label: "Soil Image Analysis" },
         { to: "/soil/test-input", label: "Soil Test Input" },
-        { to: "/soil/health-analyzer", label: "Soil Health Analyzer" },
+        // { to: "/soil/health-analyzer", label: "Soil Health Analyzer" },
         { to: "/soil/fertilizer", label: "Fertilizer Recommendation" },
         { to: "/soil/quality", label: "Soil Quality Prediction" },
         { to: "/soil/detection", label: "Soil Detection (Vision)" },
-        { to: "/soil/health-analysis", label: "Soil Health Analysis (Vision)" },
-        { to: "/soil/health-rating", label: "Soil Health Rating (Vision)" },
-        { to: "/soil/visual-analysis", label: "Soil Visual Analysis (Vision)" },
       ],
     },
     {

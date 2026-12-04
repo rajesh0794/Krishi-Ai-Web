@@ -132,7 +132,7 @@ def train_all():
             # RandomForest for field crops (larger dataset)
             model = Pipeline([
                 ('scaler', StandardScaler()),
-                ('clf', RandomForestClassifier(n_estimators=300, random_state=42, n_jobs=-1))
+                ('clf', RandomForestClassifier(n_estimators=300, random_state=42, n_jobs=1))
             ])
             model.fit(X_train, y_train)
             print(f'   ✅ RandomForest trained')
@@ -146,7 +146,7 @@ def train_all():
                 'clf__C': [1, 10, 50, 100, 200],
                 'clf__gamma': ['scale', 'auto', 0.01, 0.1],
             }
-            grid = GridSearchCV(pipe, param_grid, cv=5, n_jobs=-1, scoring='accuracy', verbose=0)
+            grid = GridSearchCV(pipe, param_grid, cv=5, n_jobs=1, scoring='accuracy', verbose=0)
             grid.fit(X_train, y_train)
             model = grid
             print(f'   ✅ SVC trained (best params: {grid.best_params_})')

@@ -11,12 +11,9 @@ import SoilQuality from './mains/soil/SoilQuality';
 import SoilHub from './mains/soil/SoilHub';
 import SoilImageAnalysis from './mains/soil/SoilImageAnalysis';
 import SoilTestInput from './mains/soil/SoilTestInput';
-import SoilHealthAnalyzer from './mains/soil/SoilHealthAnalyzer';
+// import SoilHealthAnalyzer from './mains/soil/SoilHealthAnalyzer';
 import SoilFertilizerRecommendation from './mains/soil/SoilFertilizerRecommendation';
 import SoilDetection from './mains/soil/SoilDetection';
-import SoilHealthAnalysis from './mains/soil/SoilHealthAnalysis';
-import SoilHealthRating from './mains/soil/SoilHealthRating';
-import SoilVisualAnalysis from './mains/soil/SoilVisualAnalysis';
 import Footer from './components/Footer';
 import GoTop from './components/GoTop';
 import NotFound from './NotFound';
@@ -43,7 +40,6 @@ import AuthPage from './components/AuthPage';
 import WhyAI from './pages/WhyAI';
 import LoginPage from './components/LoginPage';
 import SignUpPage from './components/SignUpPage';
-import { AuthProvider } from './context/AuthContext';
 import TermsAndConditions from './components/TermsAndConditions';
 import CookiePolicy from './components/CookiePolicy';
 // import PlantTaskReminder from './mains/tools/PlantTaskReminder';
@@ -80,6 +76,7 @@ import { DiseaseProvider } from './context/DiseaseContext';
 // Nursery Platform
 // import NurseryHub from './components/models/NurseryHub';
 import CropHub from './components/models/CropDashboard';
+import FarmTwin from './mains/farm/FarmTwin';
 // import { NurseryProvider } from './context/NurseryContext';
 // Nursery Marketplace (new premium UI)
 // import NurseryMarketplace from './components/nursery/NurseryMarketplace';
@@ -116,7 +113,6 @@ const MainContent = () => {
         <Preloader />
       ) : (
         <div>
-          <AuthProvider>
             <GoTop />
             <AiChatbot />
             <ProgressScrollDown />
@@ -132,18 +128,16 @@ const MainContent = () => {
                 <Route path="/about" element={<About />} />
                 <Route path="/crop" element={<Navigate to="/crop_recommendation" replace />} />
                 <Route path="/crop_recommendation" element={<ProtectedRoute><Crop /></ProtectedRoute>} />
+                <Route path="/farm-twin" element={<FarmTwin />} />
                 {/* <Route path="/water-management" element={<ProtectedRoute><WaterManagement /></ProtectedRoute>} /> */}
                 {/* Soil Hub */}
                 <Route path="/soil" element={<ProtectedRoute><SoilHub /></ProtectedRoute>} />
                 <Route path="/soil/image-analysis" element={<ProtectedRoute><SoilImageAnalysis /></ProtectedRoute>} />
                 <Route path="/soil/test-input" element={<ProtectedRoute><SoilTestInput /></ProtectedRoute>} />
-                <Route path="/soil/health-analyzer" element={<ProtectedRoute><SoilHealthAnalyzer /></ProtectedRoute>} />
+                {/* <Route path="/soil/health-analyzer" element={<ProtectedRoute><SoilHealthAnalyzer /></ProtectedRoute>} /> */}
                 <Route path="/soil/fertilizer" element={<ProtectedRoute><SoilFertilizerRecommendation /></ProtectedRoute>} />
                 <Route path="/soil/quality" element={<ProtectedRoute><SoilQuality /></ProtectedRoute>} />
                 <Route path="/soil/detection" element={<ProtectedRoute><SoilDetection /></ProtectedRoute>} />
-                <Route path="/soil/health-analysis" element={<ProtectedRoute><SoilHealthAnalysis /></ProtectedRoute>} />
-                <Route path="/soil/health-rating" element={<ProtectedRoute><SoilHealthRating /></ProtectedRoute>} />
-                <Route path="/soil/visual-analysis" element={<ProtectedRoute><SoilVisualAnalysis /></ProtectedRoute>} />
                 {/* Disease Hub */}
                 <Route path="/disease" element={<ProtectedRoute><DiseaseProvider><DiseaseHub /></DiseaseProvider></ProtectedRoute>} />
                 <Route path="/disease/identify" element={<ProtectedRoute><DiseaseProvider><PlantIdentification /></DiseaseProvider></ProtectedRoute>} />
@@ -170,7 +164,8 @@ const MainContent = () => {
                 <Route path="/crop-identification" element={<ProtectedRoute><Cropidentification /></ProtectedRoute>} />
                 <Route path="/crop_Rotation_AI" element={<ProtectedRoute><CropRotationPlan /></ProtectedRoute>} />
                 <Route path="/code-of-conduct" element={<CodeOfConduct />} />
-                <Route path="/prices" element={<Prices />} />
+                <Route path="/prices" element={<Navigate to="/crop_prices" replace />} />
+                <Route path="/crop_prices" element={<Prices />} />
                 <Route path="/reports" element={<Reports />} />
                 <Route path="/aboutus" element={<AboutUs />} />
                 <Route path="/article" element={<Article />} />
@@ -204,7 +199,6 @@ const MainContent = () => {
               </Routes>
               <Footer />
             </div>
-          </AuthProvider>
         </div>
       )}
     </>

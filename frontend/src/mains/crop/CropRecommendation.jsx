@@ -354,7 +354,7 @@ const CropRecommendation = () => {
         setReport(null);
 
         try {
-            const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+            const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
             const url = `${base}/api/croprecommendation/predict`;
 
             const N  = parseFloat(formData.Nitrogen);
@@ -371,6 +371,7 @@ const CropRecommendation = () => {
                 setIsloading(false);
                 return;
             }
+            if ([N, P, K, R].some(value => value < 0)) { setError('Nutrient values and rainfall cannot be negative.'); setIsloading(false); return; }
             if (T < -50 || T > 60)  { setError('Temperature must be between -50 and 60 °C.'); setIsloading(false); return; }
             if (H < 0  || H > 100)  { setError('Humidity must be between 0 and 100 %.'); setIsloading(false); return; }
             if (ph < 0 || ph > 14)  { setError('Soil pH must be between 0 and 14.'); setIsloading(false); return; }
@@ -391,10 +392,10 @@ const CropRecommendation = () => {
                 method: 'POST',
                 body: JSON.stringify(payload),
             });
-            const data = await res.json();
+            const data = await res.json().catch(() => ({}));
 
             if (!res.ok) {
-                throw new Error(data?.detail || `Server error (${res.status})`);
+                throw new Error(typeof data?.detail === 'string' ? data.detail : `Prediction service returned an error (${res.status}).`);
             }
 
             // FastAPI returns: { Prediction, Confidence, Alternatives, AIInsight, Category, Source }
@@ -433,7 +434,7 @@ const CropRecommendation = () => {
                 }).catch(() => {}); // silent fail — history is optional
             }
         } catch (err) {
-            setError("Couldn't reach the prediction service. Please try again.");
+            setError(err instanceof TypeError ? "Couldn't reach the prediction service. Check that the Python API is running and try again." : err.message || 'The prediction could not be completed. Please try again.');
         } finally {
             setIsloading(false);
         }

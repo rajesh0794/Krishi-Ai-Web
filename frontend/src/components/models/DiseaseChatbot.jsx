@@ -1,3 +1,4 @@
+import CropPageHero from '../../mains/crop/CropPageHero';
 import React, { useState, useRef, useEffect, useContext } from 'react';
 import { Bot, Send, User, Sparkles } from 'lucide-react';
 import { DiseaseContext } from '../../context/DiseaseContext';
@@ -44,18 +45,17 @@ export default function DiseaseChatbot() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] pt-20 sm:pt-24 font-sans">
-      <section className="relative isolate overflow-hidden bg-emerald-950 px-4 py-10 sm:px-6 sm:py-14">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl flex flex-wrap items-center gap-2 sm:gap-3 leading-tight">
-            <Bot className="text-lime-300" /> AI Plant Doctor
-          </h1>
-          <p className="mt-2 text-sm text-emerald-50/80">Ask anything about plant diseases, treatments, and prevention.</p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
+      <CropPageHero
+        label="Plant health assistant"
+        title="Ask about plant health."
+        description="Ask questions about plant diseases, treatments, and prevention."
+        backTo="/disease"
+        backLabel="Back to Disease Hub"
+      />
 
-      <main className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-950/10">
+      <main className="relative z-10 mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
+        <div className="overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/5">
           {/* Context Bar */}
           {(plant || disease) && (
             <div className="bg-emerald-50 border-b border-emerald-100 px-5 py-3 text-xs text-emerald-700 flex flex-wrap gap-2 sm:gap-4">

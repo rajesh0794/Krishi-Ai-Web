@@ -8,3 +8,11 @@
 - `tests/` contains automated tests. The `verify*.py` and other scripts at the API root are manual diagnostics.
 
 Install dependencies from `requirements.txt`. Model artifacts, datasets and uploads are generally ignored by Git and must be supplied separately where required. API keys and other settings can be supplied through environment variables or an `.env` file; see `config.py` and the local example if available.
+
+For crop recommendations, place the training dataset at `api/Crop_recommendation.csv` and run `python -m croprecommendation.trainer` from `api/` to create the category model files in `api/models/`. Model files are not committed to Git. Categories absent from the dataset cannot be trained; use a compatible dataset containing the crops needed. Restart the API after installing or replacing models.
+# Mandi price data
+
+The crop prices page reads daily wholesale mandi records from the Open Government Data platform through `GET /api/prices/mandi`. Set `DATA_GOV_IN_API_KEY` in `api/.env` or the API server environment and restart the API. Obtain a key from https://data.gov.in/; keep it on the server, not in a `VITE_` variable. `DATA_GOV_IN_MANDI_RESOURCE_ID` can override the default resource ID `9ef84268-d588-465a-a308-a864a43d0070` if data.gov.in assigns access to a different compatible resource.
+
+The source reports daily market records, not live exchange quotes. Availability depends on the government API and the account's access; its API details page may report that the resource API is unavailable. The application shows an unavailable state instead of invented prices when a key or feed is unavailable.
+

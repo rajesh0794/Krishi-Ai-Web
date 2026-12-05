@@ -5,7 +5,7 @@ import { Send, Trash2, Bot, Loader2 } from 'lucide-react';
 const SUGGESTIONS = [
   { text: "Recommend best crops for this season", icon: "🌱" },
   { text: "How do I manage soil pH levels?", icon: "🧪" },
-  { text: "What's the weather forecast for today?", icon: "🌤️" },
+  { text: "How can I save water when irrigating?", icon: "🌤️" },
   { text: "Identify common plant diseases", icon: "🔍" },
 ];
 
@@ -33,24 +33,18 @@ const GeminiChat = () => {
     setIsLoading(true);
 
     try {
-      const res = await fetch('http://localhost:8080/api/generate-content/', {
+      const apiUrl = import.meta.env.VITE_CHATBOT_API_URL || `${(import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000').replace(/\/$/, '')}/api/chatbot`;
+      const res = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: `User query: ${msg}\nNote: Return ONLY the HTML body tags content.` }),
+        body: JSON.stringify({ prompt: msg }),
       });
       if (!res.ok) throw new Error('Server error');
       const data = await res.json();
-      const content = data.generatedText || 'Sorry, I could not process that request.';
+      const content = data.response || 'Sorry, I could not process that request.';
       setMessages(prev => [...prev, { role: 'assistant', text: content }]);
     } catch {
-      const fallbacks = [
-        "I'd recommend planting Rice, Wheat, or Maize this season based on your region.",
-        "To manage soil pH, add lime to raise pH or sulfur to lower it. Test your soil first.",
-        "Based on current data, expect moderate temperatures with a chance of rain in farming regions.",
-        "Common plant diseases include powdery mildew, leaf spot, and blight. Early detection is key!",
-      ];
-      const fallback = fallbacks[Math.floor(Math.random() * fallbacks.length)];
-      setMessages(prev => [...prev, { role: 'assistant', text: `<p>${fallback}</p>` }]);
+      setMessages(prev => [...prev, { role: 'assistant', text: 'Unable to reach the farming assistant. Check that the API server is running and try again.' }]);
     } finally {
       setIsLoading(false);
     }
@@ -102,7 +96,7 @@ const GeminiChat = () => {
                   <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                     <div className={`max-w-[75%] rounded-2xl p-4 ${msg.role === 'user' ? 'bg-green-600 text-white rounded-tr-sm' : 'bg-slate-100 text-slate-800 rounded-tl-sm border border-slate-200'}`}>
                       {msg.role === 'assistant' ? (
-                        <div className="text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: msg.text }} />
+                        <div className="whitespace-pre-wrap text-sm leading-relaxed">{msg.text}</div>
                       ) : (
                         <p className="text-sm">{msg.text}</p>
                       )}

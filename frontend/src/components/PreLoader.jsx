@@ -1,53 +1,17 @@
 import React from 'react';
-import "../index.css";
+import farmerIllustration from '../assets/farmer-preloader.png';
 
-const Preloader = () => {
+export default function Preloader() {
   return (
-    <div className="fixed inset-0 flex flex-col justify-center items-center bg-[#020804] z-[100]">
-      
-      {/* 1. Staircase Loader */}
-      <div className="loader-wrapper">
-        <div className="loader__bar bar-1"></div>
-        <div className="loader__bar bar-2"></div>
-        <div className="loader__bar bar-3"></div>
-        <div className="loader__bar bar-4"></div>
-        <div className="loader__bar bar-5"></div>
-        <div className="loader__ball"></div>
+    <div role="status" aria-live="polite" aria-label="Loading Krishi-AI" className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#004b2d] px-6 text-white">
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-[repeating-linear-gradient(165deg,transparent_0px,transparent_38px,rgba(255,255,255,0.035)_39px,rgba(255,255,255,0.035)_40px)]" />
+      <div className="relative flex flex-col items-center text-center">
+        <img src={farmerIllustration} alt="" className="h-40 w-40 rounded-full object-cover motion-safe:animate-pulse sm:h-48 sm:w-48" />
+        <p className="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">Krishi-AI</p>
+        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-100/75">Growing smarter, together</p>
+        <div aria-hidden="true" className="mt-7 h-1 w-24 overflow-hidden rounded-full bg-white/20"><div className="h-full w-1/2 rounded-full bg-white motion-safe:animate-pulse" /></div>
+        <span className="sr-only">Loading application</span>
       </div>
-
-      {/* 2. SVG Aurora Text Mask */}
-      <div className="svg-wrapper">
-        <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" className="w-full">
-          <defs>
-            <clipPath id="textClip">
-              <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" 
-                    className="high-font font-black text-[80px] uppercase">
-                Krishi-Ai
-              </text>
-            </clipPath>
-          </defs>
-
-          {/* This group is clipped to the text */}
-          <g clipPath="url(#textClip)">
-            {/* The background of the text */}
-            <rect width="100%" height="100%" fill="#111" />
-            
-            {/* The animated Aurora Blobs inside the text */}
-<circle cx="100" cy="60" r="80" fill="#1f3d2b" className="aurora-blob" />
-<circle cx="300" cy="40" r="100" fill="#2c553e" className="aurora-blob" style={{animationDelay: '-2s'}} />
-<circle cx="450" cy="80" r="80" fill="#0b2e22" className="aurora-blob" style={{animationDelay: '-5s'}} />
-<circle cx="200" cy="100" r="90" fill="#2f6f54" className="aurora-blob" style={{animationDelay: '-7s'}} />
-          </g>
-        </svg>
-      </div>
-
-      {/* 3. Subtitle */}
-      <p className="mt-8 text-green-400/40 text-xs md:text-sm tracking-[0.8em] uppercase font-bold">
-        Revolutionizing Agriculture
-      </p>
-
     </div>
   );
-};
-
-export default Preloader;
+}

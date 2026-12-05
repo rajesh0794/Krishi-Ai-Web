@@ -100,7 +100,7 @@ const MainContent = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsPreloaderVisible(false);
-    }, 5000);
+    }, 900);
     return () => clearTimeout(timer);
   }, []);
 

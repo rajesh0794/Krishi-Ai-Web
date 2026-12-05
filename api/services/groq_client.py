@@ -62,8 +62,8 @@ def _build_fallback_response(context: str, sources: List[Dict], has_context: boo
         )
     else:
         fallback_text = (
-            "I can help with agriculture, farming, crops, soil, irrigation, disease management, and Krishi-AI platform support. "
-            "Please ask something related to farming and I will assist you."
+            "I couldn't reach the live AI provider and couldn't find a relevant answer in the local knowledge base. "
+            "Please try again later."
         )
     return fallback_text, sources, has_context
 

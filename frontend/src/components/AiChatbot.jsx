@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { FaRobot, FaPaperPlane, FaSeedling, FaBookOpen, FaTimes, FaComments } from 'react-icons/fa';
 
-const API_URL = import.meta.env.VITE_CHATBOT_API_URL || `${(import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000').replace(/\/$/, '')}/api/chatbot`;
+const API_URL = import.meta.env.VITE_CHATBOT_API_URL || `${(import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000').replace(/\/$/, '')}/api/chatbot`;
 const QUICK_PROMPTS = ['How can I improve soil health?', 'Help me choose a crop', 'How can I save irrigation water?', 'How do I identify plant disease?'];
 
 export default function AiChatbot() {

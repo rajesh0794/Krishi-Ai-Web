@@ -2,24 +2,22 @@ import React from 'react';
 import bgHero from '../../assets/bgHero.png';
 import '../../styles/CropDashboard.css';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bug, Activity, Bot, FileText, BarChart3, Leaf, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Search, Bug, Activity, Bot, Flower2, Leaf, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const modules = [
-  { path: '/disease/identify', icon: Search, label: 'Plant Detection', desc: 'Identify plant species, detect diseases, and get remedies from photos', color: 'from-emerald-500 to-emerald-600', shadow: 'shadow-emerald-100' },
-  { path: '/disease/detect', icon: Bug, label: 'Disease Detection', desc: 'Detect and classify plant diseases with AI', color: 'from-red-500 to-red-600', shadow: 'shadow-red-100' },
+  { path: '/disease/identify', icon: Search, label: 'Plant Identification', desc: 'Identify plants and assess visible health symptoms from photos' },
+  { path: '/disease/flowers', icon: Flower2, label: 'Flower Diseases', desc: 'Assess visible disease symptoms in flowering plants' },
+  { path: '/disease/vegetables', icon: Bug, label: 'Vegetable Diseases', desc: 'Assess visible disease symptoms in vegetable plants' },
   { path: '/disease/severity', icon: Activity, label: 'Severity Assessment', desc: 'Assess disease severity and affected area percentage', color: 'from-orange-500 to-orange-600', shadow: 'shadow-orange-100' },
   { path: '/disease/chatbot', icon: Bot, label: 'AI Plant Doctor', desc: 'Chat with AI assistant about plant health', color: 'from-purple-500 to-purple-600', shadow: 'shadow-purple-100' },
-  { path: '/disease/history', icon: FileText, label: 'Disease Report', desc: 'Download comprehensive PDF reports', color: 'from-indigo-500 to-indigo-600', shadow: 'shadow-indigo-100' },
-  { path: '/disease/history', icon: BarChart3, label: 'History', desc: 'View disease history and analytics dashboard', color: 'from-cyan-500 to-cyan-600', shadow: 'shadow-cyan-100' },
 ];
 
 const cardStyles = [
   ['from-emerald-600 to-emerald-700', 'bg-emerald-50 text-emerald-600', ['Plant identification', 'Photo analysis', 'Health insights']],
-  ['from-red-600 to-red-700', 'bg-red-50 text-red-600', ['Image analysis', 'Disease identification', 'Crop selection']],
+  ['from-rose-600 to-rose-700', 'bg-rose-50 text-rose-600', ['Flower selection', 'Photo analysis', 'Care guidance']],
+  ['from-red-600 to-red-700', 'bg-red-50 text-red-600', ['Vegetable selection', 'Photo analysis', 'Care guidance']],
   ['from-amber-600 to-amber-700', 'bg-amber-50 text-amber-600', ['Affected area', 'Severity assessment', 'Visual analysis']],
   ['from-purple-600 to-purple-700', 'bg-purple-50 text-purple-600', ['Plant health questions', 'Treatment guidance', 'Prevention advice']],
-  ['from-indigo-600 to-indigo-700', 'bg-indigo-50 text-indigo-600', ['Disease reports']],
-  ['from-cyan-600 to-cyan-700', 'bg-cyan-50 text-cyan-600', ['Disease history']],
 ];
 
 export default function DiseaseHub() {
@@ -45,7 +43,7 @@ export default function DiseaseHub() {
 
       <main className="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 -mt-7">
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-emerald-950/10 sm:p-10">
-          <div className="mb-10 text-center"><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-green-600">Choose a module</p><h2 className="mb-3 text-2xl font-extrabold text-slate-800 sm:text-3xl">What would you like to do?</h2><div className="mx-auto h-1 w-16 rounded-full bg-green-600" /></div>
+          <div className="mb-10 text-center"><h2 className="mb-3 text-2xl font-extrabold text-slate-800 sm:text-3xl">Explore Disease</h2><div className="mx-auto h-1 w-16 rounded-full bg-green-600" /></div>
         {/* Module Cards */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {modules.map((mod, index) => {
@@ -70,10 +68,6 @@ export default function DiseaseHub() {
 
         </div>
 
-        <div className="mt-10 rounded-3xl bg-gradient-to-br from-green-700 to-emerald-600 p-8 text-center text-white sm:p-12">
-          <h2 className="mb-4 text-2xl font-extrabold sm:text-3xl">Modules work together seamlessly</h2>
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-emerald-50/80">Start by identifying your plant and examining symptoms, then explore treatment options and prevention guidance.</p>
-        </div>
       </main>
     </div>
   );

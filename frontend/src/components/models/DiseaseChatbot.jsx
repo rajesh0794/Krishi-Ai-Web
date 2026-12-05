@@ -22,7 +22,7 @@ export default function DiseaseChatbot() {
   };
 
   const handleSend = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() || isLoading) return;
     const userMsg = input.trim();
     setInput('');
     setMessages(prev => [...prev, { role: 'user', text: userMsg }]);
@@ -36,9 +36,10 @@ export default function DiseaseChatbot() {
         body: JSON.stringify({ message: userMsg, context: buildContext() }),
       });
       const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Plant Doctor is temporarily unavailable.');
       setMessages(prev => [...prev, { role: 'bot', text: data.reply || 'Sorry, I could not process that.' }]);
-    } catch {
-      setMessages(prev => [...prev, { role: 'bot', text: 'Sorry, I\'m having trouble connecting. Please try again.' }]);
+    } catch (err) {
+      setMessages(prev => [...prev, { role: 'bot', text: err.message === 'Failed to fetch' ? 'Could not connect to Plant Doctor. Check that the API server is running.' : err.message }]);
     } finally {
       setIsLoading(false);
     }
@@ -71,7 +72,7 @@ export default function DiseaseChatbot() {
                 {msg.role === 'bot' && (
                   <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-600"><Bot size={16} /></div>
                 )}
-                <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                <div className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.role === 'user' ? 'bg-emerald-700 text-white rounded-br-md' : 'bg-white border border-slate-200 text-slate-700 rounded-bl-md shadow-sm'
                 }`}>
                   {msg.text}
@@ -101,13 +102,14 @@ export default function DiseaseChatbot() {
             <div className="flex gap-3">
               <input
                 type="text"
+                aria-label="Ask Plant Doctor"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                 placeholder="Ask about symptoms, treatment, prevention..."
                 className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
               />
-              <button onClick={handleSend} disabled={!input.trim() || isLoading}
+              <button onClick={handleSend} disabled={!input.trim() || isLoading} aria-label="Send message"
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-700 text-white transition hover:bg-emerald-800 disabled:opacity-50">
                 <Send size={18} />
               </button>

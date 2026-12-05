@@ -18,7 +18,7 @@ async def crop_predict(data: CropPredictRequest):
 
     Uses ML models (RandomForest / SVC) per category:
     - field_crops, vegetables, flowers
-    Falls back to Gemini AI for low-confidence vegetable/flower predictions.
+    Prediction uses local models and does not require an API key.
     """
     try:
         result = await predict_crop(data.model_dump())
@@ -48,9 +48,9 @@ async def crop_recommend(data: CropRecommendRequest):
 
 @router.get("/accuracy", response_model=AccuracyResponse)
 async def crop_accuracy(category: Optional[str] = Query(None, description="Filter by category: field_crops, vegetables, flowers")):
-    """Evaluate model accuracy on the Crop_recommendation.csv dataset.
+    """Evaluate in-sample dataset agreement, including training examples.
 
-    Returns overall accuracy + per-category metrics (precision, recall, F1).
+    These metrics do not establish independent or field accuracy.
     """
     try:
         result = evaluate_accuracy(category)
@@ -58,6 +58,7 @@ async def crop_accuracy(category: Optional[str] = Query(None, description="Filte
             overall_accuracy=result['overall_accuracy'],
             per_category=[AccuracyMetrics(**m) for m in result['per_category']],
             total_samples=result['total_samples'],
+            evaluation_method=result['evaluation_method'],
         )
     except FileNotFoundError as e:
         raise HTTPException(status_code=500, detail=str(e))

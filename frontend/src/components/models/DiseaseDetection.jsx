@@ -3,13 +3,13 @@ import React, { useState, useContext } from 'react';
 import { Upload, Bug, X, ArrowRight, Sparkles, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { DiseaseContext } from '../../context/DiseaseContext';
 
-const CROPS = ['Tomato', 'Potato', 'Rice', 'Cotton', 'Maize', 'Wheat', 'Mango', 'Banana', 'Apple', 'Grapes', 'Chilli', 'Brinjal'];
+const CROPS = { Flowers: ['Rose', 'Marigold', 'Hibiscus', 'Chrysanthemum', 'Jasmine', 'Sunflower'], Vegetables: ['Tomato', 'Potato', 'Chilli', 'Brinjal', 'Okra', 'Cucumber', 'Cabbage', 'Cauliflower', 'Carrot', 'Beans'] };
 
-export default function DiseaseDetection() {
+export default function DiseaseDetection({ category }) {
   const { plant, setPlant, disease, setDisease } = useContext(DiseaseContext);
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
-  const [selectedCrop, setSelectedCrop] = useState(plant || '');
+  const [selectedCrop, setSelectedCrop] = useState(plant && (!category || CROPS[category].includes(plant)) ? plant : '');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
@@ -20,6 +20,7 @@ export default function DiseaseDetection() {
       return;
     }
     setImage(file);
+    setResult(null);
     const reader = new FileReader();
     reader.onload = (e) => setPreview(e.target.result);
     reader.readAsDataURL(file);
@@ -63,8 +64,8 @@ export default function DiseaseDetection() {
     <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
       <CropPageHero
         label="Disease detection"
-        title="Check your plants for disease."
-        description="Upload a plant image and select the crop type to analyze visible symptoms."
+        title={category ? `Check ${category.toLowerCase()} for disease.` : 'Check flowers and vegetables for disease.'}
+        description="Upload a clear photo and select your plant to assess visible symptoms."
         backTo="/disease"
         backLabel="Back to Disease Hub"
       />
@@ -114,11 +115,11 @@ export default function DiseaseDetection() {
               <label className="text-xs font-extrabold uppercase tracking-[0.1em] text-slate-600">Plant Type</label>
               <select
                 value={selectedCrop}
-                onChange={(e) => setSelectedCrop(e.target.value)}
+                onChange={(e) => { setSelectedCrop(e.target.value); setResult(null); }}
                 className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
               >
                 <option value="">Select plant type...</option>
-                {CROPS.map(c => <option key={c} value={c}>{c}</option>)}
+                {Object.entries(CROPS).filter(([group]) => !category || group === category).map(([group, crops]) => <optgroup key={group} label={group}>{crops.map(c => <option key={c} value={c}>{c}</option>)}</optgroup>)}
               </select>
             </div>
 
@@ -135,32 +136,38 @@ export default function DiseaseDetection() {
           </section>
 
           {/* Results */}
-          <aside className="relative overflow-hidden bg-emerald-900 p-6 text-white sm:p-8 lg:p-10">
-            <div className="absolute inset-0 bg-gradient-to-b from-emerald-800/35 to-emerald-950/85" />
-            <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800" className="absolute inset-0 h-full w-full object-cover opacity-30" alt="" aria-hidden="true" />
+          <aside className="relative border-t border-slate-100 bg-white p-6 text-slate-900 sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
             <div className="relative flex h-full flex-col">
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-50">
-                <Bug size={14} className="text-lime-300" /> Diagnosis
+              <div className="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-700">
+                <Bug size={14} /> Diagnosis
               </div>
 
               {result ? (
                 <div className="mt-6 space-y-4">
-                  <div className={`rounded-2xl border p-5 backdrop-blur-sm ${isHealthy ? 'bg-green-500/20 border-green-300/30' : 'bg-red-500/20 border-red-300/30'}`}>
+                  <div className={`rounded-2xl border p-5 ${isHealthy ? 'bg-emerald-50 border-emerald-200' : result.status === 'Unknown' ? 'bg-amber-50 border-amber-200' : 'bg-red-50 border-red-200'}`}>
                     <div className="flex items-center gap-2 mb-2">
-                      {isHealthy ? <CheckCircle2 size={20} className="text-green-300" /> : <AlertTriangle size={20} className="text-red-300" />}
-                      <span className={`text-xs font-bold uppercase tracking-wider ${isHealthy ? 'text-green-200' : 'text-red-200'}`}>{result.status}</span>
+                      {isHealthy ? <CheckCircle2 size={20} className="text-emerald-700" /> : <AlertTriangle size={20} className={result.status === 'Unknown' ? 'text-amber-700' : 'text-red-700'} />}
+                      <span className={`text-xs font-bold uppercase tracking-wider ${isHealthy ? 'text-emerald-700' : result.status === 'Unknown' ? 'text-amber-700' : 'text-red-700'}`}>{result.status}</span>
                     </div>
                     <h3 className="text-2xl font-extrabold">{result.disease}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{result.description}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600">This is an image-based assessment. Confirm uncertain results with a plant health expert.</p>
                     {result.confidence != null && (
-                      <p className="mt-2 text-sm text-emerald-100">Confidence: {result.confidence.toFixed(1)}%</p>
+                      <p className="mt-2 text-sm text-slate-700">Confidence: {result.confidence.toFixed(1)}%</p>
                     )}
                   </div>
+                  {[['Immediate care', result.remedy], ['Prevent future problems', result.prevention], ['Protect nearby plants', result.protection]].map(([title, advice]) => advice ? (
+                    <section key={title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                      <h4 className="text-sm font-bold text-emerald-800">{title}</h4>
+                      <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">{advice}</p>
+                    </section>
+                  ) : null)}
                 </div>
               ) : (
-                <div className="mt-auto">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-lime-300">Detect & Classify</p>
+                <div className="my-auto py-10">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700">Detect & Classify</p>
                   <h3 className="mt-3 text-xl font-extrabold leading-tight">Identify diseases early.</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-emerald-50/80">Results will show disease name, confidence, and health status.</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">Results will show visible symptoms and an assessment of plant health.</p>
                 </div>
               )}
             </div>

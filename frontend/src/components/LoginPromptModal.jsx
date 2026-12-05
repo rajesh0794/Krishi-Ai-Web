@@ -1,9 +1,10 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 
 const LoginPromptModal = ({ open, message, onContinue, onBack }) => {
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       <div className="w-full max-w-md rounded-[28px] bg-white p-6 shadow-2xl ring-1 ring-slate-200">
         <h2 className="text-xl font-bold text-slate-900 mb-2">Login to Continue</h2>
@@ -25,7 +26,8 @@ const LoginPromptModal = ({ open, message, onContinue, onBack }) => {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

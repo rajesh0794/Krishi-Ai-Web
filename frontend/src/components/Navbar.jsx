@@ -44,7 +44,7 @@ const Navbar = () => {
   const protectedPaths = new Set([
     '/chatbot', '/crop_recommendation', '/crop-rotation-recommendation', '/crop_Rotation_AI',
     '/crop-identification', '/water-management', '/soil',
-    '/disease', '/TaskReminder', '/Krishiai_chat',
+    '/disease', '/disease/detect', '/disease/flowers', '/disease/vegetables', '/TaskReminder', '/Krishiai_chat',
     '/PlantTaskReminder', '/Climate', '/nursery', '/nursery/search', '/nursery/orders',
     '/nursery/inventory', '/nursery/dashboard', '/nursery/profile',
   ]);
@@ -145,7 +145,8 @@ key: "soil",
       items: [
         { to: "/disease", label: "Disease Hub" },
         { to: "/disease/identify", label: "Plant Identification" },
-        { to: "/disease/detect", label: "Disease Detection" },
+        { to: "/disease/flowers", label: "Flower Diseases" },
+        { to: "/disease/vegetables", label: "Vegetable Diseases" },
         { to: "/disease/severity", label: "Severity Assessment" },
         // { to: "/disease/treatment", label: "Treatment" },
         // { to: "/disease/prevention", label: "Prevention Guide" },

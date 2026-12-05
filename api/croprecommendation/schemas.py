@@ -1,10 +1,11 @@
 """Pydantic models for crop prediction & recommendation endpoints."""
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Optional, List, Literal
 
 
 class CropPredictRequest(BaseModel):
-    category: str = Field("field_crops", description="Crop category: field_crops, vegetables, flowers")
+    category: Literal["field_crops", "vegetables", "flowers"] = "field_crops"
+    model_config = {"allow_inf_nan": False}
     Nitrogen: float = Field(..., ge=0, description="Nitrogen in kg/ha")
     Phosphorus: float = Field(..., ge=0, description="Phosphorus in kg/ha")
     Potassium: float = Field(..., ge=0, description="Potassium in kg/ha")
@@ -65,4 +66,5 @@ class AccuracyResponse(BaseModel):
     overall_accuracy: float
     per_category: List[AccuracyMetrics]
     total_samples: int
+    evaluation_method: str
 

@@ -13,4 +13,4 @@ async def disease_chatbot(data: DiseaseChatbotRequest):
         reply = await chat_with_plant_doctor(data.message, data.context)
         return DiseaseChatbotResponse(reply=reply)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=503, detail="Plant Doctor is temporarily unavailable. Please try again later.") from e

@@ -15,321 +15,28 @@ const soilFields = [
 const items = [
     { type: 'advantage', text: 'Helps farmers make data-driven decisions.' },
     { type: 'disadvantage', text: 'Requires accurate and up-to-date data for best results.' },
-    { type: 'advantage', text: 'Increases crop yield by selecting the most suitable crops.' },
+    { type: 'advantage', text: 'Suggests crops for further evaluation based on supplied conditions.' },
     { type: 'disadvantage', text: 'May involve initial costs for data collection and analysis tools.' },
-    { type: 'advantage', text: 'Reduces the risk of crop failure by considering environmental factors.' },
+    { type: 'disadvantage', text: 'Does not predict crop failure or account for all local conditions.' },
     { type: 'disadvantage', text: 'Dependent on technology, which can be a barrier for some farmers.' },
-    { type: 'advantage', text: 'Optimizes resource use like water and fertilizers.' },
+    { type: 'disadvantage', text: 'Requires local guidance on irrigation and fertilizer use.' },
     { type: 'disadvantage', text: 'May need ongoing support and updates to stay effective.' },
 ];
 
-/* ======================================================================
-   KNOWLEDGE BASE
-   This is NOT the prediction itself — the prediction (crop name + ideally
-   confidence + alternatives) comes from your ML model via the API call.
-   These tables are the "explainability + recommendation" layer that turns
-   a raw crop label into the rest of the report card. Swap any of these
-   for a real API/model call later (comments mark exactly where).
-   ====================================================================== */
-
-// Ideal agronomic ranges per crop — used to generate the "Why this crop?"
-// reasoning by comparing the farmer's actual inputs against them.
-const CROP_IDEAL_RANGES = {
-    Rice:      { temp: [20, 35], rainfall: [150, 300], ph: [5.5, 7.0], nitrogen: [60, 120] },
-    Maize:     { temp: [18, 32], rainfall: [60, 180],  ph: [5.5, 7.5], nitrogen: [60, 140] },
-    Cotton:    { temp: [21, 37], rainfall: [60, 110],  ph: [5.5, 8.0], nitrogen: [40, 100] },
-    Sugarcane: { temp: [20, 38], rainfall: [150, 250], ph: [6.0, 7.5], nitrogen: [80, 150] },
-    Wheat:     { temp: [10, 25], rainfall: [40, 100],  ph: [6.0, 7.5], nitrogen: [50, 100] },
-    Chickpea:  { temp: [10, 30], rainfall: [40, 90],   ph: [6.0, 7.5], nitrogen: [10, 40]  },
-    Mustard:   { temp: [10, 25], rainfall: [25, 75],   ph: [6.0, 7.5], nitrogen: [40, 80]  },
-};
-
-// Base yield (tons/hectare) under "ideal" conditions, adjusted by how
-// closely actual inputs match the ideal range. Replace with a real
-// regression model (e.g. CatBoost) endpoint when available — see
-// computeExpectedYield() below for where the API call would slot in.
-const CROP_BASE_YIELD = {
-    Rice: 5.5, Maize: 6.0, Cotton: 2.2, Sugarcane: 70,
-    Wheat: 3.5, Chickpea: 1.8, Mustard: 1.5,
-};
-
-// crop -> nitrogen-tier -> fertilizer plan
-const FERTILIZER_RULES = {
-    Rice: {
-        low:    { primary: 'Urea',         schedule: ['Urea (60 kg/acre)', 'Urea (30 kg/acre) — top dress'] },
-        medium: { primary: 'Urea + DAP',   schedule: ['Urea (50 kg/acre)', 'DAP (25 kg/acre)', 'Potash (10 kg/acre)'] },
-        high:   { primary: 'DAP + Potash', schedule: ['DAP (30 kg/acre)', 'Potash (15 kg/acre)'] },
-    },
-    Maize: {
-        low:    { primary: 'Urea + SSP',   schedule: ['Urea (50 kg/acre)', 'SSP (20 kg/acre)'] },
-        medium: { primary: 'Urea + DAP',   schedule: ['Urea (40 kg/acre)', 'DAP (20 kg/acre)'] },
-        high:   { primary: 'DAP + MOP',    schedule: ['DAP (25 kg/acre)', 'MOP (10 kg/acre)'] },
-    },
-    Cotton: {
-        low:    { primary: 'Urea + DAP',   schedule: ['Urea (35 kg/acre)', 'DAP (20 kg/acre)'] },
-        medium: { primary: 'DAP + Potash', schedule: ['DAP (25 kg/acre)', 'Potash (15 kg/acre)'] },
-        high:   { primary: 'Potash + Micronutrients', schedule: ['Potash (20 kg/acre)', 'Zinc Sulphate (5 kg/acre)'] },
-    },
-    DEFAULT: {
-        low:    { primary: 'Urea',         schedule: ['Urea (40 kg/acre)'] },
-        medium: { primary: 'Urea + DAP',   schedule: ['Urea (30 kg/acre)', 'DAP (15 kg/acre)'] },
-        high:   { primary: 'DAP + Potash', schedule: ['DAP (20 kg/acre)', 'Potash (10 kg/acre)'] },
-    },
-};
-
-const WATER_REQUIREMENT = {
-    Rice:      { level: 'High',   mm: '1200 - 1500 mm/season', frequency: 'Every 3-5 days' },
-    Maize:     { level: 'Medium', mm: '500 - 800 mm/season',   frequency: 'Every 7-10 days' },
-    Cotton:    { level: 'Medium', mm: '700 - 1300 mm/season',  frequency: 'Every 10-12 days' },
-    Sugarcane: { level: 'High',   mm: '1500 - 2500 mm/season', frequency: 'Every 5-7 days' },
-    Wheat:     { level: 'Low',    mm: '400 - 650 mm/season',   frequency: 'Every 12-15 days' },
-    DEFAULT:   { level: 'Medium', mm: '600 - 1000 mm/season',  frequency: 'Every 7-10 days' },
-};
-
-// Placeholder market prices (₹/quintal). In production, replace
-// getMarketPrice() below with a real Agmarknet API call.
-const MARKET_PRICE = {
-    Rice: 2600, Maize: 2200, Cotton: 7400, Sugarcane: 340,
-    Wheat: 2275, Chickpea: 5440, Mustard: 5650,
-};
-
-const ROTATION_SUGGESTIONS = {
-    Rice: ['Chickpea', 'Mustard', 'Wheat'],
-    Maize: ['Mustard', 'Chickpea', 'Wheat'],
-    Cotton: ['Wheat', 'Chickpea', 'Mustard'],
-    DEFAULT: ['Wheat', 'Chickpea', 'Mustard'],
-};
-
-/* ======================================================================
-   DERIVATION LOGIC — turns (crop, confidence, raw inputs) into the
-   full report. None of the numbers below are fixed sample values;
-   every function reads the farmer's actual form inputs.
-   ====================================================================== */
-
-function inRange(value, [min, max]) {
-    const v = parseFloat(value);
-    if (Number.isNaN(v)) return null;
-    return v >= min && v <= max;
-}
-
-// Builds the "Why this crop?" checklist by comparing actual inputs
-// against the predicted crop's ideal agronomic range.
-function computeReasons(crop, formData) {
-    const ranges = CROP_IDEAL_RANGES[crop];
-    const reasons = [];
-
-    if (!ranges) {
-        return [{ label: 'Suitability', value: 'Within accepted model parameters', ok: true }];
-    }
-
-    const checks = [
-        { key: 'Temperature', field: 'Temperature', unit: '°C', range: ranges.temp },
-        { key: 'Rainfall',    field: 'Rainfall',    unit: 'mm', range: ranges.rainfall },
-        { key: 'pH',          field: 'ph',          unit: '',   range: ranges.ph },
-        { key: 'Nitrogen',    field: 'Nitrogen',    unit: 'kg/ha', range: ranges.nitrogen },
-    ];
-
-    checks.forEach(({ key, field, unit, range }) => {
-        const raw = formData[field];
-        const ok = inRange(raw, range);
-        if (ok === null) return; // skip if field wasn't filled in
-        reasons.push({
-            label: key,
-            value: `${raw}${unit}`,
-            ok,
-            idealRange: `${range[0]}–${range[1]}${unit}`,
-        });
-    });
-
-    return reasons;
-}
-
-// Heuristic yield estimate: base yield scaled by how many of the
-// ideal-range checks passed. Swap this for a real model call, e.g.:
-//   const res = await fetch(`${API_BASE}/yield_predict`, { ... });
-function computeExpectedYield(crop, reasons) {
-    const base = CROP_BASE_YIELD[crop] ?? 3.0;
-    if (!reasons.length) return base.toFixed(1);
-    const passed = reasons.filter(r => r.ok).length;
-    const ratio = passed / reasons.length;
-    // ideal conditions -> ~full base yield, poor conditions -> as low as ~55%
-    const adjusted = base * (0.55 + 0.45 * ratio);
-    return adjusted.toFixed(1);
-}
-
-function getNitrogenTier(nitrogenValue) {
-    const n = parseFloat(nitrogenValue);
-    if (Number.isNaN(n)) return 'medium';
-    if (n < 40) return 'low';
-    if (n <= 90) return 'medium';
-    return 'high';
-}
-
-function computeFertilizer(crop, formData) {
-    const tier = getNitrogenTier(formData.Nitrogen);
-    const table = FERTILIZER_RULES[crop] ?? FERTILIZER_RULES.DEFAULT;
-    return { tier, ...table[tier] };
-}
-
-function getWaterRequirement(crop) {
-    return WATER_REQUIREMENT[crop] ?? WATER_REQUIREMENT.DEFAULT;
-}
-
-// Replace with a live Agmarknet (or similar mandi price) API call:
-//   const res = await fetch(`${API_BASE}/market_price?crop=${crop}`);
-function getMarketPrice(crop) {
-    return MARKET_PRICE[crop] ?? null;
-}
-
-function computeRevenue(crop, yieldTons) {
-    const pricePerQuintal = getMarketPrice(crop);
-    if (!pricePerQuintal) return null;
-    const quintals = parseFloat(yieldTons) * 10; // 1 ton = 10 quintals
-    return Math.round(quintals * pricePerQuintal);
-}
-
-// Risk level is rule-based on model confidence. If your API also exposes
-// disease/weather risk probabilities, blend them in here instead.
-function computeRiskLevel(confidence) {
-    if (confidence == null) return { level: 'Unknown', successProb: null };
-    if (confidence > 95) return { level: 'Low', successProb: confidence };
-    if (confidence > 80) return { level: 'Medium', successProb: confidence };
-    return { level: 'High', successProb: confidence };
-}
-
-function getRotationSuggestions(crop) {
-    return ROTATION_SUGGESTIONS[crop] ?? ROTATION_SUGGESTIONS.DEFAULT;
-}
-
-/* ======================================================================
-   REPORT CARD — purely a presentation layer over the derived data above
-   ====================================================================== */
-
-const SectionHeader = ({ emoji, title }) => (
-    <div className="flex items-center gap-2.5 mb-4">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-green-50 text-base">{emoji}</span>
-        <h4 className="text-xs font-extrabold text-slate-600 uppercase tracking-[0.14em]">{title}</h4>
+const ReportCard = ({ report }) => (
+    <div className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+        <div className="bg-emerald-700 px-6 py-9 text-center text-white">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-100">Suggested crop</p>
+            <h2 className="mt-2 text-4xl font-extrabold">{report.crop}</h2>
+            {report.confidence != null && <p className="mt-3 text-sm text-emerald-50">Model score: {report.confidence.toFixed(1)}%</p>}
+        </div>
+        <div className="space-y-5 p-6 sm:p-8">
+            <p className="text-sm leading-relaxed text-slate-700">This is a model suggestion based on the values entered. Its score is not a measured chance of success or accuracy for your field.</p>
+            {report.alternatives.length > 0 && <div><h3 className="font-bold text-slate-900">Other model suggestions</h3><p className="mt-2 text-sm text-slate-600">{report.alternatives.map(a => `${a.crop} (${a.confidence.toFixed(1)}% model score)`).join(' · ')}</p></div>}
+            <p className="rounded-xl bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">Check the crop, season, water availability, soil test units and local conditions with a local agricultural expert before planting. The model does not estimate yield, prices, fertilizer rates or crop failure risk.</p>
+        </div>
     </div>
 );
-
-const ReportCard = ({ report }) => {
-    const {
-        crop, confidence, alternatives, reasons,
-        fertilizer, water, expectedYield, marketPrice,
-        revenue, risk, rotation, aiInsight,
-    } = report;
-
-    const riskColor = risk.level === 'Low' ? 'text-green-600 bg-green-50 border-green-200'
-        : risk.level === 'Medium' ? 'text-amber-600 bg-amber-50 border-amber-200'
-        : 'text-red-600 bg-red-50 border-red-200';
-
-    return (
-        <div className="mt-8 sm:mt-10 bg-white border border-slate-100 rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden">
-            {/* Headline */}
-            <div className="bg-gradient-to-br from-green-700 to-emerald-600 px-5 py-8 sm:px-8 sm:py-10 text-center text-white">
-                <p className="text-green-100 font-bold uppercase tracking-[0.16em] text-[11px] sm:text-xs mb-2">Recommended Crop</p>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight break-words">{crop}</h2>
-                {confidence != null && (
-                    <p className="mt-2 text-green-100">Confidence: <span className="font-bold text-white">{confidence.toFixed(1)}%</span></p>
-                )}
-                {alternatives && alternatives.length > 0 && (
-                    <p className="mt-4 text-sm text-green-100">
-                        Alternatives: {alternatives.map(a => `${a.crop} (${a.confidence.toFixed(1)}%)`).join(' · ')}
-                    </p>
-                )}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 p-5 sm:p-8">
-                {/* Why this crop */}
-                <div>
-                    <SectionHeader emoji="🧠" title="Why this crop?" />
-                    <ul className="space-y-2">
-                        {reasons.map((r) => (
-                            <li key={r.label} className="flex flex-col gap-1 border-b border-slate-100 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                                <span className="font-medium text-slate-600">{r.label}</span>
-                                <span className={`break-words sm:text-right ${r.ok ? 'text-green-600 font-semibold' : 'text-red-500 font-semibold'}`}>
-                                    {r.value} {r.ok ? '✓' : '✗'}
-                                    {r.idealRange && <span className="text-gray-400 font-normal ml-1">(ideal {r.idealRange})</span>}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-
-                {/* Yield + Market */}
-                <div>
-                    <SectionHeader emoji="📈" title="Yield & Market" />
-                    <div className="space-y-3 text-sm">
-                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
-                            <span className="text-slate-600">Expected Yield</span>
-                            <span className="font-bold text-slate-800 sm:text-right">{expectedYield} tons/hectare</span>
-                        </div>
-                        {marketPrice && (
-                            <div className="flex justify-between">
-                                <span className="text-gray-600">Market Price</span>
-                                <span className="font-bold text-gray-800">₹{marketPrice.toLocaleString('en-IN')}/quintal</span>
-                            </div>
-                        )}
-                        {revenue && (
-                            <div className="flex justify-between">
-                                <span className="text-gray-600">Estimated Revenue</span>
-                                <span className="font-bold text-gray-800">₹{revenue.toLocaleString('en-IN')}/hectare</span>
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                {/* Fertilizer */}
-                <div>
-                    <SectionHeader emoji="🌿" title="Fertilizer Recommendation" />
-                    <p className="text-sm text-slate-600 mb-2">Primary: <span className="font-bold text-slate-800">{fertilizer.primary}</span></p>
-                    <ol className="list-decimal list-inside text-sm text-slate-600 space-y-1.5 leading-relaxed">
-                        {fertilizer.schedule.map((step, i) => <li key={i}>{step}</li>)}
-                    </ol>
-                </div>
-
-                {/* Water */}
-                <div>
-                    <SectionHeader emoji="💧" title="Water Requirement" />
-                    <div className="space-y-2 text-sm">
-                        <div className="flex justify-between"><span className="text-gray-600">Level</span><span className="font-bold text-gray-800">{water.level}</span></div>
-                        <div className="flex justify-between"><span className="text-gray-600">Estimated Need</span><span className="font-bold text-gray-800">{water.mm}</span></div>
-                        <div className="flex justify-between"><span className="text-gray-600">Irrigation Frequency</span><span className="font-bold text-gray-800">{water.frequency}</span></div>
-                    </div>
-                </div>
-
-                {/* Risk */}
-                <div>
-                    <SectionHeader emoji="⚠️" title="Risk Assessment" />
-                    <div className={`rounded-xl border px-4 py-3 text-sm font-semibold leading-relaxed ${riskColor}`}>
-                        Overall Risk: {risk.level}
-                        {risk.successProb != null && (
-                            <span className="block text-xs font-normal mt-1 opacity-80">Model success probability: {risk.successProb.toFixed(1)}%</span>
-                        )}
-                    </div>
-                </div>
-
-                {/* AI Insight */}
-                {aiInsight && (
-                    <div className="md:col-span-2 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-5 sm:p-6">
-                        <SectionHeader emoji="🤖" title="AI Agronomic Insight" />
-                        <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-line">{aiInsight}</p>
-                    </div>
-                )}
-
-                {/* Rotation */}
-                <div>
-                    <SectionHeader emoji="🔄" title="Next Season Rotation" />
-                    <div className="flex flex-wrap gap-2">
-                        {rotation.map((c) => (
-                            <span key={c} className="px-3 py-1.5 bg-slate-100 text-gray-700 text-sm font-medium rounded-full">{c}</span>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
 
 /* ======================================================================
    MAIN COMPONENT
@@ -409,20 +116,7 @@ const CropRecommendation = () => {
             const aiInsight = data?.AIInsight || null;
 
 
-            const reasons = computeReasons(crop, formData);
-            const expectedYield = computeExpectedYield(crop, reasons);
-            const fertilizer = computeFertilizer(crop, formData);
-            const water = getWaterRequirement(crop);
-            const marketPrice = getMarketPrice(crop);
-            const revenue = computeRevenue(crop, expectedYield);
-            const risk = computeRiskLevel(confidence);
-            const rotation = getRotationSuggestions(crop);
-
-            setReport({
-                crop, confidence, alternatives, reasons,
-                fertilizer, water, expectedYield, marketPrice,
-                revenue, risk, rotation, aiInsight,
-            });
+            setReport({ crop, confidence, alternatives });
 
             // Save to backend history (only if user is logged in)
             const token = localStorage.getItem('accessToken');

@@ -9,3 +9,6 @@ class DiseaseDetectionResponse(BaseModel):
     confidence: Optional[float] = Field(None, ge=0, le=100, description="Confidence percentage")
     plant: Optional[str] = Field(None, description="Plant/crop type")
     description: Optional[str] = Field(None, description="Brief disease description")
+    remedy: str = ""
+    prevention: str = ""
+    protection: str = ""

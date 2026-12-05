@@ -2,7 +2,7 @@
 import logging
 from fastapi import APIRouter, HTTPException, UploadFile, File
 from plant_identification.schemas import PlantIdentificationResponse
-from plant_identification.service import identify_plant
+from plant_identification.service import identify_plant, VisionUnavailable
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +32,9 @@ async def plant_identify(images: list[UploadFile] = File(...)):
     try:
         result = await identify_plant(image_bytes, image.filename or "image.jpg")
         return PlantIdentificationResponse(**result)
+    except VisionUnavailable as e:
+        raise HTTPException(status_code=503, detail=str(e)) from e
     except Exception as e:
         logger.exception("Plant identification failed")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=503, detail="Image analysis is unavailable. Check the server's vision API configuration and try again.")
 

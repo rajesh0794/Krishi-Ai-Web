@@ -7,6 +7,7 @@ import heroImage from '../assets/hero.jpg';
 
 // Components
 import Features from '../components/Features';
+import LoginPromptModal from '../components/LoginPromptModal';
 import About from './About';
 import Showcase from '../components/Showcase';
 import TestimonialSlider from '../components/TestimonialSlider';
@@ -107,30 +108,11 @@ export default function Home() {
         </div>
       </section>
 
-      {showLoginPrompt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
-          <div className="w-full max-w-md rounded-[28px] bg-white p-6 shadow-2xl ring-1 ring-slate-200">
-            <h2 className="text-xl font-bold text-slate-900 mb-2">Login to Continue</h2>
-            <p className="text-sm text-slate-600 mb-6">
-              You need to login before using this feature. Choose Continue to sign in, or Back to stay on the homepage.
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <button
-                onClick={handlePromptContinue}
-                className="rounded-2xl bg-green-700 px-4 py-3 text-sm font-semibold text-white hover:bg-green-800 transition"
-              >
-                Continue
-              </button>
-              <button
-                onClick={handlePromptBack}
-                className="rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
-              >
-                Back
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <LoginPromptModal
+        open={showLoginPrompt}
+        onContinue={handlePromptContinue}
+        onBack={handlePromptBack}
+      />
 
       {/* --- HOW IT WORKS SECTION --- */}
       {/* Reduced padding from py-16 to py-12 */}

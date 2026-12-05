@@ -14,6 +14,11 @@ DOCUMENTS/         Project notes and original project overview
 
 The Express API and FastAPI serve different purposes and both are used by the web application. Earlier Flask services live in `legacy/`; see [its README](legacy/README.md) before using them. The earlier project overview is retained in [DOCUMENTS](DOCUMENTS/project-vision-original.md).
 
+## run in net
+cd frontend
+npm.cmd run dev -- --host 0.0.0.0
+
+
 
 
 cd ~/OneDrive/Desktop/Krishi-Ai/api

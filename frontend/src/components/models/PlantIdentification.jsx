@@ -262,7 +262,7 @@ export default function PlantIdentification() {
                         {renderConfidence(result.disease_confidence)}
                       </>
                     ) : isHealthy ? (
-                      <p className="text-sm text-emerald-100">No disease detected. Plant appears healthy. 🎉</p>
+                      <p className="text-sm text-emerald-100">{isHealthy ? 'No visible disease identified.' : 'Unable to determine plant health from this image.'}</p>
                     ) : null}
                   </div>
 

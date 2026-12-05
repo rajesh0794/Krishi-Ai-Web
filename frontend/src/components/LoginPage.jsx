@@ -95,7 +95,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F7F2E7] p-6 lg:p-10 font-['Poppins']">
+    <main className="min-h-screen flex items-center justify-center bg-[#F7F2E7] px-4 py-8 sm:p-6 lg:p-10">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
         @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
@@ -103,7 +103,7 @@ const LoginPage = () => {
 
       <div className="w-full max-w-6xl grid md:grid-cols-2 bg-[#FFFDF9] rounded-[28px] shadow-[0_1px_2px_rgba(36,28,20,0.04),0_24px_60px_-24px_rgba(36,28,20,0.18)] border border-[#E4D9C4] overflow-hidden">
 
-        <div className="p-10 md:p-14 lg:p-16 flex flex-col justify-center">
+        <div className="p-6 sm:p-10 md:p-10 lg:p-14 flex flex-col justify-center min-w-0">
           <div className="flex items-center gap-2.5 mb-10">
             <img src={krishiLogo} alt="Krishi AI" className="w-9 h-9 object-contain flex-shrink-0" />
             <span className="font-semibold text-[19px] text-[#241C14]">Krishi AI</span>
@@ -125,10 +125,11 @@ const LoginPage = () => {
 
           <form className="flex flex-col gap-3.5" onSubmit={handleSignIn}>
             <div className="relative">
-              <label className="absolute left-4 -top-2 bg-[#FFFDF9] px-1.5 text-[11.5px] font-bold tracking-[0.06em] uppercase text-[#8B5E34]">
+              <label htmlFor="login-email" className="absolute z-10 left-4 -top-2 bg-[#FFFDF9] px-1.5 text-[11.5px] font-bold tracking-[0.06em] uppercase text-[#8B5E34]">
                 Email
               </label>
               <input
+                id="login-email"
                 type="email"
                 placeholder="you@farmname.com"
                 required
@@ -139,20 +140,22 @@ const LoginPage = () => {
             </div>
 
             <div className="relative">
-              <label className="absolute left-4 -top-2 bg-[#FFFDF9] px-1.5 text-[11.5px] font-bold tracking-[0.06em] uppercase text-[#8B5E34]">
+              <label htmlFor="login-password" className="absolute z-10 left-4 -top-2 bg-[#FFFDF9] px-1.5 text-[11.5px] font-bold tracking-[0.06em] uppercase text-[#8B5E34]">
                 Password
               </label>
               <input
+                id="login-password"
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 required
                 autoComplete="current-password"
-                className="w-full px-[18px] py-4 rounded-[14px] border-[1.5px] border-[#E4D9C4] bg-[#F7F2E7] focus:bg-white focus:border-[#1F5E3E] focus:ring-4 focus:ring-[#1F5E3E]/10 outline-none transition-all text-[15px] text-[#241C14] placeholder:text-[#A79A83]"
+                className="w-full px-[18px] pr-12 py-4 rounded-[14px] border-[1.5px] border-[#E4D9C4] bg-[#F7F2E7] focus:bg-white focus:border-[#1F5E3E] focus:ring-4 focus:ring-[#1F5E3E]/10 outline-none transition-all text-[15px] text-[#241C14] placeholder:text-[#A79A83]"
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#241C14] opacity-45 hover:opacity-90 transition-opacity"
               >
                 {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
@@ -226,7 +229,7 @@ const LoginPage = () => {
         </div>
 
       </div>
-    </div>
+    </main>
   );
 };
 

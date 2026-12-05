@@ -130,7 +130,7 @@ async def predict_crop(data: dict) -> dict:
     features = _add_features(N, P, K, T, H, ph, R)
     proba = model.predict_proba(features)[0]
     top_indices = np.argsort(proba)[::-1][:4]
-    classes = le.classes_
+    classes = le.inverse_transform(model.classes_.astype(int))
 
     prediction = classes[top_indices[0]]
     confidence = round(float(proba[top_indices[0]]) * 100, 2)
@@ -139,15 +139,8 @@ async def predict_crop(data: dict) -> dict:
         for i in top_indices[1:]
     ]
 
-    # For non-field crops with low confidence, use OpenAI
-    if category != 'field_crops' and confidence < 70:
-        openai_pred = await _openai_category_predict(category, data)
-        if openai_pred:
-            prediction = openai_pred
-            confidence = None
-            alternatives = []
-
-    ai_insight = await get_openai_insight(prediction, confidence, data)
+    # An LLM cannot validate or improve this model's recommendation on its own.
+    ai_insight = None
 
     return {
         'Prediction': prediction,
@@ -155,7 +148,7 @@ async def predict_crop(data: dict) -> dict:
         'Alternatives': alternatives,
         'AIInsight': ai_insight,
         'Category': category,
-        'Source': 'ML' if confidence else 'AI',
+        'Source': 'ML',
     }
 
 
@@ -298,5 +291,6 @@ def evaluate_accuracy(category: str = None) -> dict:
         'overall_accuracy': overall_acc,
         'per_category': per_category,
         'total_samples': total_all,
+        'evaluation_method': 'In-sample dataset agreement; includes training data and is not independent accuracy.',
     }
 

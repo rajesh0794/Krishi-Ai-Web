@@ -144,6 +144,8 @@ const MainContent = () => {
                 <Route path="/disease" element={<ProtectedRoute><DiseaseProvider><DiseaseHub /></DiseaseProvider></ProtectedRoute>} />
                 <Route path="/disease/identify" element={<ProtectedRoute><DiseaseProvider><PlantIdentification /></DiseaseProvider></ProtectedRoute>} />
                 <Route path="/disease/detect" element={<ProtectedRoute><DiseaseProvider><DiseaseDetection /></DiseaseProvider></ProtectedRoute>} />
+                <Route path="/disease/flowers" element={<ProtectedRoute><DiseaseProvider><DiseaseDetection key="flowers" category="Flowers" /></DiseaseProvider></ProtectedRoute>} />
+                <Route path="/disease/vegetables" element={<ProtectedRoute><DiseaseProvider><DiseaseDetection key="vegetables" category="Vegetables" /></DiseaseProvider></ProtectedRoute>} />
                 <Route path="/disease/severity" element={<ProtectedRoute><DiseaseProvider><DiseaseSeverity /></DiseaseProvider></ProtectedRoute>} />
                 {/* <Route path="/disease/treatment" element={<ProtectedRoute><DiseaseProvider><TreatmentRecommendation /></DiseaseProvider></ProtectedRoute>} /> */}
                 {/* <Route path="/disease/prevention" element={<ProtectedRoute><DiseaseProvider><DiseasePrevention /></DiseaseProvider></ProtectedRoute>} /> */}

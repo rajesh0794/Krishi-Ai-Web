@@ -38,6 +38,8 @@ async def price_overview():
     try:
         result = await get_price_overview()
         return result
+    except FileNotFoundError:
+        raise HTTPException(status_code=503, detail="Price forecast datasets are not installed on the server.")
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -48,6 +50,8 @@ async def commodity_detail(data: CommodityRequest):
     try:
         result = await get_commodity_detail(data.cropName)
         return result
+    except FileNotFoundError:
+        raise HTTPException(status_code=503, detail="Price forecast datasets are not installed on the server.")
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

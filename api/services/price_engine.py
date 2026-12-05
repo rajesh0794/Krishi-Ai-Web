@@ -3,6 +3,7 @@ import random
 import numpy as np
 import pandas as pd
 from datetime import datetime
+from functools import lru_cache
 from math import ceil
 from sklearn.tree import DecisionTreeRegressor
 from config import CROP_DATA_DIR
@@ -84,12 +85,13 @@ class CommodityModel:
         return self.name.split('.')[0]
 
 
+@lru_cache(maxsize=1)
 def _build_commodity_list():
     """Build list of CommodityModel instances."""
+    missing = [name for name in COMMODITY_DICT.values() if not (CROP_DATA_DIR / name).is_file()]
+    if missing:
+        raise FileNotFoundError("Price forecast datasets are not installed on the server.")
     return [CommodityModel(COMMODITY_DICT[key]) for key in COMMODITY_DICT]
-
-
-COMMODITY_LIST = _build_commodity_list()
 
 
 def _top_five(commodity_list, reverse=True):
@@ -161,6 +163,7 @@ def _forecast_helper(commodity, current_month, current_year):
 
 async def get_price_overview() -> dict:
     """Get price overview: top gainers, top losers, 6-month forecast."""
+    COMMODITY_LIST = _build_commodity_list()
     top_gainers = _top_five(COMMODITY_LIST, reverse=True)
     top_losers = _top_five(COMMODITY_LIST, reverse=False)
     six_months = _six_months_forecast(COMMODITY_LIST)
@@ -180,6 +183,7 @@ async def get_price_overview() -> dict:
 
 async def get_commodity_detail(crop_name: str) -> dict:
     """Get detailed forecast for a single commodity."""
+    COMMODITY_LIST = _build_commodity_list()
     name = crop_name.lower()
 
     # Find the commodity

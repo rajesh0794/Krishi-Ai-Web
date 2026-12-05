@@ -1,7 +1,7 @@
 const { Sequelize } = require('sequelize');
 const { DATABASE_URL } = require('./env');
 
-const sequelize = new Sequelize(DATABASE_URL, {
+const options = {
   dialect: 'postgres',
   logging: false,
   // Fail fast when Postgres is unreachable so the server can start without DB.
@@ -14,7 +14,13 @@ const sequelize = new Sequelize(DATABASE_URL, {
     idle: 10000,
     acquire: 5000,
   },
-});
+};
+
+// Models still need a Sequelize instance when the database is not configured.
+// No connection is opened until a database operation is attempted.
+const sequelize = DATABASE_URL
+  ? new Sequelize(DATABASE_URL, options)
+  : new Sequelize('postgres', 'postgres', '', { ...options, host: '127.0.0.1' });
 
 const connectDB = async () => {
   // No DATABASE_URL configured -> skip DB entirely (graceful dev fallback)

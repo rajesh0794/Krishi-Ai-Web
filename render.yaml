@@ -1,6 +1,7 @@
 services:
   - type: web
     name: krishi-ai-backend
+    plan: free
     runtime: node
     rootDir: backend
     buildCommand: npm ci
@@ -16,6 +17,7 @@ services:
 
   - type: web
     name: krishi-ai-api
+    plan: free
     runtime: python
     rootDir: api
     buildCommand: pip install -r requirements.txt

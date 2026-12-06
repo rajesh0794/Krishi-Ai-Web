@@ -107,6 +107,7 @@ const MainContent = () => {
   const normalizePath = (path) => path.toLowerCase().replace(/^\/+|\/+$/g, '');
   const hideNavbarRoutes = ['navigateproducts', '404'];
   const normalizedPath = normalizePath(location.pathname);
+  const isAuthPage = ['login', 'signup', 'forgot-password', 'verify-email', 'verification', 'auth-page', 'auth/success'].includes(normalizedPath);
   const hideNavbar = hideNavbarRoutes.includes(normalizedPath);
   return (
     <>
@@ -115,7 +116,7 @@ const MainContent = () => {
       ) : (
         <div>
             <GoTop />
-            <AiChatbot />
+            {!isAuthPage && <AiChatbot />}
             <ProgressScrollDown />
             <div>
               <Navbar />

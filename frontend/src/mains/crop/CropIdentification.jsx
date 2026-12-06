@@ -146,8 +146,8 @@ const CropIdentification = () => {
   const formatBotResponse = (text) => {
     let formatted = String(text)
       .replace(/&/g, "&amp;")
-      .replace(/</g, "<")
-      .replace(/>/g, ">");
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
 
     // Bold text
     formatted = formatted.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");

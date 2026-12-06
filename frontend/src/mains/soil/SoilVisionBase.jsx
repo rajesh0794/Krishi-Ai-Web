@@ -179,8 +179,8 @@ const SoilVisionBase = ({
     // Light formatting: preserve line breaks, bold **text**
     const escaped = String(text)
       .replace(/&/g, '&amp;')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\n/g, '<br/>');
     return <span dangerouslySetInnerHTML={{ __html: escaped }} />;

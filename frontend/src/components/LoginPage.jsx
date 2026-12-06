@@ -95,7 +95,7 @@ const LoginPage = () => {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#F7F2E7] px-4 py-8 sm:p-6 lg:p-10">
+    <main className="min-h-screen flex items-center justify-center bg-[#F7F2E7] px-4 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-24 lg:px-10 lg:pb-10 lg:pt-24">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
         @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }

@@ -5,10 +5,15 @@ function UseScrollToTop() {
   const location = useLocation();
 
   useEffect(() => {
-    if (location) {
+    const frame = window.requestAnimationFrame(() => {
+      if (location.hash) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) { target.scrollIntoView(); return; }
+      }
       window.scrollTo(0, 0);
-    }
-  }, [location]);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
 
   return null;
 }

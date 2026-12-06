@@ -125,7 +125,7 @@ const SignUpPage = () => {
   if (isLoggedIn) return <Navigate to="/" replace />;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F7F2E7] p-6 lg:p-10 font-['Poppins']">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F2E7] px-4 pb-8 pt-24 sm:px-6 lg:px-10 lg:pb-10 font-['Poppins']">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
         @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }

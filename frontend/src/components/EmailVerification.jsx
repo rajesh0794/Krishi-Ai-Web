@@ -51,7 +51,7 @@ const AccountVerificationPage = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-purple-400 to-pink-500 mt-10">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-purple-400 to-pink-500 px-4 pb-8 pt-24">
       <ToastContainer position="top-center" autoClose={5000} hideProgressBar newestOnTop />
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 bg-white shadow-lg rounded-lg overflow-hidden">
         <div className="hidden md:block">

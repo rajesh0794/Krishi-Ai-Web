@@ -9,14 +9,14 @@ import icon from "../assets/Krishi-logo.svg";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
-  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1280px)').matches);
   const { isLoggedIn, logout } = useAuth();
   const navbarRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)');
-    const update = (event) => setIsDesktop(event.matches);
+    const query = window.matchMedia('(min-width: 1280px)');
+    const update = (event) => { setIsDesktop(event.matches); setIsMenuOpen(false); setOpenDropdown(null); };
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
@@ -205,20 +205,14 @@ key: "soil",
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          onClick={(e) => {
-            if (window.location.pathname === "/") {
-              e.preventDefault();
-              window.location.reload();
-            }
-            closeAll();
-          }}
+          onClick={closeAll}
           className="flex flex-shrink-0 items-center rounded-lg px-2.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
         >
           <img src={icon} alt="Krishi Logo" className="h-7 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
-        <div className="ml-4 hidden h-full items-center gap-0.5 lg:flex xl:ml-8 xl:gap-2">
+        <div className="ml-4 hidden h-full items-center gap-0.5 xl:ml-8 xl:flex xl:gap-2">
           <NavLink to="/" end className={navLinkClass} onClick={closeAll}>
             Home
           </NavLink>
@@ -271,7 +265,7 @@ key: "soil",
                                 </NavLink> */}
         </div>
 
-        <div className="ml-auto hidden items-center gap-3 lg:flex">
+        <div className="ml-auto hidden items-center gap-3 xl:flex">
           <div className="rounded-lg bg-white/70 px-1 py-0.5">
             {isDesktop && <GoogleTranslate />}
           </div>
@@ -285,14 +279,14 @@ key: "soil",
             </div>
           ) : (
             <Link to="/login" onClick={closeAll}
-              className="rounded-lg bg-emerald-800 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-900">
+              className="whitespace-nowrap rounded-lg bg-emerald-800 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-900">
               Sign in <span aria-hidden="true" className="ml-1">↗</span>
             </Link>
           )}
         </div>
 
         <button onClick={() => setIsMenuOpen(!isMenuOpen)} type="button"
-          className="ml-auto rounded-lg border border-emerald-900/20 p-2 text-emerald-900 transition-colors hover:bg-emerald-50 lg:hidden" aria-label="Toggle menu" aria-expanded={isMenuOpen}>
+          className="ml-auto rounded-lg border border-emerald-900/20 p-2 text-emerald-900 transition-colors hover:bg-emerald-50 xl:hidden" aria-label="Toggle menu" aria-expanded={isMenuOpen}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
@@ -302,9 +296,9 @@ key: "soil",
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="max-h-[80vh] overflow-y-auto border-t border-emerald-950/10 bg-[#f7faf6] shadow-lg lg:hidden">
+        <div className="max-h-[80vh] overflow-y-auto border-t border-emerald-950/10 bg-[#f7faf6] shadow-lg xl:hidden">
           <div className="space-y-1 px-4 py-4">
-            <div className="px-3 pb-2 lg:hidden">{!isDesktop && <GoogleTranslate />}</div>
+            <div className="px-3 pb-2 xl:hidden">{!isDesktop && <GoogleTranslate />}</div>
             <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700/70">Explore Krishi AI</p>
             <NavLink to="/" end onClick={closeAll}
               className={({ isActive }) => `block px-3 py-2.5 rounded-lg text-[15px] font-semibold ${isActive ? "bg-green-50 text-green-700" : "text-gray-700 hover:bg-gray-50"}`}>

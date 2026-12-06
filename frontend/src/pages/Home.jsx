@@ -67,8 +67,8 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             {/* Title increased to 38px exactly */}
-            <h1 className="text-[38px] font-extrabold tracking-tight text-slate-900 leading-tight">
-              <span className="block mb-1">Welcome to Krishi-Ai</span>
+            <h1 className="text-3xl sm:text-[38px] font-extrabold tracking-tight text-slate-900 leading-tight">
+              <span className="block mb-1">Welcome to <span className="whitespace-nowrap">Krishi-AI</span></span>
               <span className="block text-green-700">Intelligent Farming Starts Here</span>
             </h1>
             

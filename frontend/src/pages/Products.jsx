@@ -19,7 +19,7 @@ const groups = [
     { name: 'Soil Image Analysis', description: 'Upload a photo for soil image analysis.', path: '/soil/image-analysis', icon: Camera },
     { name: 'Soil Test Input', description: 'Enter soil test readings or upload a soil report.', path: '/soil/test-input', icon: Activity },
     { name: 'Fertilizer Scanner', description: 'Read a bag label and scale an existing application rate.', path: '/soil/fertilizer', icon: Leaf },
-    { name: 'NPK Calculator', description: 'Explore a calculator for nutrient inputs.', path: '/npk-calculator', icon: FlaskConical },
+    { name: 'NPK Calculator', description: 'Scale known nutrient rates to your field area.', path: '/npk-calculator', icon: FlaskConical },
   ] },
   { id: 'health', label: 'Plant health', color: 'rose', icon: Flower2, title: 'Care for your plants', description: 'Explore photo-based observations and ask the plant health assistant.', tools: [
     { name: 'Plant Identification', description: 'Identify a plant and review visible health symptoms.', path: '/disease/identify', icon: Search },
@@ -34,7 +34,7 @@ const groups = [
     { name: 'Climate', description: 'Explore available weather information.', path: '/Climate', icon: CloudSun },
     { name: 'Agriculture News', description: 'Read agricultural news and updates.', path: '/news', icon: Newspaper },
     { name: 'Krishi AI Chat', description: 'Ask the agricultural assistant a question.', path: '/Krishiai_chat', icon: Bot },
-    { name: 'Mushroom Edibility', description: 'Explore the mushroom classification tool.', path: '/MushroomEdibility', icon: Sprout },
+    { name: 'Mushroom Photo Checker', description: 'View information about the unavailable photo checker.', path: '/MushroomEdibility', icon: Sprout },
   ] },
 ];
 

@@ -39,7 +39,7 @@ function AboutUs() {
 
             <div className="space-y-4">
               <div className="bg-white/80 backdrop-blur-sm p-6 rounded-xl border-l-4 border-green-600 shadow-sm">
-                <h3 className="text-lg font-semibold text-green-700 mb-2">🌟 Our Mission</h3>
+                <h3 className="text-lg font-semibold text-green-700 mb-2"> Our Mission</h3>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   We aim to empower farmers with innovative solutions that harness the power of AI, 
                   enabling them to achieve better yields, reduce waste, and promote sustainable farming practices.
@@ -47,7 +47,7 @@ function AboutUs() {
               </div>
 
               <div className="bg-white/80 backdrop-blur-sm p-6 rounded-xl border-l-4 border-green-500 shadow-sm">
-                <h3 className="text-lg font-semibold text-green-700 mb-2">🤔 How it Works!</h3>
+                <h3 className="text-lg font-semibold text-green-700 mb-2"> How it Works!</h3>
                 <ul className="text-sm text-slate-700 space-y-2">
                   <li className="flex gap-2">
                     <span className="text-green-600 font-bold">✔</span> 

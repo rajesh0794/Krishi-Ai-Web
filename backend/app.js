@@ -11,6 +11,7 @@ const shopRoutes = require("./modules/shop/product.routes");
 const cropRoutes = require("./modules/crop/crop.routes");
 const nurseryRoutes = require("./modules/nursery/nursery.routes");
 const marketRoutes = require("./modules/market/market.routes");
+const feedbackRoutes = require("./modules/feedback/feedback.routes");
 
 const errorMiddleware = require("./middleware/error.middleware");
 
@@ -31,6 +32,7 @@ app.use("/api/shop", shopRoutes);
 app.use("/api/crop", cropRoutes);
 app.use("/api/nursery", nurseryRoutes);
 app.use("/api/market", marketRoutes);
+app.use("/api/feedback", feedbackRoutes);
 
 // Health check
 app.get("/", (req, res) => {

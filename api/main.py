@@ -9,6 +9,7 @@ Consolidates all Flask API services into a single FastAPI app with:
 - Unified error handling
 """
 import sys
+import logging
 from pathlib import Path
 
 # Ensure the project root is in sys.path
@@ -20,6 +21,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from config import CORS_ORIGINS, HOST, PORT
+
+logger = logging.getLogger(__name__)
 
 
 def create_app() -> FastAPI:
@@ -59,9 +62,10 @@ def create_app() -> FastAPI:
     # ---- Global Exception Handler ----
     @app.exception_handler(Exception)
     async def global_exception_handler(request: Request, exc: Exception):
+        logger.exception("Unhandled API error on %s %s", request.method, request.url.path, exc_info=exc)
         return JSONResponse(
             status_code=500,
-            content={"error": str(exc), "detail": "An internal error occurred."},
+            content={"detail": "An internal error occurred."},
         )
 
     # ---- Register Routers (Consolidated) ----

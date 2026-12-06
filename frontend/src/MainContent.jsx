@@ -36,7 +36,6 @@ import React, { useState, useEffect } from "react";
 import Climate from './mains/tools/Climate';
 import Products from "./pages/Products";
 // import Market from './pages/Market';
-import AuthPage from './components/AuthPage';
 import WhyAI from './pages/WhyAI';
 import LoginPage from './components/LoginPage';
 import SignUpPage from './components/SignUpPage';
@@ -56,7 +55,6 @@ import Profile from './components/Profile';
 import ProtectedRoute from './components/ProtectedRoute';
 import ForgotPasswordPage from './components/ForgotPassword';
 import AccountVerificationPage from './components/EmailVerification';
-import OAuthSuccess from './components/OAuthSuccess';
 import GeminiChat from './mains/tools/GeminiChat';
 import ResendVerificationPage from './components/ResendVerification';
 // import DiscussionForum from './components/DiscussionForum';
@@ -187,10 +185,10 @@ const MainContent = () => {
                 <Route path="/products" element={<Products />} />
                 <Route path="/explore" element={<Products />} />
                 {/* <Route path="/market" element={<Market />} /> */}
-                <Route path="/Auth-page" element={<AuthPage />} />
+                <Route path="/Auth-page" element={<Navigate to="/login" replace />} />
                 <Route path="/whyai" element={<WhyAI />} />
                 <Route path="/login" element={<LoginPage />} />
-                <Route path="/auth/success" element={<OAuthSuccess />} />
+                <Route path="/auth/success" element={<Navigate to="/login" replace />} />
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/signup" element={<SignUpPage />} />
                 <Route path="/verify-email" element={<AccountVerificationPage />} />

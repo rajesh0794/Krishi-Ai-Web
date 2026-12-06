@@ -46,6 +46,8 @@ pip install -r requirements.txt
 
 FastAPI documentation is available at `http://localhost:8000/docs`. Some prediction endpoints require model files or datasets that are not included in Git; see [the API guide](api/README.md).
 
+To run the Python API tests, install `requirements-dev.txt` in the API environment and run `python -m pytest tests`. The tests mock provider calls; they do not verify live API credentials.
+
 In another terminal:
 
 ```bash
@@ -54,7 +56,7 @@ npm install
 npm run dev
 ```
 
-The frontend normally runs at `http://localhost:5173`. Its Express URL can be configured with `VITE_BACKEND_URL`; individual AI features may require additional configuration.
+The frontend normally runs at `http://localhost:5173`. Its Express URL can be configured with `VITE_BACKEND_URL`. FastAPI requests use the Vite `/api` proxy locally; set `VITE_CROP_API_URL` to the FastAPI service URL when deploying the frontend. Individual AI features may require additional configuration.
 
 ## Deploy the APIs on Render
 

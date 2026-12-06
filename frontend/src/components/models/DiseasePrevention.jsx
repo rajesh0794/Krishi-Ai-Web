@@ -18,7 +18,7 @@ export default function DiseasePrevention() {
     if (!selectedPlant || !selectedDisease) { setError('Please select both plant and disease.'); return; }
     setIsLoading(true); setError(null);
     try {
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const res = await fetch(`${base}/api/disease-prevention`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

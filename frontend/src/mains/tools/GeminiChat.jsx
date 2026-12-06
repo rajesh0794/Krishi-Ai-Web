@@ -33,7 +33,7 @@ const GeminiChat = () => {
     setIsLoading(true);
 
     try {
-      const apiUrl = import.meta.env.VITE_CHATBOT_API_URL || `${(import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000').replace(/\/$/, '')}/api/chatbot`;
+      const apiUrl = import.meta.env.VITE_CHATBOT_API_URL || `${(import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '')}/api/chatbot`;
       const res = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

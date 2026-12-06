@@ -23,7 +23,7 @@ export default function TreatmentRecommendation() {
     setError(null);
 
     try {
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const res = await fetch(`${base}/api/treatment-recommendation`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

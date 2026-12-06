@@ -80,7 +80,7 @@ const Reports = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const url = `${import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000'}/api/prices/commodity`;
+        const url = `${(import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '')}/api/prices/commodity`;
         const response = await fetch(url, {
           method: "POST",
           headers: {

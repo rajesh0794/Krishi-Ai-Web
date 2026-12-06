@@ -58,7 +58,7 @@ const SoilTestInput = () => {
     setSuccess(null);
 
     try {
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const payload = {
         ...Object.fromEntries(
           SOIL_FIELDS.map(f => [f.key, parseFloat(formData[f.key])])
@@ -102,7 +102,7 @@ const SoilTestInput = () => {
       const formData = new FormData();
       formData.append('pdf', file);
 
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const res = await fetch(`${base}/api/soil-test/ocr`, {
         method: 'POST',
         body: formData,

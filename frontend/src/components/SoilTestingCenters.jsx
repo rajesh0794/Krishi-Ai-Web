@@ -23,7 +23,7 @@ export default function SoilTestingCenters() {
     if (!location.trim()) { setError('Please enter a location'); return; }
     setError(''); setLabs([]); setLoading(true);
     try {
-      const response = await axios.post('http://localhost:8000/api/soil-labs', { location }, { timeout: 40000 });
+      const response = await axios.post(`${(import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '')}/api/soil-labs`, { location }, { timeout: 40000 });
       if (response.status === 200 && Array.isArray(response.data)) {
         if (response.data.length === 0) setError('No labs found in this area. Try a nearby city.');
         else setLabs(response.data);

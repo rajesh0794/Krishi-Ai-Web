@@ -60,7 +60,7 @@ const SoilImageAnalysis = () => {
       const formData = new FormData();
       formData.append('image', selectedImage);
 
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const res = await fetch(`${base}/api/soil-image-analysis`, {
         method: 'POST',
         body: formData,

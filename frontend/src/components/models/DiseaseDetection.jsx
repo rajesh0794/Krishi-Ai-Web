@@ -37,7 +37,7 @@ export default function DiseaseDetection({ category }) {
     setResult(null);
 
     try {
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const formData = new FormData();
       formData.append('image', image);
       if (!autoIdentify && selectedCrop) formData.append('plant', selectedCrop);

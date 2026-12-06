@@ -2,7 +2,7 @@
 import { ArrowLeft, ArrowRight, ExternalLink, Leaf, MapPin, RefreshCw, Search, Sprout } from 'lucide-react';
 import CropImages from './CropImages';
 
-const API_BASE = import.meta.env.VITE_CROP_API_URL || '';
+const API_BASE = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
 const PAGE_SIZE = 100;
 const additionalCrops = [
   'Wheat', 'Rice', 'Cotton', 'Sesamum', 'Safflower', 'Soyabean', 'Sugarcane',

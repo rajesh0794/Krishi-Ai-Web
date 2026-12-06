@@ -103,7 +103,7 @@ const SoilVisionBase = ({
       formData.append('image', selectedImage);
       formData.append('mode', mode);
 
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const res = await fetch(`${base}/api/soil-vision/analyze`, {
         method: 'POST',
         body: formData,
@@ -145,7 +145,7 @@ const SoilVisionBase = ({
     setIsChatLoading(true);
 
     try {
-      const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+      const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
       const res = await fetch(`${base}/api/soil-vision/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { DiseaseContext } from '../../context/DiseaseContext';
 
-const API_BASE = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
+const API_BASE = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
 
 const SUGGESTED_CROPS = [
   'Tomato', 'Potato', 'Rice', 'Wheat', 'Maize', 'Cotton',

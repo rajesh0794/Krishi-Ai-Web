@@ -32,11 +32,11 @@ async def identify_crop(image: UploadFile = File(..., description="Crop image (J
             detail=f"Unsupported file type: {image.content_type}. Use JPG, PNG, or WEBP.",
         )
 
-    image_bytes = await image.read()
-    if len(image_bytes) > MAX_SIZE_MB * 1024 * 1024:
+    image_bytes = await image.read(MAX_SIZE_MB * 1024 * 1024 + 1)
+    if not image_bytes or len(image_bytes) > MAX_SIZE_MB * 1024 * 1024:
         raise HTTPException(
             status_code=400,
-            detail=f"Image too large. Max size is {MAX_SIZE_MB}MB.",
+            detail=f"Image must be non-empty and no larger than {MAX_SIZE_MB}MB.",
         )
 
     try:
@@ -46,7 +46,7 @@ async def identify_crop(image: UploadFile = File(..., description="Crop image (J
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
         logger.exception("Crop identification failed unexpectedly")
-        raise HTTPException(status_code=500, detail=f"Unexpected error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Crop identification failed. Please try again.")
 
 
 @router.post("/chat", response_model=ChatResponse)
@@ -59,4 +59,4 @@ async def chat(request: ChatRequest):
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
         logger.exception("Crop chat failed unexpectedly")
-        raise HTTPException(status_code=500, detail=f"Unexpected error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Crop chat failed. Please try again.")

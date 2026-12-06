@@ -7,6 +7,7 @@ const CROPS = { Flowers: ['Rose', 'Marigold', 'Hibiscus', 'Chrysanthemum', 'Jasm
 
 export default function DiseaseDetection({ category }) {
   const { plant, setPlant, disease, setDisease } = useContext(DiseaseContext);
+  const autoIdentify = category === 'Flowers' || category === 'Vegetables';
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
   const [selectedCrop, setSelectedCrop] = useState(plant && (!category || CROPS[category].includes(plant)) ? plant : '');
@@ -29,7 +30,7 @@ export default function DiseaseDetection({ category }) {
 
   const handlePredict = async () => {
     if (!image) { setError('Please upload a plant image.'); return; }
-    if (!selectedCrop) { setError('Please select or enter a plant type.'); return; }
+    if (!autoIdentify && !selectedCrop) { setError('Please select a plant type.'); return; }
 
     setIsLoading(true);
     setError(null);
@@ -39,7 +40,7 @@ export default function DiseaseDetection({ category }) {
       const base = import.meta.env.VITE_CROP_API_URL || 'http://localhost:8000';
       const formData = new FormData();
       formData.append('image', image);
-      formData.append('plant', selectedCrop);
+      if (!autoIdentify && selectedCrop) formData.append('plant', selectedCrop);
 
       const res = await fetch(`${base}/api/disease-detection`, {
         method: 'POST',
@@ -49,8 +50,8 @@ export default function DiseaseDetection({ category }) {
       if (!res.ok) throw new Error(data.detail || 'Detection failed');
 
       setResult(data);
-      setPlant(selectedCrop);
-      setDisease(data.disease);
+      setPlant(data.plant && data.plant !== 'Unknown' ? data.plant : null);
+      setDisease(data.status === 'Diseased' ? data.disease : null);
     } catch (err) {
       setError(err.message || 'Could not reach the detection service.');
     } finally {
@@ -65,7 +66,7 @@ export default function DiseaseDetection({ category }) {
       <CropPageHero
         label="Disease detection"
         title={category ? `Check ${category.toLowerCase()} for disease.` : 'Check flowers and vegetables for disease.'}
-        description="Upload a clear photo and select your plant to assess visible symptoms."
+        description={autoIdentify ? `Upload a clear photo of a ${category === 'Flowers' ? 'flowering' : 'vegetable'} plant to identify it and assess visible symptoms.` : 'Upload a clear photo and select your plant to assess visible symptoms.'}
         backTo="/disease"
         backLabel="Back to Disease Hub"
       />
@@ -78,7 +79,7 @@ export default function DiseaseDetection({ category }) {
               <p className="text-sm text-slate-500 mt-1">Take a clear photo of the affected leaf, fruit, or stem.</p>
             </div>
 
-            {plant && (
+            {plant && !autoIdentify && (
               <div className="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-700">
                 Using identified plant: <strong>{plant}</strong>
               </div>
@@ -94,7 +95,7 @@ export default function DiseaseDetection({ category }) {
               {preview ? (
                 <div className="relative">
                   <img src={preview} alt="Preview" className="max-h-48 rounded-xl object-contain" />
-                  <button onClick={() => { setImage(null); setPreview(null); }} className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-red-500 text-white">
+                  <button onClick={(event) => { event.stopPropagation(); setImage(null); setPreview(null); setResult(null); const input = document.getElementById('disease-img-input'); if (input) input.value = ''; }} aria-label="Remove image" className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-red-500 text-white">
                     <X size={12} />
                   </button>
                 </div>
@@ -111,7 +112,7 @@ export default function DiseaseDetection({ category }) {
             </div>
 
             {/* Crop Select */}
-            <div className="mt-4">
+            {!autoIdentify && <div className="mt-4">
               <label className="text-xs font-extrabold uppercase tracking-[0.1em] text-slate-600">Plant Type</label>
               <select
                 value={selectedCrop}
@@ -121,11 +122,11 @@ export default function DiseaseDetection({ category }) {
                 <option value="">Select plant type...</option>
                 {Object.entries(CROPS).filter(([group]) => !category || group === category).map(([group, crops]) => <optgroup key={group} label={group}>{crops.map(c => <option key={c} value={c}>{c}</option>)}</optgroup>)}
               </select>
-            </div>
+            </div>}
 
             <button
               onClick={handlePredict}
-              disabled={isLoading || !image || !selectedCrop}
+              disabled={isLoading || !image || (!autoIdentify && !selectedCrop)}
               className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLoading ? 'Analyzing...' : 'Detect Disease'}
@@ -149,6 +150,7 @@ export default function DiseaseDetection({ category }) {
                       {isHealthy ? <CheckCircle2 size={20} className="text-emerald-700" /> : <AlertTriangle size={20} className={result.status === 'Unknown' ? 'text-amber-700' : 'text-red-700'} />}
                       <span className={`text-xs font-bold uppercase tracking-wider ${isHealthy ? 'text-emerald-700' : result.status === 'Unknown' ? 'text-amber-700' : 'text-red-700'}`}>{result.status}</span>
                     </div>
+                    {result.plant && result.plant !== 'Unknown' && <p className="mb-2 text-sm font-semibold text-slate-600">Identified plant: {result.plant}</p>}
                     <h3 className="text-2xl font-extrabold">{result.disease}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-700">{result.description}</p>
                     <p className="mt-3 text-xs leading-relaxed text-slate-600">This is an image-based assessment. Confirm uncertain results with a plant health expert.</p>

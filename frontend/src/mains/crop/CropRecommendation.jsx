@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import AdvantagesDisadvantages from '../../components/models/AdvantagesDisadvantages';
 import { ArrowRight, FlaskConical, Leaf, Sprout } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { saveCropRecommendation } from '../../lib/cropHistory';
 
 const soilFields = [
     { key: 'Nitrogen', label: 'Nitrogen', unit: 'kg/ha', placeholder: 'e.g. 90' },
@@ -43,10 +45,12 @@ const ReportCard = ({ report }) => (
    ====================================================================== */
 
 const CropRecommendation = () => {
+    const { currentUser } = useAuth();
     const [isLoading, setIsloading] = useState(false);
     const [error, setError] = useState(null);
     const [formData, setFormData] = useState({ category: 'field_crops', Nitrogen: '', Phosphorus: '', Potassium: '', Temperature: '', Humidity: '', ph: '', Rainfall: '' });
     const [report, setReport] = useState(null);
+    const [historyNotice, setHistoryNotice] = useState('');
 
     // No initial spinner needed — Spinner.jsx is a full-screen preloader
 
@@ -59,6 +63,7 @@ const CropRecommendation = () => {
         setError(null);
         setIsloading(true);
         setReport(null);
+        setHistoryNotice('');
 
         try {
             const base = (import.meta.env.VITE_CROP_API_URL || '').replace(/\/$/, '');
@@ -113,19 +118,15 @@ const CropRecommendation = () => {
 
             const confidence = typeof data?.Confidence === 'number' ? data.Confidence : null;
             const alternatives = Array.isArray(data?.Alternatives) ? data.Alternatives : [];
-            const aiInsight = data?.AIInsight || null;
-
-
             setReport({ crop, confidence, alternatives });
 
-            // Save to backend history (only if user is logged in)
-            const token = localStorage.getItem('accessToken');
-            if (token) {
-                fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}api/crop/save`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                    body: JSON.stringify({ inputs: formData, prediction: crop, confidence, alternatives, aiInsight }),
-                }).catch(() => {}); // silent fail — history is optional
+            if (currentUser) {
+                try {
+                    await saveCropRecommendation(currentUser.uid, crop, payload, confidence);
+                    setHistoryNotice('Recommendation saved to your account.');
+                } catch {
+                    setHistoryNotice('The recommendation could not be saved to your account.');
+                }
             }
         } catch (err) {
             setError(err instanceof TypeError ? "Couldn't reach the prediction service. Check that the Python API is running and try again." : err.message || 'The prediction could not be completed. Please try again.');
@@ -231,6 +232,7 @@ const CropRecommendation = () => {
 
                     {/* Full Report Card */}
                         {report && <ReportCard report={report} />}
+                        {report && historyNotice && <p role="status" className="mt-3 text-center text-sm text-slate-600">{historyNotice}</p>}
                     </main>
 
                     {/* Bottom Info Section */}

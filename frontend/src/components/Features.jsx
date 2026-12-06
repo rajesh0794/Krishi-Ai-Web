@@ -1,13 +1,10 @@
-import { RiTailwindCssFill } from "react-icons/ri";
-import { MdLeaderboard } from "react-icons/md";
-import { BiSolidCustomize } from "react-icons/bi";
-import { FaLaptopFile } from "react-icons/fa6";
+import { Map, Sprout, ScanLine, Droplets } from 'lucide-react';
 
 const featureData = [
   {
-    icon: <RiTailwindCssFill size={26} />,
-    title: "Responsive Design",
-    description: "Access tools seamlessly on any device, from field-ready smartphones to desktop dashboards.",
+    icon: <Map size={26} />,
+    title: "Digital Farm Twin",
+    description: "Draw a field boundary, explore a 3D planting layout and estimate planting positions.",
     gradient: "bg-white", 
     textColor: "text-slate-600",
     titleColor: "text-slate-900",
@@ -15,9 +12,9 @@ const featureData = [
     borderColor: "border-emerald-100"
   },
   {
-    icon: <MdLeaderboard size={26} />,
-    title: "Data-Driven Insights",
-    description: "Leverage precision machine learning to optimize soil health, pest control, and yield outcomes.",
+    icon: <Sprout size={26} />,
+    title: "Crop & Soil Planning",
+    description: "Enter soil and climate readings to explore crop suggestions and record soil test results.",
     gradient: "bg-white",
     textColor: "text-slate-600",
     titleColor: "text-slate-900",
@@ -25,9 +22,9 @@ const featureData = [
     borderColor: "border-sky-100"
   },
   {
-    icon: <FaLaptopFile size={26} />,
-    title: "Intuitive Workflow",
-    description: "Simplified navigation designed for accessibility, regardless of your technical background.",
+    icon: <ScanLine size={26} />,
+    title: "Plant & Fertilizer Scans",
+    description: "Upload plant photos to review visible symptoms or scan a fertilizer label for product details.",
     gradient: "bg-white",
     textColor: "text-slate-600",
     titleColor: "text-slate-900",
@@ -35,9 +32,9 @@ const featureData = [
     borderColor: "border-violet-100"
   },
   {
-    icon: <BiSolidCustomize size={26} />,
-    title: "Tailored Solutions",
-    description: "Adjust parameters to align our AI tools perfectly with your farm's unique requirements.",
+    icon: <Droplets size={26} />,
+    title: "Irrigation & Farm Resources",
+    description: "Sketch an irrigation layout and browse reported mandi prices and government programmes.",
     gradient: "bg-white",
     textColor: "text-slate-600",
     titleColor: "text-slate-900",
@@ -60,7 +57,7 @@ const Features = () => {
           </h2>
           <div className="h-1 w-16 bg-green-600 mb-4 rounded-full" />
           <p className="text-sm text-slate-500 max-w-xl leading-relaxed">
-            Explore our cutting-edge AI-driven solutions crafted to transform farming practices for the better.
+            Practical tools to explore your field, review farm information and plan your next steps.
           </p>
         </div>
 

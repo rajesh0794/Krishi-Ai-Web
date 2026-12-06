@@ -12,12 +12,28 @@ from fastapi import HTTPException
 from PIL import Image, UnidentifiedImageError
 
 from services.openrouter_client import get_client
+from config import get_env_var
 
 logger = logging.getLogger(__name__)
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
-VISION_MODEL = "google/gemini-2.5-flash"
-TEXT_MODEL = "google/gemini-2.5-flash"
+DEFAULT_FREE_MODELS = ('particle-ai/particle-1:free', 'google/gemma-4-26b-a4b-it:free', 'nvidia/nemotron-3.5-super-vl:free')
+
+
+def _models():
+    return tuple(dict.fromkeys((get_env_var('OPENROUTER_FREE_VISION_MODEL', DEFAULT_FREE_MODELS[0]), *DEFAULT_FREE_MODELS)))
+
+
+def _complete(client, messages, max_tokens):
+    for model in _models():
+        try:
+            response = client.chat.completions.create(model=model, messages=messages, max_tokens=max_tokens)
+            result = response.choices[0].message.content
+            if result and result.strip():
+                return result.strip()
+        except Exception as exc:
+            logger.warning('Soil assistant model %s failed (status %s)', model, getattr(exc, 'status_code', 'unknown'))
+    raise HTTPException(status_code=503, detail='Soil analysis is temporarily unavailable. Please try again later.')
 
 # Mode-specific vision prompts (ported from the 4 standalone soil apps)
 VISION_PROMPTS = {
@@ -124,27 +140,21 @@ def analyze_soil_image(image_bytes: bytes, mode: str = "detection") -> dict:
         )
 
     image_base64 = normalise_image(image_bytes)
-    prompt = VISION_PROMPTS[mode]
+    prompt = (
+        'Describe visible features of the soil photo, such as color and surface structure. '
+        'If the image is unclear or not soil, say so. Any possible soil type is tentative. '
+        'Do not infer nutrient levels, pH, soil health, water content, crop suitability, '
+        'fertilizer rates or a definitive classification from the image. Recommend soil '
+        'testing and local agricultural advice for reliable assessment.'
+    )
 
-    try:
-        response = client.chat.completions.create(
-            model=VISION_MODEL,
-            messages=[{
+    result = _complete(client, [{
                 "role": "user",
                 "content": [
                     {"type": "text", "text": prompt},
                     {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_base64}"}},
                 ],
-            }],
-            max_tokens=600,
-        )
-        result = response.choices[0].message.content
-    except Exception as exc:
-        logger.exception("OpenRouter vision request failed")
-        raise HTTPException(status_code=502, detail=f"OpenRouter request failed: {exc}") from exc
-
-    if not result:
-        raise HTTPException(status_code=502, detail="The AI service returned an empty response.")
+            }], 600)
 
     return {"mode": mode, "result": result}
 
@@ -161,22 +171,10 @@ def chat_with_soil_assistant(mode: str, message: str, context: str = "") -> dict
 
     soil_context = context or DEFAULT_CONTEXTS[mode]
 
-    try:
-        response = client.chat.completions.create(
-            model=TEXT_MODEL,
-            messages=[
-                {"role": "system", "content": CHAT_SYSTEM_PROMPTS[mode]},
+    result = _complete(client, [
+                {"role": "system", "content": CHAT_SYSTEM_PROMPTS[mode] + ' Do not treat visual estimates as lab measurements; suggest local soil testing for nutrient and soil chemistry decisions.'},
                 {"role": "user", "content": f"Soil context:\n{soil_context}\n\nQuestion:\n{message}"},
-            ],
-            max_tokens=800,
-        )
-        result = response.choices[0].message.content
-    except Exception as exc:
-        logger.exception("OpenRouter chat request failed")
-        raise HTTPException(status_code=502, detail=f"OpenRouter request failed: {exc}") from exc
-
-    if not result:
-        raise HTTPException(status_code=502, detail="The AI service returned an empty response.")
+            ], 800)
 
     return {"reply": result}
 

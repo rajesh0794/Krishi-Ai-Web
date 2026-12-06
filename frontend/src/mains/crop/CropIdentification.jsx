@@ -6,7 +6,7 @@ import {
   MessageCircle, Info,
 } from "lucide-react";
 
-const API_BASE = import.meta.env.VITE_CROP_API_URL || "http://localhost:8000";
+const API_BASE = (import.meta.env.VITE_CROP_API_URL || "").replace(/\/$/, "");
 
 const CropIdentification = () => {
   const [image, setImage] = useState(null);
@@ -45,7 +45,7 @@ const CropIdentification = () => {
           text += `  • ${alt.crop} (${alt.confidence}%)\n`;
         });
       }
-      return text;
+      return `${text}\nImage-based suggestions may be uncertain. Confirm the crop with a local expert if unsure.`;
     }
     return JSON.stringify(data, null, 2);
   };

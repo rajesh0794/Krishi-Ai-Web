@@ -11,7 +11,7 @@ router = APIRouter(prefix="/api/disease-detection", tags=["Disease Detection"])
 @router.post("", response_model=DiseaseDetectionResponse)
 async def disease_detection(
     image: UploadFile = File(...),
-    plant: str = Form(...),
+    plant: str = Form(default='', max_length=100),
 ):
     """Detect disease from an uploaded plant image."""
     if image.content_type not in ALLOWED_TYPES:

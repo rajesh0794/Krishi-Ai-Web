@@ -8,9 +8,9 @@ router = APIRouter(prefix="/api/croprotationplan", tags=["Crop Rotation Plan"])
 
 @router.post("/generate", response_model=RotationPlanResponse)
 async def generate_plan(data: RotationPlanRequest):
-    """Generate a full 3-year crop rotation plan with soil health, nutrient balance, and financial projections."""
+    """Return an illustrative three-year rotation based on the previous crop."""
     try:
         result = build_plan(data.model_dump())
         return RotationPlanResponse(**result)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e

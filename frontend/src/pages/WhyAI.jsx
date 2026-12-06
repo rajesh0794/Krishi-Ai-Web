@@ -7,12 +7,12 @@ import weather from '../assets/weather.jpg';
 import irrigation from '../assets/irrigation.jpg';
 
 const applications = [
-  { title: 'Crop Monitoring', description: 'Detect crop diseases early using AI-powered image analysis.', img: cropMonitoringImg },
-  { title: 'Soil Analysis', description: 'Analyze soil nutrients for better yield and soil health.', img: soilAnalysisImg },
-  { title: 'Supply Chain', description: 'Optimize logistics and delivery from farm to market.', img: supplyChainImg },
-  { title: 'Weather Forecast', description: 'Plan farming activities with accurate local predictions.', img: weather },
-  { title: 'Smart Irrigation', description: 'Optimize water usage efficiently with sensor data.', img: irrigation },
-  { title: 'Automation', description: 'Use robotics for precision planting and harvesting.', img: roboticsImg },
+  { title: 'Plant Health', description: 'Review visible plant symptoms from an uploaded photo.', img: cropMonitoringImg },
+  { title: 'Soil Information', description: 'Record soil test values and explore visual observations.', img: soilAnalysisImg },
+  { title: 'Market Information', description: 'Browse reported mandi prices when the data service is configured.', img: supplyChainImg },
+  { title: 'Weather', description: 'Explore available weather information for planning.', img: weather },
+  { title: 'Irrigation Planning', description: 'Sketch a preliminary layout on a field boundary.', img: irrigation },
+  { title: 'Digital Farm Twin', description: 'Map a field and explore planting positions in 3D.', img: roboticsImg },
 ];
 
 const WhyAI = () => {
@@ -26,7 +26,7 @@ const WhyAI = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-green-800 mb-3">Why AI in Agriculture?</h1>
           <div className="h-1 w-16 bg-green-600 mx-auto rounded-full" />
           <p className="mt-4 text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            AI is transforming farming with smarter decisions, better resource usage, and improved productivity for every farmer.
+            AI can help organize farm information, explore possibilities and support conversations with local experts.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ const WhyAI = () => {
               <span className="w-7 h-7 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-black">✔</span>
               Key Benefits
             </h3>
-            {['Precision farming with data-driven inputs', 'Accurate crop yield prediction models', 'Sustainable agriculture practices', 'Reduced cost of production'].map((t, i) => (
+            {['Explore crop suggestions using your readings', 'Review visible symptoms from photos', 'Compare field and irrigation layouts', 'Bring farm information together'].map((t, i) => (
               <div key={i} className="flex gap-2.5 text-sm text-slate-600 mb-2.5 items-start">
                 <span className="text-green-600 mt-0.5 flex-shrink-0">→</span>
                 <span>{t}</span>
@@ -50,7 +50,7 @@ const WhyAI = () => {
               <span className="w-7 h-7 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-black">◈</span>
               Future Outlook
             </h3>
-            {['IoT sensor network integration', 'Blockchain supply chain transparency', 'Climate change resilience tools', 'Autonomous drone monitoring'].map((t, i) => (
+            {['Improve tools with representative field data', 'Make local information easier to access', 'Support decisions with clear limitations', 'Keep expert and farmer knowledge central'].map((t, i) => (
               <div key={i} className="flex gap-2.5 text-sm text-slate-600 mb-2.5 items-start">
                 <span className="text-green-600 mt-0.5 flex-shrink-0">→</span>
                 <span>{t}</span>
@@ -84,7 +84,7 @@ const WhyAI = () => {
         <div className="bg-gradient-to-r from-green-700 to-emerald-600 text-white rounded-2xl p-8 text-center shadow-md">
           <h3 className="text-lg font-bold mb-2">The Path Forward</h3>
           <p className="text-sm text-green-100 max-w-xl mx-auto leading-relaxed">
-            AI is the key to sustainable farming and future food security. Krishi-Ai puts the power of intelligent agriculture in every farmer's hands.
+            Use these tools as a starting point and confirm important decisions with soil tests and local agricultural expertise.
           </p>
         </div>
       </div>

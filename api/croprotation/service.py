@@ -48,25 +48,13 @@ def _get_model():
 
 
 def recommend(data: dict) -> dict:
-    """Return rotation recommendation using ML model or rule-based fallback."""
-    prev = data.get("Previous Crop", "")
-    model = _get_model()
-
-    if model:
-        input_df = pd.DataFrame([{
-            "Previous Crop": PREVIOUS_CROP_MAP.get(prev, -1),
-            "Soil Type": SOIL_TYPE_MAP.get(data.get("Soil Type", ""), -1),
-            "Moisture Level": data.get("Moisture Level", 50),
-            "Nitrogen (N)": data.get("Nitrogen (N)", 0),
-            "Phosphorus (P)": data.get("Phosphorus (P)", 0),
-            "Potassium (K)": data.get("Potassium (K)", 0),
-        }])
-        pred = model.predict(input_df)
-        crop = CROP_MAP.get(int(pred[0]), ROTATION_RULES.get(prev, "Wheat"))
-    else:
-        crop = ROTATION_RULES.get(prev, "Wheat")
+    """Return an illustrative rule-based example for known previous crops."""
+    prev = data.get("Previous Crop", "").strip().title()
+    if prev not in ROTATION_RULES:
+        raise ValueError("No rotation example is available for this crop.")
+    crop = ROTATION_RULES[prev]
 
     return {
         "Recommended Crop": crop,
-        "reason": REASONS.get(crop, "Suitable for your soil and previous crop combination."),
+        "reason": "A rule-based example based only on the previous crop; soil readings and local conditions are not assessed. Confirm suitability with a local agricultural expert.",
     }

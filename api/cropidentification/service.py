@@ -33,17 +33,19 @@ async def _call_openai_vision(prompt: str, b64: str, mime: str) -> dict:
     if client is None:
         raise RuntimeError("OPENROUTER_API_KEY is not configured on the server.")
     
-    response = client.chat.completions.create(
-        model="openai/gpt-4o-mini",
-        messages=[{
+    messages = [{
             "role": "user",
             "content": [
                 {"type": "text", "text": prompt},
                 {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}},
             ],
-        }],
-        response_format={"type": "json_object"},
-    )
+        }]
+    try:
+        response = client.chat.completions.create(model="openai/gpt-4o-mini", messages=messages, response_format={"type": "json_object"}, max_tokens=500)
+    except Exception as exc:
+        if getattr(exc, "status_code", None) != 402:
+            raise
+        response = client.chat.completions.create(model=get_env_var("OPENROUTER_FREE_VISION_MODEL", "google/gemma-4-26b-a4b-it:free"), messages=messages, response_format={"type": "json_object"}, max_tokens=500)
     return json.loads(response.choices[0].message.content)
 
 
@@ -75,7 +77,7 @@ async def identify_from_image(image_bytes: bytes, filename: str) -> dict:
     mime = f"image/{ext}" if ext in ("jpg", "jpeg", "png", "webp") else "image/jpeg"
 
     prompt = (
-        "You are an expert agronomist. Identify the crop in this image. "
+        "Identify the crop visible in this image. If the subject is not a crop, is unclear, or cannot be identified reliably, return crop as Unknown and explain why. Do not guess. "
         "Reply in JSON: {\"crop\": \"<name>\", \"confidence\": <0-100>, "
         "\"description\": \"<one sentence>\", "
         "\"alternatives\": [{\"crop\": \"<name>\", \"confidence\": <0-100>}]}"
@@ -86,22 +88,22 @@ async def identify_from_image(image_bytes: bytes, filename: str) -> dict:
         data = await _call_openai_vision(prompt, b64, mime)
         return {
             "crop_name": data.get("crop", "Unknown"),
-            "confidence": data.get("confidence"),
+            "confidence": None,
             "description": data.get("description") or CROP_DESCRIPTIONS.get(data.get("crop", "").lower()),
-            "alternatives": data.get("alternatives", []),
-            "source": "OpenAI",
+            "alternatives": [],
+            "source": "OpenRouter",
         }
     except Exception as e:
-        logger.warning(f"OpenRouter vision failed: {e}")
+        logger.warning("OpenRouter vision failed (status %s)", getattr(e, "status_code", "unknown"))
 
     # Try Groq as fallback
     try:
         data = await _call_groq_vision(prompt, b64, mime)
         return {
             "crop_name": data.get("crop", "Unknown"),
-            "confidence": data.get("confidence"),
+            "confidence": None,
             "description": data.get("description") or CROP_DESCRIPTIONS.get(data.get("crop", "").lower()),
-            "alternatives": data.get("alternatives", []),
+            "alternatives": [],
             "source": "Groq",
         }
     except Exception as e:
@@ -111,85 +113,6 @@ async def identify_from_image(image_bytes: bytes, filename: str) -> dict:
 
 
 async def get_chat_response(message: str, crop_context: str) -> str:
-    """Get farming advice response using OpenRouter with fallback to Groq/Gemini."""
-    context = crop_context or "No crop has been identified yet."
-
-    # Try OpenRouter first
-    try:
-        from services.openrouter_client import get_client as get_or_client
-        client = get_or_client()
-        if client:
-            response = client.chat.completions.create(
-                model="openai/gpt-4o-mini",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are a practical farming advisor for the Krishi-AI platform. "
-                            "Give concise, cautious guidance about crops, diseases, soil, fertilizer, pest management, "
-                            "and farming practices. Mention when local agricultural-extension advice is needed. "
-                            "Keep responses to 2-4 paragraphs."
-                        ),
-                    },
-                    {
-                        "role": "user",
-                        "content": f"Crop context:\n{context}\n\nQuestion:\n{message}",
-                    },
-                ],
-                max_tokens=800,
-            )
-            result = response.choices[0].message.content
-            if result:
-                return result
-    except Exception as e:
-        logger.warning(f"OpenRouter chat failed: {e}")
-
-    # Fallback to Groq
-    try:
-        from groq import Groq
-        api_key = get_env_var("GROQ_API_KEY")
-        if api_key:
-            client = Groq(api_key=api_key)
-            response = client.chat.completions.create(
-                model="llama-3.1-8b-instant",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are a practical farming advisor for the Krishi-AI platform. "
-                            "Give concise, cautious guidance about crops, diseases, soil, fertilizer, pest management, "
-                            "and farming practices."
-                        ),
-                    },
-                    {
-                        "role": "user",
-                        "content": f"Crop context:\n{context}\n\nQuestion:\n{message}",
-                    },
-                ],
-                max_tokens=800,
-            )
-            result = response.choices[0].message.content
-            if result:
-                return result
-    except Exception as e:
-        logger.warning(f"Groq chat failed: {e}")
-
-    # Final fallback to Gemini
-    try:
-        import google.generativeai as genai
-        api_key = get_env_var("GOOGLE_API_KEY")
-        if api_key:
-            genai.configure(api_key=api_key)
-            model = genai.GenerativeModel("gemini-2.0-flash-lite")
-            response = model.generate_content(
-                f"You are a practical farming advisor. Context: {context}\n\nQuestion: {message}"
-            )
-            if response.text:
-                return response.text
-    except Exception as e:
-        logger.warning(f"Gemini chat failed: {e}")
-
-    raise RuntimeError(
-        "All AI providers are unavailable. Please check your API keys "
-        "(OPENROUTER_API_KEY, GROQ_API_KEY, or GOOGLE_API_KEY)."
-    )
+    """Use the shared plant doctor provider fallback for crop questions."""
+    from disease_chatbot.service import chat_with_plant_doctor
+    return await chat_with_plant_doctor(message, {"plant": crop_context or "unknown"})

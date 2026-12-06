@@ -31,6 +31,7 @@ const SoilVisionBase = ({
   features = [],
   howItWorks = [],
   backTo = '/soil',
+  children,
 }) => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -344,8 +345,7 @@ const SoilVisionBase = ({
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-lime-300">How it works</p>
                   <h3 className="mt-3 text-2xl font-extrabold leading-tight">Upload a soil photo for instant AI analysis.</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/80">
-                    Our AI vision engine analyzes the photo and returns detailed insights. Then chat with the soil
-                    assistant for personalized recommendations.
+                    The assistant describes visible features and can answer follow-up questions. Soil chemistry and crop suitability require additional information and testing.
                   </p>
                   {features.length > 0 && (
                     <div className="mt-6 space-y-2">
@@ -362,6 +362,7 @@ const SoilVisionBase = ({
           </aside>
         </div>
 
+        {children}
         {/* Bottom info */}
         {howItWorks.length > 0 && !result && (
           <div className="mt-8 bg-gradient-to-br from-emerald-700 to-green-600 rounded-3xl p-8 sm:p-12 text-white">

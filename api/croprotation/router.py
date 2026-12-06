@@ -15,5 +15,5 @@ async def rotation_recommend(data: RotationRequest):
             recommended_crop=result["Recommended Crop"],
             reason=result["reason"],
         )
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e

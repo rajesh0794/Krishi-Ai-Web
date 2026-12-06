@@ -83,13 +83,13 @@ export default function PlantIdentification() {
     if (value == null) return null;
     return (
       <div className="mt-3">
-        <div className="flex items-center gap-2 text-sm text-emerald-100">
-          <CheckCircle2 size={16} className="text-lime-300" />
+        <div className="flex items-center gap-2 text-sm text-slate-600">
+          <CheckCircle2 size={16} className="text-emerald-700" />
           Confidence: {value.toFixed ? value.toFixed(1) : value}%
         </div>
-        <div className="mt-2 h-2 w-full rounded-full bg-white/20 overflow-hidden">
+        <div className="mt-2 h-2 w-full rounded-full bg-emerald-100 overflow-hidden">
           <div
-            className="h-full rounded-full bg-lime-400 transition-all duration-1000"
+            className="h-full rounded-full bg-emerald-600 transition-all duration-1000"
             style={{ width: `${Math.min(value, 100)}%` }}
           />
         </div>
@@ -198,57 +198,50 @@ export default function PlantIdentification() {
           </section>
 
           {/* Right Panel — Results */}
-          <aside className="relative overflow-hidden bg-emerald-900 p-6 text-white sm:p-8 lg:p-10">
-            <div className="absolute inset-0 bg-gradient-to-b from-emerald-800/35 to-emerald-950/85" />
-            <img
-              src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800"
-              className="absolute inset-0 h-full w-full object-cover opacity-30"
-              alt=""
-              aria-hidden="true"
-            />
+          <aside className="relative border-t border-slate-100 bg-white p-6 text-slate-900 sm:p-8 lg:border-l lg:border-t-0 lg:p-10" aria-live="polite">
             <div className="relative flex h-full flex-col">
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-50">
-                <Search size={14} className="text-lime-300" /> Detection Results
+              <div className="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-700">
+                <Search size={14} /> Detection Results
               </div>
 
               {result ? (
-                <div className="mt-6 space-y-4 overflow-y-auto max-h-[560px] pr-1">
+                <div className="mt-6 space-y-4">
                   {/* Plant identity */}
-                  <div className="rounded-2xl bg-white/10 border border-white/20 p-5 backdrop-blur-sm">
-                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-200 flex items-center gap-1.5">
+                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
                       <Sprout size={14} /> Identified Plant
                     </p>
                     <h3 className="mt-2 text-3xl font-extrabold">{result.plant}</h3>
                     {result.scientific_name && (
-                      <p className="mt-1 text-sm italic text-emerald-100"><Dna size={13} className="inline mr-1" />{result.scientific_name}</p>
+                      <p className="mt-1 text-sm italic text-slate-600"><Dna size={13} className="inline mr-1" />{result.scientific_name}</p>
                     )}
                     {result.family && (
-                      <p className="mt-1 text-xs text-emerald-200">Family: {result.family}</p>
+                      <p className="mt-1 text-xs text-slate-600">Family: {result.family}</p>
                     )}
                     {renderConfidence(result.confidence)}
                     {result.description && (
-                      <p className="mt-3 text-sm leading-relaxed text-emerald-50/90">{result.description}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">{result.description}</p>
                     )}
                   </div>
 
                   {/* Health status */}
                   <div className={`rounded-2xl border p-5 backdrop-blur-sm ${
                     isHealthy
-                      ? 'bg-green-500/20 border-green-300/30'
+                      ? 'bg-green-50 border-green-200'
                       : result.health_status === 'Diseased'
-                        ? 'bg-red-500/20 border-red-300/30'
-                        : 'bg-amber-500/20 border-amber-300/30'
+                        ? 'bg-red-50 border-red-200'
+                        : 'bg-amber-50 border-amber-200'
                   }`}>
                     <div className="flex items-center gap-2 mb-2">
                       {isHealthy ? (
-                        <CheckCircle2 size={20} className="text-green-300" />
+                        <CheckCircle2 size={20} className="text-green-700" />
                       ) : result.health_status === 'Diseased' ? (
-                        <AlertTriangle size={20} className="text-red-300" />
+                        <AlertTriangle size={20} className="text-red-700" />
                       ) : (
-                        <AlertTriangle size={20} className="text-amber-300" />
+                        <AlertTriangle size={20} className="text-amber-700" />
                       )}
                       <span className={`text-xs font-bold uppercase tracking-wider ${
-                        isHealthy ? 'text-green-200' : result.health_status === 'Diseased' ? 'text-red-200' : 'text-amber-200'
+                        isHealthy ? 'text-green-700' : result.health_status === 'Diseased' ? 'text-red-700' : 'text-amber-700'
                       }`}>
                         {result.health_status || 'Unknown'}
                       </span>
@@ -257,40 +250,40 @@ export default function PlantIdentification() {
                     {result.disease ? (
                       <>
                         <h4 className="text-xl font-extrabold flex items-center gap-2">
-                          <Bug size={18} className="text-red-300" /> {result.disease}
+                          <Bug size={18} className="text-red-700" /> {result.disease}
                         </h4>
                         {renderConfidence(result.disease_confidence)}
                       </>
-                    ) : isHealthy ? (
-                      <p className="text-sm text-emerald-100">{isHealthy ? 'No visible disease identified.' : 'Unable to determine plant health from this image.'}</p>
-                    ) : null}
+                    ) : (
+                      <p className="text-sm text-slate-700">{isHealthy ? 'No visible disease identified.' : 'Unable to determine plant health from this image.'}</p>
+                    )}
                   </div>
 
                   {/* Symptoms */}
                   {result.symptoms && (
-                    <div className="rounded-2xl bg-white/10 border border-white/20 p-5 backdrop-blur-sm">
-                      <p className="text-xs font-bold uppercase tracking-wider text-amber-200 flex items-center gap-1.5">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                      <p className="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                         <Shield size={14} /> Symptoms
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-emerald-50/90">{result.symptoms}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{result.symptoms}</p>
                     </div>
                   )}
 
                   {/* Remedy */}
                   {result.remedy && (
-                    <div className="rounded-2xl bg-lime-500/10 border border-lime-300/30 p-5 backdrop-blur-sm">
-                      <p className="text-xs font-bold uppercase tracking-wider text-lime-200 flex items-center gap-1.5">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
                         <FlaskConical size={14} /> Recommended Remedy
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-emerald-50/95">{result.remedy}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{result.remedy}</p>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="mt-auto">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-lime-300">Upload & Detect</p>
+                <div className="my-auto py-10">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700">Upload & Detect</p>
                   <h3 className="mt-3 text-xl font-extrabold leading-tight">Identify any plant from a photo.</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-emerald-50/80">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     Results will show plant name, scientific name, health status, disease (if any), symptoms, and remedy.
                   </p>
                 </div>

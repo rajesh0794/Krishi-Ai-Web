@@ -105,6 +105,7 @@ def create_app() -> FastAPI:
     from soil_health_analyzer.router import router as soil_health_analyzer_router
     from fertilizer_recommendation.router import router as fertilizer_recommendation_router
     from soil_vision.router import router as soil_vision_router
+    from soil_vision.quality import router as soil_quality_observation_router
 
     # Consolidated crop recommendation endpoints:
     #   POST /api/croprecommendation/predict   — Predict best crop from soil params
@@ -121,6 +122,7 @@ def create_app() -> FastAPI:
     app.include_router(soil_health_analyzer_router)  # POST /api/soil-health
     app.include_router(fertilizer_recommendation_router)  # POST /api/fertilizer-recommendation
     app.include_router(soil_vision_router)             # POST /api/soil-vision/analyze, POST /api/soil-vision/chat
+    app.include_router(soil_quality_observation_router)
     
     # Disease Intelligence Platform routers
     app.include_router(plant_identification_router)  # POST /api/plant-identification

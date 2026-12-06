@@ -28,6 +28,8 @@ _load_env_files()
 def get_env_var(name: str, default: str = "") -> str:
     """Read an environment variable while tolerating empty or whitespace values."""
     value = os.getenv(name, default)
+    if name == "OPENROUTER_API_KEY" and (not isinstance(value, str) or not value.strip()):
+        value = os.getenv("OPENROUTER_API_KEY_BACKUP", default)
     if isinstance(value, str):
         return value.strip()
     return default

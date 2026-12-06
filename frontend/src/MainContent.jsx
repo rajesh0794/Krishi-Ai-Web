@@ -184,6 +184,7 @@ const MainContent = () => {
                 <Route path="/Climate" element={<ProtectedRoute><Climate /></ProtectedRoute>} />
                 <Route path="/MushroomEdibility" element={<MushroomEdibility />} />
                 <Route path="/products" element={<Products />} />
+                <Route path="/explore" element={<Products />} />
                 {/* <Route path="/market" element={<Market />} /> */}
                 <Route path="/Auth-page" element={<AuthPage />} />
                 <Route path="/whyai" element={<WhyAI />} />

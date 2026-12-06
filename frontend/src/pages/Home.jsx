@@ -76,13 +76,13 @@ export default function Home() {
             <div className="h-1.5 w-24 bg-green-500 mx-auto my-6 rounded-full"></div>
             
             <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed font-medium">
-              Empowering precision farming through intelligent insights that boost productivity while protecting natural resources.
+              Explore crop, soil and plant health tools, map your field, and plan your next steps with information suited to your farm.
             </p>
 
             <div className="mt-8 flex justify-center">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Link
-                  to="/products"
+                  to="/explore"
                   className="flex items-center justify-center px-10 py-3.5 text-sm font-bold text-white bg-green-700 hover:bg-green-800 rounded-full shadow-lg transition-all duration-300 uppercase tracking-widest"
                 >
                   Explore Now
@@ -135,7 +135,7 @@ export default function Home() {
               <div className="flex items-center justify-center w-12 h-12 bg-green-100 text-green-700 rounded-full font-black text-xl mb-6">1</div>
               <h3 className="text-xl font-bold text-slate-900 mb-4">Understand Your Field</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                We collect important information about your soil, weather conditions, and crop growth.
+                Enter soil and climate readings, upload a plant or soil photo, or draw your field in Digital Farm Twin.
               </p>
             </motion.div>
 
@@ -146,7 +146,7 @@ export default function Home() {
               <div className="flex items-center justify-center w-12 h-12 bg-green-100 text-green-700 rounded-full font-black text-xl mb-6">2</div>
               <h3 className="text-xl font-bold text-slate-900 mb-4">Smart Farming Insights</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Our AI studies your farm data and identifies problems early to help you make better decisions.
+                Explore crop suggestions, visual observations and field planning tools using the information you provide.
               </p>
             </motion.div>
 
@@ -157,7 +157,7 @@ export default function Home() {
               <div className="flex items-center justify-center w-12 h-12 bg-green-100 text-green-700 rounded-full font-black text-xl mb-6">3</div>
               <h3 className="text-xl font-bold text-slate-900 mb-4">Grow with Confidence</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Get clear recommendations on irrigation and fertilizers to increase yield and reduce waste.
+                Compare your options, check official market and scheme information, and confirm important decisions with local experts.
               </p>
             </motion.div>
           </div>

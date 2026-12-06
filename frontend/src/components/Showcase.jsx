@@ -3,18 +3,18 @@ import editor from "../assets/prediction.webp";
 
 const Showcase = () => {
   const editorData = {
-    title: "Our Precision AI Models",
-    subheading: "Advanced Analytics for Modern Agriculture",
+    title: "AI Tools for Your Farm",
+    subheading: "Explore suggestions and observations based on information you provide.",
     features: [
       {
-        title: "Soil & Yield Forecasting",
+        title: "Crop Suggestions from Field Readings",
         description:
-          "Leverage state-of-the-art machine learning to analyze soil health and predict crop yields with high precision. Stay ahead of environmental changes with proactive data insights.",
+          "Use soil and climate readings to explore crop suggestions from the available models. Review results alongside local growing conditions and expert advice.",
       },
       {
-        title: "Intelligent Pest Monitoring",
+        title: "Plant and Soil Photo Analysis",
         description:
-          "Identify potential pest outbreaks before they spread. Our models process real-time data to provide early warning signs, reducing chemical waste and protecting your harvest.",
+          "Upload a plant or soil photo to review visible features and possible issues. Images alone cannot confirm a diagnosis or measure soil nutrients.",
       },
     ],
   };
@@ -64,10 +64,10 @@ const Showcase = () => {
         </div>
         <div className="mt-12 bg-green-700 text-white rounded-lg p-5 text-center shadow-md">
           <h3 className="text-sm font-semibold mb-1">
-            Data-Driven Excellence
+            Tools to support your decisions
           </h3>
           <p className="text-xs text-green-100">
-            Empowering farmers with predictive intelligence for a sustainable future.
+            Results are starting points; verify important decisions with soil tests and local agricultural advice.
           </p>
         </div>
 

@@ -1,207 +1,40 @@
+import React, { useMemo, useState } from 'react';
+import { Banknote, Droplets, ExternalLink, Landmark, Leaf, Search, Shield, Tractor, TrendingUp } from 'lucide-react';
 import CropPageHero from '../crop/CropPageHero';
-import React, { useState, useEffect } from 'react';
-import { Landmark, Search, ExternalLink, Loader2, Filter, Shield, Banknote, Umbrella, Cog } from 'lucide-react';
 
-const CATEGORIES = ['all', 'subsidy', 'insurance', 'loan', 'equipment'];
-
-const CATEGORY_META = {
-  subsidy: { icon: Banknote, color: 'from-green-400 to-emerald-500', bg: 'bg-green-500/20', text: 'text-green-700', label: 'Subsidy' },
-  insurance: { icon: Umbrella, color: 'from-blue-400 to-cyan-500', bg: 'bg-blue-500/20', text: 'text-blue-700', label: 'Insurance' },
-  loan: { icon: Landmark, color: 'from-purple-400 to-violet-500', bg: 'bg-purple-500/20', text: 'text-purple-700', label: 'Loan' },
-  equipment: { icon: Cog, color: 'from-amber-400 to-orange-500', bg: 'bg-amber-500/20', text: 'text-amber-700', label: 'Equipment' },
-};
-
-const DEMO_SCHEMES = [
-  {
-    name: 'PM-KISAN Samman Nidhi',
-    description: 'Income support of ₹6,000 per year to all landholding farmer families, provided in three equal installments of ₹2,000 each.',
-    category: 'subsidy',
-    eligibility: 'All landholding farmer families with cultivable land',
-    benefit: '₹6,000/year (₹2,000 per installment)',
-    application_link: 'https://pmkisan.gov.in/',
-  },
-  {
-    name: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)',
-    description: 'Comprehensive crop insurance covering pre-sowing to post-harvest losses against natural calamities, pests, and diseases.',
-    category: 'insurance',
-    eligibility: 'All farmers growing notified crops in notified areas',
-    benefit: 'Coverage sum insured at very low premium rates',
-    application_link: 'https://pmfby.gov.in/',
-  },
-  {
-    name: 'Kisan Credit Card (KCC) Scheme',
-    description: 'Provides short-term crop loans up to ₹3 lakh at affordable interest rates with flexible repayment options.',
-    category: 'loan',
-    eligibility: 'All farmers, sharecroppers, tenant farmers, and Self Help Groups',
-    benefit: 'Loans up to ₹3 lakh at 7% interest (4% on prompt repayment)',
-    application_link: 'https://www.kisancreditcard.in/',
-  },
-  {
-    name: 'Sub-Mission on Agricultural Mechanization (SMAM)',
-    description: 'Promotes agricultural mechanization by providing subsidies on purchase of tractors, harvesters, and other farm equipment.',
-    category: 'equipment',
-    eligibility: 'Small and marginal farmers, SC/ST farmers, women farmers',
-    benefit: 'Subsidy up to 50% on farm machinery',
-    application_link: 'https://agrimachinery.nic.in/',
-  },
-  {
-    name: 'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)',
-    description: 'Ensures access to protective irrigation to every farm (Har Khet Ko Pani) and improves water use efficiency.',
-    category: 'subsidy',
-    eligibility: 'All farmers in identified districts',
-    benefit: 'Subsidy for micro-irrigation systems up to 55%',
-    application_link: 'https://pmksy.gov.in/',
-  },
-  {
-    name: 'National Agricultural Market (e-NAM)',
-    description: 'Online pan-India trading platform for agricultural commodities providing better price discovery and transparent trade.',
-    category: 'equipment',
-    eligibility: 'All farmers, traders, and commission agents',
-    benefit: 'Better price discovery and transparent trading',
-    application_link: 'https://enam.gov.in/',
-  },
-  {
-    name: 'Rythu Bharosa (Andhra Pradesh)',
-    description: 'State-level investment support scheme providing financial assistance of ₹13,500 per year to each farmer family.',
-    category: 'subsidy',
-    eligibility: 'All farmer families in Andhra Pradesh',
-    benefit: '₹13,500/year per farmer family',
-    application_link: 'https://rythubharosa.ap.gov.in/',
-  },
-  {
-    name: 'Soil Health Card Scheme',
-    description: 'Provides soil health cards to farmers with recommendations on nutrient management and fertilizer application.',
-    category: 'subsidy',
-    eligibility: 'All farmers with agricultural land',
-    benefit: 'Free soil testing and nutrient recommendations',
-    application_link: 'https://soilhealth.dac.gov.in/',
-  },
-  {
-    name: 'Agriculture Infrastructure Fund (AIF)',
-    description: 'Medium to long-term debt financing facility for investment in post-harvest management infrastructure and community farming assets.',
-    category: 'loan',
-    eligibility: 'Farmers, FPOs, PACS, startups, and agri-entrepreneurs',
-    benefit: 'Interest subvention of 3% per annum on loans up to ₹2 crore',
-    application_link: 'https://agriinfra.dac.gov.in/',
-  },
-  {
-    name: 'National Bee Keeping & Honey Mission',
-    description: 'Promotes scientific beekeeping and honey production with financial assistance for equipment and training.',
-    category: 'equipment',
-    eligibility: 'Farmers, beekeepers, Self Help Groups, FPOs',
-    benefit: 'Subsidy up to 50% for beekeeping equipment',
-    application_link: 'https://nbb.gov.in/',
-  },
+// Curated information, not a live feed. Each link points to an official source.
+const SCHEMES = [
+  { name: 'PM-KISAN Samman Nidhi', category: 'Income support', icon: Banknote, description: 'Income support for eligible landholding farmer families.', eligibility: 'Landholding farmer families meeting the scheme conditions; exclusions apply.', benefit: '₹6,000 per year in three instalments for eligible beneficiaries.', link: 'https://www.pmkisan.gov.in/' },
+  { name: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', category: 'Insurance', icon: Shield, description: 'Crop insurance for eligible farmers growing notified crops in notified areas.', eligibility: 'Check crop, area, season and enrolment deadlines for your state.', benefit: 'Coverage and farmer premium depend on the notified crop and scheme terms.', link: 'https://pmfby.gov.in/' },
+  { name: 'Kisan Credit Card (KCC)', category: 'Credit', icon: Landmark, description: 'Access to agricultural credit for eligible farming and allied activities through participating banks.', eligibility: 'Eligibility and documentation depend on the applicant and lender.', benefit: 'Loan limits and interest support depend on current government rules and lender approval.', link: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238004&lang=2&reg=48' },
+  { name: 'Agriculture Infrastructure Fund (AIF)', category: 'Credit', icon: Landmark, description: 'A financing facility for eligible post-harvest infrastructure and community farming assets.', eligibility: 'Eligible applicants may include farmers, FPOs, cooperatives and agricultural entrepreneurs.', benefit: 'Eligible projects can receive financing support subject to scheme and lender conditions.', link: 'https://agriinfra.dac.gov.in/' },
+  { name: 'Agricultural Mechanization Support', category: 'Equipment', icon: Tractor, description: 'Government assistance for eligible farm machinery and mechanization through the agricultural mechanization portal.', eligibility: 'Check state availability, machinery eligibility, current application windows and subsidy terms.', benefit: 'Assistance depends on the equipment, applicant category and state.', link: 'https://agrimachinery.nic.in/' },
+  { name: 'Per Drop More Crop (PDMC)', category: 'Irrigation', icon: Droplets, description: 'Supports water-use efficiency through micro-irrigation, including drip and sprinkler systems.', eligibility: 'Check participation and application procedures with your state agriculture or horticulture department.', benefit: 'Support varies by applicant, system and state implementation.', link: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2179856&lang=2&reg=3' },
+  { name: 'PM-KUSUM', category: 'Energy', icon: Droplets, description: 'Supports agricultural solar pumps, pump solarisation and eligible decentralised solar projects.', eligibility: 'Implemented through designated state agencies; check current application availability and scheme period.', benefit: 'Assistance depends on the component, state and current rules.', link: 'https://pmkusum.mnre.gov.in/' },
+  { name: 'Soil Health Card', category: 'Soil', icon: Leaf, description: 'Provides soil test information to support nutrient management decisions.', eligibility: 'Contact your local agriculture department or soil testing laboratory for sampling and access.', benefit: 'Soil health information and nutrient-management guidance for the sampled holding.', link: 'https://soilhealth.dac.gov.in/files/Homepage/FAQ_Final_English.pdf' },
+  { name: 'National Mission on Natural Farming', category: 'Soil', icon: Leaf, description: 'Promotes natural farming through state-led implementation, training and farmer support.', eligibility: 'Participation is organised through implementing states and local clusters; check local availability.', benefit: 'Support and training depend on the state and project implementation.', link: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2289030&lang=1&reg=3' },
+  { name: 'National Agriculture Market (e-NAM)', category: 'Markets', icon: TrendingUp, description: 'An electronic agricultural trading platform that connects participating markets.', eligibility: 'Farmers can register through the portal or a participating mandi, subject to verification.', benefit: 'Access to a digital trading platform and participating market information.', link: 'https://enam.gov.in/resources/registration-guideline' },
 ];
+const CATEGORIES = ['All', 'Income support', 'Insurance', 'Credit', 'Equipment', 'Irrigation', 'Energy', 'Soil', 'Markets'];
 
-const GovtSchemes = () => {
-  const [schemes, setSchemes] = useState([]);
-  const [filteredSchemes, setFilteredSchemes] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+export default function GovtSchemes() {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState('All');
+  const results = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return SCHEMES.filter(s => (category === 'All' || s.category === category) && (!query || [s.name, s.description, s.category, s.eligibility].some(value => value.toLowerCase().includes(query))));
+  }, [search, category]);
 
-  useEffect(() => { fetchSchemes(); }, []);
-
-  useEffect(() => {
-    let result = schemes;
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      result = result.filter(s => s.name?.toLowerCase().includes(q) || s.description?.toLowerCase().includes(q));
-    }
-    if (category !== 'all') result = result.filter(s => s.category === category);
-    setFilteredSchemes(result);
-  }, [search, category, schemes]);
-
-  const fetchSchemes = async () => {
-    setIsLoading(true); setError(null);
-    try {
-      const base = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const res = await fetch(`${base}/api/tools/govt-schemes`);
-      if (!res.ok) throw new Error('Failed');
-      const data = await res.json();
-      setSchemes(data.schemes || []);
-      setFilteredSchemes(data.schemes || []);
-    } catch {
-      setSchemes(DEMO_SCHEMES);
-      setFilteredSchemes(DEMO_SCHEMES);
-    } finally { setIsLoading(false); }
-  };
-
-  return (
-    <div className="min-h-screen bg-[#f7faf8] pt-16 sm:pt-20 font-sans">
-      <CropPageHero label="Government schemes" title="Explore support for your farm." description="Browse agricultural subsidies, insurance, loans and equipment support." />
-      <main className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-8">
-        {/* Search & Filter */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-8">
-          <div className="relative flex-1">
-            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search schemes..."
-              className="w-full rounded-xl bg-slate-50 border border-slate-200 pl-11 pr-4 py-3.5 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 placeholder:text-slate-400" />
-          </div>
-          <div className="flex gap-2 flex-wrap">
-            {CATEGORIES.map(c => (
-              <button key={c} onClick={() => setCategory(c)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${category === c ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50'}`}>
-                {c === 'all' ? 'All' : c}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {isLoading && (<div className="flex items-center justify-center py-20"><Loader2 size={36} className="animate-spin text-emerald-400" /></div>)}
-
-        {!isLoading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredSchemes.length === 0 ? (
-              <div className="col-span-full text-center py-20">
-                <Landmark size={48} className="mx-auto mb-4 text-slate-300" />
-                <p className="text-slate-600 font-medium">No schemes found.</p>
-              </div>
-            ) : (
-              filteredSchemes.map((scheme, idx) => {
-                const meta = CATEGORY_META[scheme.category] || CATEGORY_META.subsidy;
-                const Icon = meta.icon;
-                return (
-                  <div key={idx} className="group relative rounded-2xl bg-white border border-slate-200 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/10">
-                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${meta.color} rounded-t-2xl`} />
-                    <div className="flex items-center gap-2 mb-3">
-                      <div className={`p-1.5 rounded-lg ${meta.bg}`}><Icon size={16} className={meta.text} /></div>
-                      <span className={`text-[10px] font-bold uppercase tracking-widest ${meta.text}`}>{meta.label}</span>
-                    </div>
-                    <h3 className="text-base font-extrabold text-slate-900 mb-2 leading-snug">{scheme.name}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{scheme.description}</p>
-                    {scheme.eligibility && (
-                      <div className="rounded-xl bg-emerald-50/60 border border-emerald-100 p-3 mb-3">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Who can apply</p>
-                        <p className="text-sm text-slate-600">{scheme.eligibility}</p>
-                      </div>
-                    )}
-                    {scheme.benefit && (
-                      <p className="text-sm font-bold text-emerald-700 mb-3 flex items-center gap-1">
-                        <Shield size={14} /> {scheme.benefit}
-                      </p>
-                    )}
-                    {scheme.application_link && (
-                      <a href={scheme.application_link} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-900 transition-colors group/link">
-                        Apply Now <ExternalLink size={14} className="group-hover/link:translate-x-0.5 transition-transform" />
-                      </a>
-                    )}
-                  </div>
-                );
-              })
-            )}
-          </div>
-        )}
-        </div>
-      </main>
-    </div>
-  );
-};
-
-export default GovtSchemes;
-
+  return <div className="min-h-screen bg-[#f7faf8] pt-16 font-sans sm:pt-20">
+    <CropPageHero label="Government schemes" title="Explore support for your farm." description="Find official information about agricultural income support, insurance, credit and more." />
+    <main className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 pb-20 sm:px-6">
+      <div className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-8">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">This is a curated list of Indian government programmes, not a live feed. Eligibility, funding and application windows can change; check the linked official source and your local department before applying.</div>
+        <div className="mt-6 flex flex-col gap-4"><label className="relative block"><span className="sr-only">Search government schemes</span><Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search by scheme or topic" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-4 text-sm text-slate-900 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100" /></label><div className="flex flex-wrap gap-2" aria-label="Filter schemes by category">{CATEGORIES.map(item => <button type="button" key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`rounded-xl px-3 py-2 text-xs font-bold transition ${category === item ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'}`}>{item}</button>)}</div></div>
+        <p className="mt-6 text-sm text-slate-500">{results.length} {results.length === 1 ? 'programme' : 'programmes'} found</p>
+        <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{results.map(scheme => { const Icon = scheme.icon; return <article key={scheme.name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-emerald-200 hover:shadow-lg"><div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700"><span className="rounded-lg bg-emerald-50 p-2"><Icon size={17} /></span>{scheme.category}</div><h2 className="text-lg font-extrabold leading-snug text-slate-900">{scheme.name}</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">{scheme.description}</p><div className="mt-4 rounded-xl bg-slate-50 p-4"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Eligibility and availability</p><p className="mt-1 text-sm leading-relaxed text-slate-700">{scheme.eligibility}</p></div><p className="mt-4 text-sm leading-relaxed text-slate-600">{scheme.benefit}</p><a href={scheme.link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-emerald-700 hover:underline">Official information <ExternalLink size={15} /></a></article>; })}</div>
+        {results.length === 0 && <p className="py-12 text-center text-sm text-slate-500">No programmes match your search. Try another term or category.</p>}
+      </div>
+    </main>
+  </div>;
+}

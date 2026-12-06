@@ -28,33 +28,33 @@ function About() {
           {/* Mission Card */}
           <div className="bg-white p-5 rounded-lg shadow-md border-l-4 border-green-600 mb-4">
             <h3 className="text-lg font-semibold text-green-700 mb-2 flex items-center gap-2">
-              🌟 Our Mission
+              Our Mission
             </h3>
             <p className="text-sm text-slate-700 leading-relaxed">
-              We empower farmers with AI-driven solutions to improve yield and reduce waste.
+              Krishi-AI brings crop, soil and field planning tools together so farmers can explore information and make informed decisions.
             </p>
           </div>
 
           {/* How It Works Card */}
           <div className="bg-white p-5 rounded-lg shadow-md border-l-4 border-emerald-600 mb-6">
             <h3 className="text-lg font-semibold text-emerald-700 mb-2 flex items-center gap-2">
-              🤔 How it Works
+              How it Works
             </h3>
             <ul className="space-y-2 text-sm text-slate-700">
               <li className="flex items-start gap-2">
                 <span className="text-emerald-600">✔</span>
-                <span>Crop prediction using ML models</span>
+                <span>Explore crop suggestions and plant health observations from your inputs.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-emerald-600">✔</span>
-                <span>Better decisions on crop & pest control</span>
+                <span>Map a field, plan planting and irrigation layouts, and review farm resources.</span>
               </li>
             </ul>
           </div>
 
           {/* Button */}
           <Link
-            to="/products"
+            to="/explore"
             className="inline-block px-6 py-2 text-sm font-semibold text-white bg-gradient-to-r from-green-600 to-green-800 rounded-full shadow-md hover:shadow-lg transition duration-300 md:w-fit"
           >
             Explore Now

@@ -4,15 +4,12 @@ import aiImage from '../assets/ai.jpg';
 const AdvantagesDisadvantages = () => {
   const navigate = useNavigate();
   const points = [
-    "Best crop prediction using soil & climate data",
-    "Real-time monitoring with AI sensors & drones",
-    "Precision irrigation & pesticide optimization",
-    "Soil health insights for better productivity",
-    "Accurate weather forecasting",
-    "Advanced yield prediction",
-    "Pest & weed detection automation",
-    "Improved labor efficiency",
-    "Optimized supply chain",
+    "Explore crop options using soil and climate readings",
+    "Review visible plant symptoms from uploaded photos",
+    "Read fertilizer labels and record soil test values",
+    "Plan field boundaries and planting layouts in 3D",
+    "Sketch irrigation layouts and compare crop scenarios",
+    "Find reported mandi prices and government programmes",
   ];
   return (
     <section className="py-14 bg-gradient-to-b from-green-50 to-white font-poppins">

@@ -5,7 +5,7 @@ const API_URL = import.meta.env.VITE_CHATBOT_API_URL || `${(import.meta.env.VITE
 const QUICK_PROMPTS = ['How can I improve soil health?', 'Help me choose a crop', 'How can I save irrigation water?', 'How do I identify plant disease?'];
 
 export default function AiChatbot() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [prompt, setPrompt] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);

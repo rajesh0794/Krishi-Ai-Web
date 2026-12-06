@@ -1,0 +1,41 @@
+KRISHI-AI — WEB PROJECT REPORT OUTLINE
+
+Project title: Intelligent Cloud?Mobile Precision Agriculture with AI-Based Farm Management and IoT Crop Protection
+
+Scope: This outline covers the web application and its backend services under the broader project title.
+
+BEFORE CHAPTER 1
+Cover Page; Certificate; Declaration; Acknowledgement; Abstract; Table of Contents; List of Figures; List of Tables; Abbreviations.
+
+CHAPTER 1 — INTRODUCTION
+Problem statement, existing and proposed systems, objectives, scope, and benefits.
+
+CHAPTER 2 — LITERATURE SURVEY AND RESEARCH GAP
+Review and compare smart farming, plant image analysis, and soil information approaches; cite sources and explain the project's practical motivation.
+
+CHAPTER 3 — REQUIREMENTS AND TECHNOLOGY STACK
+User, functional and non-functional requirements; React, Vite, Express, FastAPI, Firebase, models, data sources, and deployment configuration.
+
+CHAPTER 4 — SYSTEM ARCHITECTURE AND DESIGN
+Web frontend, application backend, agricultural API, authentication, storage, external services, use cases, data flow, and database design.
+
+CHAPTER 5 — CROP AND FARM MANAGEMENT
+Crop recommendation and identification, rotation, Digital Farm Twin, irrigation planning, crop prices, and agricultural information.
+
+CHAPTER 6 — SOIL, FERTILIZER, AND PLANT HEALTH
+Soil observations, fertilizer scanner and calculators, plant identification, disease assessment, agricultural assistant, and their limitations.
+
+CHAPTER 7 — SYSTEM IMPLEMENTATION AND DEPLOYMENT
+Website structure, backend APIs, model and provider integration, Firebase, configuration, and deployment.
+
+CHAPTER 8 — TESTING AND EVALUATION
+Functional and integration test cases, independent model evaluation, responsive browsers, service failures, and measured performance.
+
+CHAPTER 9 — RESULTS AND DISCUSSION
+Actual web screenshots, a complete soil-input-to-crop-recommendation example, measured results, objective comparison, and limitations. Mark unavailable evidence as pending.
+
+CHAPTER 10 — CONCLUSION AND FUTURE SCOPE
+Project outcomes, limitations, and future improvements to the web platform.
+
+AFTER CHAPTER 10
+References; appendices for installation, user manual, API details, screenshots, and test evidence.

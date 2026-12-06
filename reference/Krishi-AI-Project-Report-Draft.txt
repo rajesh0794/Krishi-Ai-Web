@@ -1,0 +1,408 @@
+KRISHI-AI — WEB PROJECT REPORT DRAFT
+
+PROJECT TITLE
+Intelligent Cloud?Mobile Precision Agriculture with AI-Based Farm Management and IoT Crop Protection
+
+REPORT SCOPE
+The title refers to the broader project. This report covers only the KRISHI-AI web application and its associated backend services; it does not claim implementation or evaluation of a separate mobile app or IoT crop-protection system. It is based on the source code and documentation in this repository. Features that require configured services or model files are identified below. Replace the bracketed placeholders with verified project details, actual screenshots, and measured results before submission.
+
+===============================================================================
+COVER PAGE
+===============================================================================
+
+INTELLIGENT CLOUD?MOBILE PRECISION AGRICULTURE WITH AI-BASED FARM MANAGEMENT AND IOT CROP PROTECTION
+
+A project report submitted in partial fulfillment of the requirements for the award of [degree / programme].
+
+Submitted by: [student name(s) and registration number(s)]
+Under the guidance of: [guide name and designation]
+Department of [department], [institution], [university]
+Academic year: [year]
+
+===============================================================================
+CERTIFICATE
+===============================================================================
+
+This is to certify that the project report entitled “Intelligent Cloud?Mobile Precision Agriculture with AI-Based Farm Management and IoT Crop Protection” is submitted by [student name(s)] in partial fulfillment of the requirements of [programme] at [institution], under the guidance of [guide]. This certificate must be reviewed and signed by the authorized institution.
+
+Guide: __________________  Head of Department: __________________
+Internal Examiner: __________________  External Examiner: __________________
+Date: __________________  Place: __________________
+
+===============================================================================
+DECLARATION
+===============================================================================
+
+We, [student name(s)], declare that this report describes work carried out by our team under the guidance of [guide]. Sources, third-party services, and contributions are acknowledged. We will verify the accuracy of this declaration before signing it.
+
+Student signature(s): __________________  Date: __________________
+
+===============================================================================
+ACKNOWLEDGEMENT
+===============================================================================
+
+We thank [guide], the faculty of [department and institution], and everyone who supported the project. We acknowledge the authors of the cited research, the maintainers of the software libraries used, and the providers of the external services referenced in this report.
+
+===============================================================================
+ABSTRACT
+===============================================================================
+
+KRISHI-AI is a responsive web platform that brings agricultural information and planning tools into one interface. The project uses React and Vite for the frontend, Express and Node.js for application services, and Python FastAPI for agricultural analysis endpoints. Firebase provides authentication and selected data storage functions.
+
+The web application includes crop recommendation, soil and fertilizer tools, plant identification and health assessment, a Digital Farm Twin, an irrigation planner, crop price information, and an agricultural assistant. Crop prediction uses available category-specific models and user-entered soil and climate values. Image analysis depends on configured vision providers. The platform presents preliminary decision-support information; actual agricultural decisions require appropriate local measurements and expert judgment.
+
+The report describes the project requirements, architecture, technology stack, modules, implementation, testing, and limitations. Screenshots, independent model accuracy, live integration results, and field outcomes must be documented by the project team before submission.
+
+Keywords: agriculture, web application, artificial intelligence, crop recommendation, soil analysis, plant health, Digital Farm Twin, irrigation planning.
+
+===============================================================================
+TABLE OF CONTENTS
+===============================================================================
+
+Front matter: Cover Page; Certificate; Declaration; Acknowledgement; Abstract; Table of Contents; List of Figures; List of Tables; Abbreviations
+Chapter 1: Introduction
+Chapter 2: Literature Survey and Research Gap
+Chapter 3: Requirements and Technology Stack
+Chapter 4: System Architecture and Design
+Chapter 5: Crop and Farm Management
+Chapter 6: Soil, Fertilizer, and Plant Health
+Chapter 7: System Implementation and Deployment
+Chapter 8: Testing and Evaluation
+Chapter 9: Results and Discussion
+Chapter 10: Conclusion and Future Scope
+References; Appendices
+Page numbers: [insert after formatting].
+
+LIST OF FIGURES
+Figure 4.1: Web system architecture.
+Figure 4.2: Farmer use cases.
+Figure 4.3: Crop and image analysis data flow.
+Figure 9.1: Home page and tool navigation [insert actual screenshot].
+Figure 9.2: Crop recommendation input and result [insert actual screenshot].
+Figure 9.3: Soil or plant health analysis [insert actual screenshot].
+Figure 9.4: Digital Farm Twin or irrigation planner [insert actual screenshot].
+
+LIST OF TABLES
+Table 2.1: Comparison of related approaches.
+Table 3.1: Technology stack.
+Table 4.1: Main data entities.
+Table 8.1: Test cases and results.
+Table 9.1: Objectives and supporting evidence.
+
+ABBREVIATIONS
+AI: Artificial Intelligence; API: Application Programming Interface; CORS: Cross-Origin Resource Sharing; GIS: Geographic Information System; HTTP: Hypertext Transfer Protocol; JSON: JavaScript Object Notation; ML: Machine Learning; NPK: Nitrogen, Phosphorus and Potassium; OCR: Optical Character Recognition; UI: User Interface.
+
+===============================================================================
+CHAPTER 1 — INTRODUCTION
+===============================================================================
+
+1.1 Background
+Agricultural decisions depend on soil conditions, climate, water availability, crop history, plant health, and market information. Web-based decision-support tools can help users organize information and explore possible actions. Their recommendations depend on the quality of the inputs and the limitations of their models and data sources.
+
+1.2 Problem statement
+Farmers may need to consult separate sources for crop selection, soil interpretation, plant health, field planning, and agricultural resources. It can be difficult to collect and understand information across these tasks. An integrated web platform can make selected tools easier to access while explaining when data is incomplete or a service is unavailable.
+
+1.3 Existing and proposed systems
+Many existing agricultural services focus on individual tasks, such as image classification, soil mapping, weather, or market information. KRISHI-AI brings selected crop, soil, plant-health, field-planning, and information workflows together in a responsive browser interface. The platform uses separate backend services to validate inputs, run available models, and communicate with configured external providers.
+
+1.4 Objectives
+1. Provide a responsive web interface for agricultural information and farm-planning tools.
+2. Support crop recommendations based on user-entered soil and climate inputs and available models.
+3. Offer preliminary soil, fertilizer-label, and plant-health image observations.
+4. Provide field-boundary, planting-layout, and irrigation-planning interfaces.
+5. Present agricultural resources and reported crop prices when their data sources are available.
+6. Support account access and authenticated user feedback.
+7. Identify system limitations and evaluate the implemented workflows.
+
+1.5 Scope and benefits
+The project covers the web interface, the Express application backend, and the FastAPI agricultural API. It can help users access multiple tools from one place and visualize user-supplied information. Improved yield, profit, or field-level precision must be established through field studies and are not demonstrated solely by the application.
+
+===============================================================================
+CHAPTER 2 — LITERATURE SURVEY AND RESEARCH GAP
+===============================================================================
+
+2.1 Smart farming
+Wolfert et al. review data-driven smart farming and describe information and communication technology as part of the farm management cycle [1]. The review also discusses data sharing and governance. This supports the separation of input collection, processing, and presentation in the KRISHI-AI design.
+
+2.2 Plant disease image analysis
+Mohanty, Hughes, and Salathé study deep learning for image-based plant disease classification [2]. Image analysis can assist screening, but performance on a particular farm depends on representative training data, image quality, and field conditions. A visual suggestion is not confirmation of a disease.
+
+2.3 Digital soil information
+Hengl et al. describe SoilGrids250m, a machine-learning-based approach to global soil mapping [3]. ISRIC describes SoilGrids as spatial predictions with associated uncertainty [4]. Regional estimates cannot replace a current field-specific soil test. SoilGrids is discussed as related work; integration with this web project has not been established.
+
+2.4 Comparison and project gap
+Approach | Strength | Limitation
+Smart farm information systems [1] | Organize data for farm decisions | Depend on data access and governance.
+Plant image analysis [2] | Supports preliminary visual screening | Results depend on image and dataset conditions.
+Digital soil mapping [3, 4] | Provides regional soil context | Does not directly measure current field chemistry.
+KRISHI-AI web platform | Combines selected web tools in one interface | Live service availability and field performance require validation.
+
+The project aims to address the practical need for a convenient interface that explains the origin and limits of agricultural outputs. This is a project motivation, not a claim that comparable platforms do not exist.
+
+===============================================================================
+CHAPTER 3 — REQUIREMENTS AND TECHNOLOGY STACK
+===============================================================================
+
+3.1 User requirements
+Users should be able to access the website on phones and computers, sign in where required, enter measured soil and climate data, upload supported images, view results and limitations, explore farm plans, and understand when an external service is unavailable.
+
+3.2 Functional requirements
+FR1: Provide registration, sign-in, and account access.
+FR2: Accept valid soil and climate values for crop recommendation.
+FR3: Accept images for supported soil, fertilizer-label, plant identification, and plant-health analysis.
+FR4: Provide farm-boundary, planting-layout, and irrigation-planning interfaces.
+FR5: Show reported mandi prices when the data source and key are available.
+FR6: Provide agricultural information and an assistant.
+FR7: Accept authenticated ratings, suggestions, and bug reports.
+
+3.3 Non-functional requirements
+The website should adapt to different screen sizes, validate inputs, display meaningful errors, protect account data, and keep server credentials out of frontend code. Accessibility, availability, performance, and model quality require separate evaluation under defined conditions.
+
+3.4 Technology stack
+Layer | Technologies | Role
+Frontend | JavaScript, React, Vite, React Router, Tailwind CSS | Web pages, navigation, responsive styling, and interaction.
+Maps and 3D | Leaflet, Three.js, React Three Fiber | Mapping and farm visualization interfaces.
+Application backend | Node.js, Express | Application routes and services.
+Agricultural API | Python, FastAPI, Pydantic | Agricultural endpoints and request validation.
+ML and data | scikit-learn, pandas, NumPy, joblib | Model training, data processing, and loading available model files.
+Identity and selected storage | Firebase Authentication and Firestore | User authentication and selected stored records.
+Database integration | PostgreSQL and Sequelize | Used by parts of the Express backend when configured.
+AI services | OpenRouter and other configured providers | Image or language assistance where available.
+Market data | data.gov.in | Reported mandi prices, subject to feed and key availability.
+Deployment configuration | Vercel and Render configuration files | Defined deployment approach; live deployment requires verification.
+
+3.5 Requirements and constraints
+A modern browser and network access are needed for online services. Image tools require a supported image and a working provider. Crop prediction requires the relevant dataset and trained model files. AI provider credentials, database access, and external data feeds must be configured separately.
+
+===============================================================================
+CHAPTER 4 — SYSTEM ARCHITECTURE AND DESIGN
+===============================================================================
+
+4.1 Architecture
+
+ User's phone or computer browser
+              |
+              v
+ React + Vite responsive web interface
+       |                    |                    |
+       v                    v                    v
+ Firebase Auth        Express / Node.js     FastAPI / Python
+       |              application APIs     agricultural APIs
+       |                    |                    |
+       +----> Firestore <---+          Local models / configured providers
+                                                |
+                                                +--> data.gov.in, when configured
+
+The browser interface calls the relevant service for each workflow. A successful health check indicates that a service responds; it does not verify every model, credential, database, or external integration.
+
+4.2 Use cases
+Farmer or user: create an account, sign in, enter soil and climate inputs, upload an image, view an analysis, explore a field plan, view available price information, and submit feedback. Project operator: configure services, maintain model files, deploy the application, and review authorized records. Administrative access controls must be verified for each route.
+
+4.3 Data flow
+Crop recommendation: user enters NPK, temperature, humidity, pH, rainfall, and crop category → frontend sends the values → FastAPI validates the request and loads a category model → the API returns a recommendation or an error → the interface displays the response.
+
+Image analysis: user selects an image → the frontend sends it to the corresponding API → a configured vision provider processes it → the application displays a preliminary observation or a service error.
+
+Feedback: an authenticated user selects a rating, suggestion, or bug report → the frontend sends a Firebase ID token and the feedback → the Express route validates the submission → Firestore stores the record if available.
+
+4.4 Main data entities
+Entity | Example fields | Storage / qualification
+User profile | Firebase user ID, name, email, optional farm details | Uses configured Firebase services; verify deployed rules.
+Platform feedback | User ID, type, optional rating, message, page path, timestamp | Express writes to the platformFeedback Firestore collection.
+Farm boundary and plan | Coordinates, spacing, layout inputs | The web interface supports planning; account-wide persistence must not be assumed.
+Crop analysis request | NPK, pH, climate inputs, crop category | Submitted to FastAPI; persistence is not implied by the response.
+
+4.5 Security and privacy
+Firebase provides web authentication, and selected Express routes verify Firebase ID tokens. API keys for AI and data services belong on the server. Production use requires review of CORS, Firestore rules, route authorization, data retention, and secrets. Marketplace write and administrator routes identified in the repository require an authorization review; a complete security audit is not claimed.
+
+===============================================================================
+CHAPTER 5 — CROP AND FARM MANAGEMENT
+===============================================================================
+
+5.1 Crop recommendation
+The crop recommendation page accepts soil and climate values. The documented units include NPK in kg/ha, temperature in °C, humidity as a percentage, pH on the 0–14 scale, and rainfall in mm consistent with the training dataset. The FastAPI service loads category-specific models and encoders from the model directory. The relevant dataset and model files may need to be supplied or trained separately.
+
+The local crop prediction model does not require an AI provider key. The documented accuracy endpoint reports in-sample dataset agreement, including training rows; it is not independent field accuracy. Recommendations depend on the model, local season, water, soil condition, and input quality.
+
+5.2 Crop identification and rotation
+The crop identification page accepts an image for a configured analysis service. The rotation plan provides illustrative sequences for supported previous crops. The documented three-year rotation flow does not establish a validated field-specific plan based on local soil or growing conditions.
+
+5.3 Digital Farm Twin
+The Digital Farm Twin interface supports field-boundary input, planting-layout exploration, and a 3D preview. Results are planning visualizations based on supplied geometry and spacing. They are not a survey or a live digital measurement of the farm.
+
+5.4 Irrigation planner
+The irrigation planner creates preliminary layout sketches using the supplied boundary and planning parameters. Results should be reviewed against field conditions and professional hydraulic design before implementation.
+
+5.5 Prices and agricultural information
+The crop prices page can request reported mandi records from data.gov.in when a valid server-side key and compatible feed are available. These records are reported market observations rather than guaranteed current sale prices. The website also provides agricultural information and links to government schemes and farmer benefits.
+
+===============================================================================
+CHAPTER 6 — SOIL, FERTILIZER, AND PLANT HEALTH
+===============================================================================
+
+6.1 Soil quality and image observations
+The soil pages support user-entered information and image-assisted observations. A configured vision provider may suggest possible visible characteristics. A photograph cannot directly measure pH, NPK, organic carbon, or contaminants. Laboratory or appropriate field measurements are needed for those properties.
+
+6.2 Fertilizer scanner and calculator
+The fertilizer scanner assists with reading information from a bag label when a compatible provider is configured. The related calculator scales an existing product rate supplied by the user. The NPK calculator scales a user-provided nutrient rate to a field area; it does not independently derive a validated field prescription.
+
+6.3 Plant identification and disease assessment
+The website provides plant identification, flower disease, vegetable disease, symptom assessment, and plant doctor pages. Image quality, visible symptoms, provider availability, and the possibility of similar symptoms from different causes limit these outputs. Users should confirm important diagnoses and treatment decisions with an agricultural professional or appropriate testing.
+
+6.4 Agricultural assistant
+The agricultural chatbot uses configured language-model providers and can use local knowledge-base fallback information where available. Responses are guidance rather than guarantees. Multilingual coverage requires separate verification; this report does not claim complete support for any particular language.
+
+===============================================================================
+CHAPTER 7 — SYSTEM IMPLEMENTATION AND DEPLOYMENT
+===============================================================================
+
+7.1 Repository organization
+frontend/ contains the React and Vite website. backend/ contains Express routes and application services. api/ contains FastAPI feature routers, model-related code, and tests. legacy/ contains earlier standalone services. reference/ contains project notes and report material.
+
+7.2 Frontend
+React components and React Router implement the website pages and navigation. Tailwind CSS and supporting libraries provide the UI. Leaflet and Three.js-related libraries support mapping and 3D presentation. The website adapts to phone and desktop screens in a browser.
+
+7.3 Backend and APIs
+The Express application contains application routes, including authenticated feedback. Firebase Admin verifies Firebase ID tokens for protected routes and writes feedback to Firestore. FastAPI registers agricultural endpoints for crop, soil, disease, price, and chatbot services. Running FastAPI exposes interactive API documentation at /docs.
+
+7.4 Configuration
+VITE_BACKEND_URL identifies the Express backend, and VITE_CROP_API_URL identifies the FastAPI backend for a deployed frontend. During local development, Vite can proxy /api requests to FastAPI. Model artifacts, provider keys, Firebase credentials, and database configuration must be supplied as required. Server-side secrets must not be placed in frontend VITE_ variables.
+
+7.5 Deployment
+The repository contains Vercel frontend configuration and Render definitions for Express and FastAPI. These are deployment configurations, not proof of a live deployment. Before deployment, verify model files, data, service memory, CORS, database and Firebase access, network access, provider limits, authorization, and secret management.
+
+===============================================================================
+CHAPTER 8 — TESTING AND EVALUATION
+===============================================================================
+
+8.1 Test approach
+Use unit tests for calculations and validation, integration tests for API requests and authentication, and system tests for complete web workflows. Record the date, software revision, environment, test data, expected result, observed result, and evidence for each final test.
+
+8.2 Local automated checks
+During the project work documented in this workspace, the frontend production build succeeded and 22 frontend automated tests passed. The FastAPI suite reported 23 passing tests. The Express feedback suite reported 3 passing tests using mocked authentication and storage. Basic Express and FastAPI health requests returned HTTP 200. These are local software checks; they do not prove live provider access, real Firestore writes, independent model accuracy, or field outcomes. Rerun them and record the date and revision before submission.
+
+8.3 Test cases
+ID | Test | Expected result | Evidence
+T01 | Sign in with a valid account | Authorized account access | [record actual result].
+T02 | Submit invalid crop inputs | Validation message | [record actual result].
+T03 | Submit valid crop inputs with models installed | Recommendation or clear unavailable message | [record inputs and output].
+T04 | Upload an invalid image | Rejection or actionable error | Automated API checks exist; [record final run].
+T05 | Submit authenticated feedback | Valid record saved; storage failure reported | Mocked backend tests exist; [verify real Firestore].
+T06 | Request mandi prices without a key | Clear unavailable response | Automated API check exists; [record final run].
+T07 | Open website on phone and desktop | Usable layout and navigation | [record browser, dimensions, and screenshots].
+T08 | Disable an AI provider | Clear service error or supported fallback | [record actual result].
+
+8.4 Model evaluation
+Evaluate crop recommendation against independent representative data not used for training or model selection. Record dataset provenance, split method, class balance, accuracy, and per-class precision and recall. For image analysis, compare results with expert-confirmed cases under varied field conditions. Model confidence and in-sample agreement are not substitutes for independently measured accuracy.
+
+8.5 Performance and reliability
+Measure response times and errors for specified inputs, load, model versions, and provider settings. Test missing credentials, unavailable services, invalid files, and network failures. Numerical performance and reliability results are pending until measured.
+
+===============================================================================
+CHAPTER 9 — RESULTS AND DISCUSSION
+===============================================================================
+
+9.1 Web implementation evidence
+The repository contains the web pages and services described in this report. The local checks in Chapter 8 show that tested cases behaved as expected in that environment. They do not establish model performance or production readiness. Insert dated screenshots from the actual system:
+
+• [Figure 9.1: home page and tool navigation].
+• [Figure 9.2: crop recommendation inputs and actual response].
+• [Figure 9.3: soil, fertilizer, or plant-health result].
+• [Figure 9.4: Digital Farm Twin or irrigation planner].
+
+9.2 Complete crop recommendation example — evidence to be inserted
+Field / date: [actual field and date, with consent].
+Input: N [ ] kg/ha; P [ ] kg/ha; K [ ] kg/ha; temperature [ ] °C; humidity [ ]%; pH [ ]; rainfall [ ] mm for the period represented by the training data; category [ ].
+Processing: [model version and data provenance].
+Output: [actual recommendation and screenshot].
+Interpretation: [local season, water constraints, and expert review].
+No example values or prediction are claimed here because a demonstrated record was not supplied.
+
+9.3 Objective comparison
+Objective | Current evidence | Remaining evidence
+Responsive website | Web routes and interface exist | Record current browser and screen-size tests.
+Crop recommendation | API and model training/loading code exist | Supply models, actual result, and independent evaluation.
+Image-assisted observations | Interfaces and provider integrations exist | Demonstrate configured providers and evaluate verified cases.
+Farm planning | Boundary and layout interfaces exist | Document actual user workflow and validate field assumptions.
+Feedback | Express endpoint and mocked tests exist | Verify an authenticated submission to the intended Firestore project.
+
+9.4 Discussion and limitations
+The application brings several workflows into one web interface. Its results depend on valid inputs, model artifacts, credentials, provider availability, and local conditions. Photos and visualizations do not directly measure field chemistry. Further testing is required for live services, accessibility, security, model performance, and agricultural outcomes.
+
+===============================================================================
+CHAPTER 10 — CONCLUSION AND FUTURE SCOPE
+===============================================================================
+
+10.1 Conclusion
+KRISHI-AI provides a web foundation for crop, soil, plant-health, farm-planning, and agricultural information tools. React, Express, FastAPI, and Firebase support the interface and selected services. Automated checks give evidence for selected software cases; independent model evaluation, authenticated integration tests, and actual field evidence are still needed.
+
+10.2 Future scope
+• Evaluate crop and image-analysis outputs with independent, representative field data.
+• Improve uncertainty communication and enable expert review.
+• Expand and test language coverage.
+• Improve offline behavior, route authorization, privacy controls, monitoring, and deployment reliability.
+• Explore soil sample mapping, satellite observations, and drone data where appropriate, with clear labeling and validation.
+
+===============================================================================
+REFERENCES
+===============================================================================
+
+[1] S. Wolfert, L. Ge, C. Verdouw, and M.-J. Bogaardt, “Big Data in Smart Farming: A review,” Agricultural Systems, 2017. https://www.wur.nl/upload_mm/6/c/9/4bbd5425-7889-42ee-9da9-e52750269904_Wolfert%20et%20al%20Big%20Data%20in%20Smart%20Farming.pdf
+[2] S. P. Mohanty, D. P. Hughes, and M. Salathé, “Using Deep Learning for Image-Based Plant Disease Detection,” Frontiers in Plant Science, vol. 7, article 1419, 2016. https://doi.org/10.3389/fpls.2016.01419
+[3] T. Hengl et al., “SoilGrids250m: Global gridded soil information based on machine learning,” PLOS ONE, 2017. https://doi.org/10.1371/journal.pone.0169748
+[4] ISRIC, “SoilGrids — Global gridded soil information.” https://isric.org/explore/soilgrids/
+[5] KRISHI-AI repository, README.md and api/README.md, project implementation and setup documentation, supplied workspace.
+[6] KRISHI-AI web project notes, reference/Krishi-Ai-Web.txt, supplied workspace.
+
+===============================================================================
+APPENDIX A — INSTALLATION GUIDE
+===============================================================================
+
+Use separate terminals from the project root:
+
+1. Express backend:
+   cd backend
+   npm install
+   npm run dev
+   Configure required database and Firebase Admin credentials. The default port is 8080.
+
+2. FastAPI service:
+   cd api
+   python -m venv .venv
+   On Windows PowerShell: .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python -m uvicorn main:app --reload --port 8000
+   Visit http://localhost:8000/docs. Configure server-side provider keys separately.
+
+3. Frontend:
+   cd frontend
+   npm install
+   npm run dev
+   Open the address printed by Vite, normally http://localhost:5173.
+
+Consult README.md and api/README.md for models, environment settings, and deployment. To run Python tests, install api/requirements-dev.txt and run python -m pytest tests. Do not include credentials in the report.
+
+APPENDIX B — USER MANUAL
+
+1. Open the website and sign in if the selected tool requires an account.
+2. Choose a crop, soil, plant-health, or farm-planning tool.
+3. Enter measured values with the requested units or provide a clear image.
+4. Review the result, limitations, and any unavailable-service message.
+5. Confirm field decisions using local expertise and appropriate soil or tissue tests.
+6. Use the footer to submit authenticated ratings, suggestions, or bug reports.
+
+APPENDIX C — SELECTED API DETAILS
+
+GET /api/health — FastAPI health response.
+POST /api/croprecommendation/predict — crop prediction with available local models.
+POST /api/croprotationplan/generate — illustrative rotation sequence for supported crops.
+POST /api/soil-quality/observe — soil photo observation with a configured provider.
+POST /api/fertilizer-recommendation/scan — assisted fertilizer-label reading.
+POST /api/disease-detection — plant disease image analysis.
+GET /api/prices/mandi — reported mandi data, subject to source and key availability.
+POST /api/feedback — authenticated Express feedback submission to Firestore when available.
+Consult FastAPI /docs and the source for current request schemas and validation. Never publish API keys or tokens.
+
+APPENDIX D — SCREENSHOTS AND EXPERIMENTAL EVIDENCE
+
+Insert dated, numbered screenshots and test records referenced in Chapter 9. Include browser, project revision, model version, sample size, test conditions, data source, and observed outcome where relevant. Obtain permission before including farmer, field, or account information. Mark missing evidence as pending.

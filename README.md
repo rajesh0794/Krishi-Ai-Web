@@ -9,21 +9,10 @@ frontend/          React and Vite web application
 backend/           Express API, authentication, marketplace and database access
 api/               FastAPI prediction and agricultural intelligence API
 legacy/            Earlier standalone APIs and chatbot
-DOCUMENTS/         Project notes and original project overview
+reference/         Project notes, reports and original project overview
 ```
 
-The Express API and FastAPI serve different purposes and both are used by the web application. Earlier Flask services live in `legacy/`; see [its README](legacy/README.md) before using them. The earlier project overview is retained in [DOCUMENTS](DOCUMENTS/project-vision-original.md).
-
-## run in net
-cd frontend
-npm.cmd run dev -- --host 0.0.0.0
-
-
-
-
-cd ~/OneDrive/Desktop/Krishi-Ai/api
-source .venv/Scripts/activate
-python -m uvicorn main:app --reload --port 8000
+The Express API and FastAPI serve different purposes and both are used by the web application. Earlier Flask services live in `legacy/`; see [its README](legacy/README.md) before using them. Project reference documents are in [reference](reference/).
 
 ## Run locally
 
@@ -42,6 +31,7 @@ cd api
 python -m venv .venv
 # Activate .venv for your shell, then:
 pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
 ```
 
 FastAPI documentation is available at `http://localhost:8000/docs`. Some prediction endpoints require model files or datasets that are not included in Git; see [the API guide](api/README.md).
@@ -57,6 +47,8 @@ npm run dev
 ```
 
 The frontend normally runs at `http://localhost:5173`. Its Express URL can be configured with `VITE_BACKEND_URL`. FastAPI requests use the Vite `/api` proxy locally; set `VITE_CROP_API_URL` to the FastAPI service URL when deploying the frontend. Individual AI features may require additional configuration.
+
+To make the frontend available to other devices on your local network, start Vite with `npm run dev -- --host 0.0.0.0`. Those devices must also be able to reach the configured API services.
 
 ## Deploy the APIs on Render
 

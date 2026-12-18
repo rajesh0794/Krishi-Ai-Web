@@ -1,22 +1,12 @@
 <div align="center">
 
-<h1>🌾 KRISHI-AI</h1>
+<img src="assets/logo.svg" alt="Krishi-AI — modern agriculture" width="380"/>
 
 <h3><i>Empowering Agriculture!</i></h3>
 
 <p>
 A unified smart-agriculture web platform that puts crop, soil, disease, market and irrigation intelligence<br/>
 into every farmer's browser — backed by 40+ AI-driven REST endpoints.
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React"/>
-  <img src="https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
-  <img src="https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node"/>
-  <img src="https://img.shields.io/badge/FastAPI-AI%20Service-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-14-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-  <img src="https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase"/>
-  <img src="https://img.shields.io/badge/License-MIT-2E7D32?style=for-the-badge" alt="MIT"/>
 </p>
 
 </div>
@@ -30,6 +20,11 @@ into every farmer's browser — backed by 40+ AI-driven REST endpoints.
 | **Wild animal intrusions** | Destroy crops worth crores every year with no automated deterrent. |
 | **Inefficient water usage** | Leads to crop failure and resource wastage. |
 | **Undetected disease outbreaks** | Detected only when it is too late, causing massive yield loss. |
+| **Hard-to-identify diseases** | Rare or early-stage crop diseases are difficult to identify without expert consultation. |
+| **Generic fertilizer and irrigation advice** | There is a lack of localized, crop-specific fertilizer and irrigation guidance. |
+| **Price information gap** | Fluctuating market prices (Mandi rates) are hard to track, so farmers sell without timely information. |
+| **Government schemes are hard to access** | Subsidies and schemes are complex to find, access and understand. |
+| **Fragmented tools** | One app for weather, another for news, and physical visits to experts for diagnosis, causing delay and added cost. |
 | **No real-time data** | Farmers have no real-time data on soil health, weather, or market prices. |
 | **Knowledge gap** | A large gap between agricultural research and the farmer at the field level. |
 
@@ -145,66 +140,15 @@ The proposed **Krishi-AI** system provides:
 
 ## 3 · Technology Stack
 
-### Programming Languages
-- JavaScript (Node.js backend)
-- JavaScript / JSX (React frontend)
-- Python (FastAPI AI service, ML models)
-- SQL (PostgreSQL queries)
-
-### Frontend Technologies
-- React 18
-- Vite 5
-- Tailwind CSS 3
-- Material UI (MUI) 6
-- Chart.js / react-chartjs-2
-- Leaflet / react-leaflet / mapbox-gl
-- Framer Motion, GSAP, Three.js
-- React Router 6
-- Axios
-- Firebase (Auth)
-- jsPDF (PDF generation)
-- react-toastify, react-modal, tsparticles
-
-### Backend Technologies
-- Node.js
-- Express 4
-- JSON Web Token (JWT)
-- Passport.js + Google OAuth2
-- bcryptjs (password hashing)
-- Sequelize (ORM for PostgreSQL)
-- Firebase Admin SDK
-- node-cron (scheduled jobs)
-- nodemailer (email)
-
-### Database
-- PostgreSQL 14 (via Sequelize) — user, auth, admin, crop history.
-- Firebase Firestore (via Firebase Admin SDK) — nursery, tasks.
-- In-memory / file-based fallback for ML services.
-
-### AI/ML Technologies
-- scikit-learn (Random Forest, SVC, Decision Tree)
-- XGBoost (gradient boosting)
-- TensorFlow / Keras (CNN models)
-- joblib (model serialization)
-- imbalanced-learn (SMOTE)
-- Pandas, NumPy (data processing)
-- Optuna / custom training scripts
-
-### Cloud Services
-- Firebase (Authentication, Firestore, Admin SDK)
-- Vercel (frontend hosting)
-- Render / Railway (backend hosting)
-- Docker (containerization)
-
-### APIs & SDKs
-- Google Generative AI (Gemini)
-- Groq API
-- OpenRouter API
-- OpenAI API
-- Firebase SDK
-- OpenWeather API (weather feature)
-
----
+ Layer  Major technologies 
+ Frontend : React, Vite, Tailwind CSS, Material UI |
+ Backend : Node.js, Express, Python, FastAPI |
+ Database : PostgreSQL, Firebase Firestore |
+ Authentication : Firebase Authentication, JWT |
+ AI and ML : TensorFlow, scikit-learn, Gemini API |
+ Maps and weather : Leaflet, OpenWeather API |
+ Cache : Redis 
+ Deployment : Vercel, Render or Railway, Docker |
 
 ## 4 · System Architecture
 
@@ -390,6 +334,7 @@ Interactive docs: `/docs` (Swagger), `/redoc`.
 - **License:** MIT License
 - **Rate limiting:** chatbot endpoints (20 req/min); image size validation (10 MB).
 - **Monitoring:** health check endpoint `GET /api/health`, global exception handler for consistent error responses, startup/shutdown lifecycle logs.
+
 ---
 
 <div align="center">

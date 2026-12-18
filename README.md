@@ -5,7 +5,7 @@
 
 # Krishi-AI (Smart Agriculture Intelligence Platform)
 
-> A governed, scalable, role-isolated and **hybrid AI-driven** smart agriculture platform that replaces fragmented advisory and delayed lab reports with a unified browser-based ecosystem—from soil diagnostics and disease vision to mandi price forecasting and nursery commerce. Built with a **three-tier decoupled architecture** backed by **deterministic rule-based fallbacks**, **Redis caching**, and a containerized dev stack.
+> Krishi-AI is an intelligent Cloud–Mobile agricultural ecosystem integrating Hybrid AI, crop recommendation, disease detection, soil health analysis, fertilizer intelligence, smart irrigation, digital farm twins, nursery management, market price forecasting, multilingual AI assistance, and IoT-enabled crop protection to advance precision farming and sustainable agriculture.
 
 ![Endpoints](https://img.shields.io/badge/REST_Endpoints-40%2B-2D6A4F)
 ![Models](https://img.shields.io/badge/Trained_Models-7-1B4332)

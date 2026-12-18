@@ -9,38 +9,6 @@ A unified smart-agriculture web platform that puts crop, soil, disease, market a
 into every farmer's browser — backed by 40+ AI-driven REST endpoints.
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React"/>
-  <img src="https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
-  <img src="https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node"/>
-  <img src="https://img.shields.io/badge/FastAPI-AI%20Service-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-14-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-  <img src="https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase"/>
-  <img src="https://img.shields.io/badge/License-MIT-2E7D32?style=for-the-badge" alt="MIT"/>
-</p>
-
-<p>
-  <b>40+</b> REST Endpoints &nbsp;·&nbsp; <b>7</b> Trained Models &nbsp;·&nbsp; <b>4</b> LLM Providers &nbsp;·&nbsp; <b>RAG</b> Chatbot
-</p>
-
-</div>
-
----
-
-## 📑 Table of Contents
-
-| # | Section |
-|---|---------|
-| 0 | [Problem Statement](#0--problem-statement) |
-| 1 | [Our Solution](#1--our-solution) |
-| 2 | [Key Features](#2--key-features) |
-| 3 | [Technology Stack](#3--technology-stack) |
-| 4 | [System Architecture](#4--system-architecture) |
-| 5 | [How It Works](#5--how-it-works) |
-| 6 | [Security & Governance](#6--security--governance) |
-| 7 | [Project Structure](#7--project-structure) |
-
----
 
 ## 0 · Problem Statement
 

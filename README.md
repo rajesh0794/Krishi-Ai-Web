@@ -1,3 +1,8 @@
+<div align="center">
+  <img src="assets/logo.svg" alt="Krishi-AI — Modern Agriculture" width="340"/>
+  <h3><i>Empowering Agriculture with Unified Intelligence</i></h3>
+</div>
+
 # Krishi-AI (Smart Agriculture Intelligence Platform)
 
 > A governed, scalable, role-isolated and **hybrid AI-driven** smart agriculture platform that replaces fragmented advisory and delayed lab reports with a unified browser-based ecosystem—from soil diagnostics and disease vision to mandi price forecasting and nursery commerce. Built with a **three-tier decoupled architecture** backed by **deterministic rule-based fallbacks**, **Redis caching**, and a containerized dev stack.
@@ -95,58 +100,29 @@ Over **60%+ of India depends on agriculture**, yet field-level farming still rel
 
 ## 4. System Architecture
 
-```mermaid
-flowchart TB
-    UI["React 18 + Vite (Vercel)
-Tailwind CSS · Material UI · Chart.js · Leaflet"]
-    API["Node.js + Express REST Gateway (Render / Railway)
-Passport.js · JWT · RBAC"]
-    AUTH["Auth & User Management
-Firebase Auth · Google OAuth · bcrypt"]
-    BIZ["Core Business Modules
-Nursery · Marketplace · Rentals · Crop & Disease History"]
-    AI["FastAPI AI Microservice (Python / Uvicorn)
-Pydantic Validation · Lazy Model Loader"]
-    TAB["Tabular ML Engine
-Random Forest · SVC · XGBoost"]
-    CNN["Computer Vision Engine
-TensorFlow / Keras CNNs · PDF OCR"]
-    RAG["RAG & Multi-LLM Router
-Gemini · Groq · OpenRouter · OpenAI"]
-    FALLBACK["Rule-Based Fallback Engine
-Zero-Dead-End Deterministic Advisory"]
-    REDIS[("Redis
-Cache")]
-    DB[("PostgreSQL & Firebase Firestore
-Users · Crops · Reports · Orders")]
+Krishi-AI separates presentation, business rules, and heavy ML inference into **three independent tiers** so neural network workloads never block user sessions or commerce transactions.
 
-    UI -->|"HTTPS / JSON (Axios + JWT)"| API
-    API --> AUTH
-    API --> BIZ
-    API -->|"Internal REST"| AI
-    API --> REDIS
-    AUTH --> DB
-    BIZ --> DB
-    AI --> TAB
-    AI --> CNN
-    AI --> RAG
-    TAB -.->|"Fallback"| FALLBACK
-    CNN -.->|"Fallback"| FALLBACK
-    RAG -.->|"Fallback"| FALLBACK
+```mermaid
+flowchart LR
+    UI["React 18 + Vite
+(Vercel)"] <-->|"HTTPS / JWT"| API["Node.js + Express
+API Gateway"]
+    API <-->|"REST"| AI["FastAPI AI Service
+ML · CNNs · RAG"]
+    API <--> DB[("PostgreSQL &
+Firestore")]
+    API <--> REDIS[("Redis
+Cache")]
+    AI -.->|"Fallback"| FB["Rule-Based
+Engine"]
 ```
 
-**Components**
-
-| Component | Responsibility |
+| Tier | Core Responsibility |
 |---|---|
-| **Frontend Client** | Responsive React SPA delivering role-based dashboards, interactive charts, and maps |
-| **Auth & RBAC** | Email/Google login, JWT token issuance, and role guards (`FARMER`, `NURSERY`, `ADMIN`) |
-| **Core Business Modules** | Nursery inventory, orders, equipment rentals, marketplace, and farmer history |
-| **FastAPI AI Service** | Consolidates 40+ ML endpoints using a modular `router.py` -> `schemas.py` -> `service.py` pattern |
-| **Tabular & Vision Engines** | Lazy-loaded ML/CNN models (`services/ml_models.py`) for crop, soil, disease, and price inference |
-| **RAG & LLM Router** | Retrieves relevant passages from the agronomy knowledge base before generating grounded answers |
-| **Fallback Engine** | Ensures accurate rule-based recommendations even if a trained model file is unavailable |
-| **Redis & Databases** | Redis caches hot reads; PostgreSQL and Firestore persist relational and document records |
+| **Frontend (React)** | Role-isolated portals, interactive analytics charts, Leaflet maps, and PDF report exports |
+| **Gateway (Node.js)** | JWT/OAuth authentication, RBAC enforcement, nursery commerce, rentals, and user history |
+| **AI Service (FastAPI)** | Lazy-loaded ML/CNN models (`services/ml_models.py`), RAG chatbots, and deterministic fallbacks |
+| **Data & Cache** | PostgreSQL and Firestore persistence paired with Redis caching for low-latency reads |
 
 ---
 
@@ -204,3 +180,6 @@ docker compose up -d   # Frontend, Node.js Gateway, FastAPI AI Service, PostgreS
 - **Abuse & Rate Control:** Chatbot endpoints protected by a **20 requests/minute** rate limiter and strict CORS origin allowlists.
 - **Secret Hygiene:** All API keys (Gemini, Groq, OpenRouter, OpenAI, OpenWeather), database URIs, and Firebase service-account credentials are isolated in environment variables.
 - **Governance & License:** Includes Privacy Policy, Terms & Conditions, Cookie Policy, and **MIT License**.
+
+---
+

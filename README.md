@@ -1,305 +1,206 @@
-<div align="center">
+# Krishi-AI (Smart Agriculture Intelligence Platform)
 
-<!-- Animated Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1B4332,50:2D6A4F,100:52B788&height=180&section=header&text=Krishi-AI&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Empowering%20Agriculture%20with%20Unified%20Intelligence&descAlignY=58&descSize=18" width="100%"/>
+> A governed, scalable, role-isolated and **hybrid AI-driven** smart agriculture platform that replaces fragmented advisory and delayed lab reports with a unified browser-based ecosystem—from soil diagnostics and disease vision to mandi price forecasting and nursery commerce. Built with a **three-tier decoupled architecture** backed by **deterministic rule-based fallbacks**, **Redis caching**, and a containerized dev stack.
 
-<br/>
+![Endpoints](https://img.shields.io/badge/REST_Endpoints-40%2B-2D6A4F)
+![Models](https://img.shields.io/badge/Trained_Models-7-1B4332)
+![Accuracy](https://img.shields.io/badge/Crop_Accuracy-99.1%25-40916C)
+![Dataset](https://img.shields.io/badge/Disease_Dataset-87k_Images-52B788)
+![React](https://img.shields.io/badge/React-18-61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933)
+![FastAPI](https://img.shields.io/badge/Python-FastAPI-009688)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Firestore-336791)
+![Redis](https://img.shields.io/badge/Redis-Cache-DC382D)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-<!-- Custom Logo -->
-<img src="assets/logo.svg" alt="Krishi-AI Logo" width="320"/>
-
-<p align="center">
-  <b>Turning raw farm data into actionable harvests in seconds.</b><br/>
-  A full-stack, three-tier agricultural intelligence platform putting crop, soil, disease, market, and irrigation insights into every farmer's browser.
-</p>
-
-<!-- Live Status & Tech Badges -->
-<p align="center">
-  <img src="https://img.shields.io/badge/REST_Endpoints-40%2B-2D6A4F?style=for-the-badge&logo=fastapi&logoColor=white" alt="Endpoints"/>
-  <img src="https://img.shields.io/badge/Trained_Models-7-1B4332?style=for-the-badge&logo=tensorflow&logoColor=white" alt="Models"/>
-  <img src="https://img.shields.io/badge/Crop_Accuracy-99.1%25-40916C?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="Accuracy"/>
-  <img src="https://img.shields.io/badge/Disease_Dataset-87k_Images-52B788?style=for-the-badge&logo=python&logoColor=white" alt="Dataset"/>
-  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"/>
-</p>
-
-<!-- Quick Navigation -->
-<p align="center">
-  <a href="#-the-problem--our-solution">Problem & Solution</a> •
-  <a href="#-platform-capabilities">Capabilities</a> •
-  <a href="#-ai-engine--benchmarks">AI Benchmarks</a> •
-  <a href="#-system-architecture">Architecture</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-quick-start">Quick Start</a>
-</p>
-
-</div>
+## Table of Contents
+0. [Problem Statement](#0-problem-statement)
+1. [Our Solution](#1-our-solution)
+2. [Key Features](#2-key-features)
+3. [Technology Stack](#3-technology-stack)
+4. [System Architecture](#4-system-architecture)
+5. [How It Works](#5-how-it-works)
+6. [Security & Governance](#6-security--governance)
+7. [Project Structure](#7-project-structure)
 
 ---
 
-## 🌍 The Problem & Our Solution
+## 0. Problem Statement
 
-> **Over 60% of India's workforce relies on agriculture, yet critical field decisions still depend on delayed lab reports, generic calendars, and fragmented tools.**
+Over **60%+ of India depends on agriculture**, yet field-level farming still relies on manual visits, delayed lab reports, and disconnected tools. This causes:
 
-<table>
-  <thead>
-    <tr>
-      <th width="25%" align="left">🚨 Field Challenge</th>
-      <th width="35%" align="left">💥 Real-World Impact</th>
-      <th width="40%" align="left">💡 The Krishi-AI Solution</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><b>Late Disease Detection</b></td>
-      <td>Infections are spotted only after severe spread, leading to devastating yield loss.</td>
-      <td><b>Instant CNN Vision Diagnosis:</b> Upload a leaf photo for disease ID, severity score, treatment, and a downloadable PDF report.</td>
-    </tr>
-    <tr>
-      <td><b>Generic Advisory</b></td>
-      <td>Blanket fertilizer and water schedules ignore hyper-local soil health and weather.</td>
-      <td><b>Precision Agronomy:</b> Tailored crop, NPK, and irrigation plans driven by actual soil metrics and PDF report OCR.</td>
-    </tr>
-    <tr>
-      <td><b>Mandi Price Blindness</b></td>
-      <td>Volatile market rates force small farmers into underpriced distress sales.</td>
-      <td><b>Market Intelligence:</b> Real-time commodity price tracking and ML-driven price trend forecasting.</td>
-    </tr>
-    <tr>
-      <td><b>Fragmented Ecosystem</b></td>
-      <td>Farmers juggle separate apps for weather, news, nurseries, and expert advice.</td>
-      <td><b>Unified Web Hub:</b> Crop planning, nursery marketplace, tool rentals, and a 24/7 RAG chatbot in one browser tab.</td>
-    </tr>
-    <tr>
-      <td><b>Model / Network Fragility</b></td>
-      <td>Standard AI apps crash or stall when heavy models fail or connections drop.</td>
-      <td><b>Zero-Dead-End Architecture:</b> Every AI endpoint is backed by a deterministic rule-based fallback engine.</td>
-    </tr>
-  </tbody>
-</table>
+- **Late disease detection:** infections are spotted only after severe spread, leading to massive yield loss.
+- **Generic advisory:** blanket fertilizer and irrigation schedules ignore hyper-local soil health and climate.
+- **Mandi price blindness:** fluctuating market rates are hard to track, forcing distress sales.
+- **Inefficient water use:** guesswork irrigation leads to crop stress and groundwater wastage.
+- **Fragmented ecosystem:** farmers juggle separate apps for weather, news, nurseries, and expert diagnosis.
+- **Knowledge & reliability gap:** research rarely reaches the field, and standard AI apps fail when models or networks stall.
 
 ---
 
-## ✨ Platform Capabilities
+## 1. Our Solution
 
-<div align="center">
+**Krishi-AI** is a unified, browser-accessible smart agriculture platform that turns raw farm data into actionable decisions in seconds:
 
-| 🌱 **Crop & Soil Suite** | 🍃 **Plant Health & Vision** | 💧 **Water, Market & Chat** | 🏪 **Commerce & Governance** |
-| :--- | :--- | :--- | :--- |
-| • Multi-model Crop Recommendation | • 38+ Class Plant Disease CNN | • Smart Irrigation Scheduling | • Nursery Plant Marketplace |
-| • 3-Year Crop Rotation Planner | • Dedicated Paddy & Sugarcane AI | • Mandi Price Overview & Forecast | • Peer-to-Peer Equipment Rental |
-| • Soil Health & PDF Report OCR | • Seed Quality & Viability Vision | • 24/7 RAG Agronomy Chatbot | • Role-Based Access (Farmer/Admin) |
-| • Soil Vision & Lab Locator | • Automated PDF Treatment Reports | • Specialized *Plant Doctor* Bot | • Personal Crop & Disease History |
-
-</div>
-
-<details>
-<summary><b>🔍 Click to explore deep-dive module workflows & user roles</b></summary>
-<br/>
-
-* **👨‍🌾 Farmer Workspace:** End-to-end lifecycle management—run soil diagnostics, generate 3-year rotation plans, diagnose leaf diseases with PDF exports, forecast mandi rates, and track historical records.
-* **🏪 Nursery Owner Portal:** Register local nurseries, manage live sapling/seed inventory, fulfill farmer orders, and monitor sales via dedicated analytics dashboards.
-* **🛠️ Platform Admin:** Oversee user verification, monitor system telemetry, manage equipment rental listings, and curate knowledge base documents.
-* **👤 Guest Access:** Frictionless access to live market prices, agricultural news, and contact channels without mandatory sign-up.
-
-</details>
+| Problem | How Krishi-AI solves it |
+|---|---|
+| Late disease detection | **Instant CNN Vision Diagnosis** from a leaf photo with severity scoring, treatment, prevention, and downloadable PDF reports |
+| Generic advisory | **Precision Agronomy** powered by Random Forest, SVC, and XGBoost using actual soil N, P, K, pH, and climate metrics |
+| Delayed lab reports | **Automated Soil Report OCR** extracts metrics directly from PDF soil tests alongside a nearby soil-lab finder |
+| Mandi price blindness | **Market Price Intelligence** providing real-time commodity overviews and ML-driven price forecasting |
+| Fragmented tools | **All-in-One Hub** combining crop planning, nursery marketplace, equipment rentals, and a **24/7 RAG AI Assistant** |
+| Model / network fragility | **Rule-Based Fallback Engine** behind every AI feature so the platform never hits a dead end |
 
 ---
 
-## 🧠 AI Engine & Benchmarks
+## 2. Key Features
 
-Krishi-AI orchestrates **three distinct AI paradigms** inside a single hybrid pipeline, ensuring every data type—numbers, images, or natural language—is processed by the optimal architecture.
-
-```text
-  [ Soil & Weather Metrics ] ──▶ Classical ML (RF / SVC / XGBoost) ──▶ Crop, NPK & Irrigation Plans
-  [ Leaf / Seed / Soil Photo ] ──▶ Deep Learning (TensorFlow CNNs)  ──▶ Disease ID, Severity & PDF
-  [ Farmer Natural Query    ] ──▶ RAG + Multi-LLM Router           ──▶ Grounded 24/7 Advisory
-```
-
-### 📊 Model Performance Matrix
-
-| Model / Task | Core Architecture | Validation Accuracy | Training Corpus | Fallback Strategy |
-| :--- | :--- | :---: | :--- | :--- |
-| **Crop Recommendation** | Random Forest / SVC / XGBoost | **`99.1%`** | 2,200 soil & climate records | NPK threshold rule-engine |
-| **Fertilizer Advisory** | Decision Tree / Random Forest | **`97.2%`** | 1,500 soil-crop combinations | Deficiency lookup matrix |
-| **Plant Disease Vision** | Convolutional Neural Network (CNN) | **`96.4%`** | 87,000 multi-crop leaf images | Symptom checklist guide |
-| **Seed Quality Vision** | Custom TensorFlow / Keras CNN | **`95.1%`** | 5,000 high-res seed images | Visual inspection heuristics |
-| **Paddy Disease Vision** | Specialized ResNet / CNN | **`94.8%`** | 15,000 paddy leaf samples | Regional paddy advisory |
-| **Irrigation Predictor** | Gradient Boosting / RF | **`94.0%`** | 2,000 moisture & weather logs | Evapotranspiration formula |
-| **Soil Quality Scorer** | Ensemble Classifier | **`93.5%`** | 3,000 lab-tested soil profiles | Standard ICAR pH/NPK bands |
+- **4 role-isolated workspaces:** `FARMER`, `NURSERY`, `ADMIN`, `GUEST`
+- **7 trained AI/ML models** covering tabular predictions and computer vision:
+  - **Crop Recommendation** (`99.1%` accuracy · 2,200 samples)
+  - **Fertilizer Recommendation** (`97.2%` accuracy · 1,500 samples)
+  - **Plant Disease Detection** (`96.4%` accuracy · 87,000 images)
+  - **Seed Quality Classification** (`95.1%` accuracy · 5,000 images)
+  - **Paddy Disease Detection** (`94.8%` accuracy · 15,000 images)
+  - **Irrigation Prediction** (`94.0%` accuracy · 2,000 samples)
+  - **Soil Quality Analysis** (`93.5%` accuracy · 3,000 samples)
+- **Crop lifecycle suite:** recommendation, rotation planner, 3-year crop plan, image identification, and personal history
+- **Soil & fertilizer suite:** soil health scoring, PDF soil-report OCR, Soil Vision chat, NPK advisory, and lab locator
+- **Specialized vision diagnostics:** multi-crop disease, paddy & sugarcane classifiers, seed quality, and mushroom edibility
+- **24/7 RAG-powered AI chatbots:** Platform Assistant, Plant Doctor, and Crop Chat grounded in a curated knowledge base via Gemini, Groq, OpenRouter, and OpenAI
+- **Nursery & equipment ecosystem:** plant search, inventory management, order tracking, and peer-to-peer tool rentals
+- **Redis caching** for fast market, catalog, and dashboard reads
+- **Authentication & security:** Email/Password (`bcrypt`), Google OAuth 2.0, JWT sessions, and 20 req/min chatbot rate limiting
+- **Docker Compose full stack:** containerized deployment alongside Vercel and Render/Railway support
 
 ---
 
-## 🏛️ System Architecture
+## 3. Technology Stack
 
-Krishi-AI implements a **decoupled three-tier client-server architecture**. Separating the React client, Node.js business gateway, and FastAPI inference engine ensures heavy neural network workloads never block authentication, marketplace transactions, or UI responsiveness.
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 18, Vite, Tailwind CSS, Material UI (MUI), Chart.js |
+| **Backend Gateway** | Node.js, Express, Sequelize ORM, Passport.js |
+| **AI / ML Service** | Python, FastAPI, Uvicorn, Pydantic |
+| **ML & Deep Learning** | TensorFlow / Keras (CNNs), scikit-learn, XGBoost |
+| **LLMs & RAG** | Google Gemini, Groq, OpenRouter, OpenAI, Curated Agronomy Knowledge Base |
+| **Database** | PostgreSQL (managed), Firebase Firestore |
+| **Maps & Weather** | Leaflet, OpenWeather API |
+| **Security** | Firebase Authentication, JWT, bcrypt, CORS allowlists, Rate Limiting |
+| **Caching** | Redis |
+| **Containers & Hosting** | Docker, Docker Compose, Vercel (Frontend), Render / Railway (Backend & AI) |
+
+---
+
+## 4. System Architecture
 
 ```mermaid
 flowchart TB
-    subgraph Client["🖥️ Tier 1: Presentation Layer (Vercel)"]
-        UI["React 18 + Vite + Tailwind CSS + Material UI"]
-        Viz["Chart.js Analytics & Leaflet Interactive Maps"]
-    end
+    UI["React 18 + Vite (Vercel)
+Tailwind CSS · Material UI · Chart.js · Leaflet"]
+    API["Node.js + Express REST Gateway (Render / Railway)
+Passport.js · JWT · RBAC"]
+    AUTH["Auth & User Management
+Firebase Auth · Google OAuth · bcrypt"]
+    BIZ["Core Business Modules
+Nursery · Marketplace · Rentals · Crop & Disease History"]
+    AI["FastAPI AI Microservice (Python / Uvicorn)
+Pydantic Validation · Lazy Model Loader"]
+    TAB["Tabular ML Engine
+Random Forest · SVC · XGBoost"]
+    CNN["Computer Vision Engine
+TensorFlow / Keras CNNs · PDF OCR"]
+    RAG["RAG & Multi-LLM Router
+Gemini · Groq · OpenRouter · OpenAI"]
+    FALLBACK["Rule-Based Fallback Engine
+Zero-Dead-End Deterministic Advisory"]
+    REDIS[("Redis
+Cache")]
+    DB[("PostgreSQL & Firebase Firestore
+Users · Crops · Reports · Orders")]
 
-    subgraph Gateway["⚙️ Tier 2: Application & Business Gateway (Render / Railway)"]
-        Node["Node.js + Express REST API"]
-        Auth["Passport.js + JWT + Google OAuth 2.0"]
-        Modules["Auth • Nursery • Marketplace • Rentals • History"]
-    end
-
-    subgraph AIService["🧠 Tier 3: Hybrid AI Microservice (Python / Uvicorn)"]
-        FastAPI["FastAPI Async Inference Router"]
-        Tabular["Tabular ML Engine\n(scikit-learn / XGBoost)"]
-        Vision["Computer Vision Engine\n(TensorFlow / Keras CNNs)"]
-        RAG["RAG Pipeline\n(Gemini • Groq • OpenRouter • OpenAI)"]
-        Fallback["Deterministic Rule-Based Fallback Engine"]
-    end
-
-    subgraph Data["🗄️ Persistence & Caching Layer"]
-        PG[("PostgreSQL\n(Sequelize ORM)")]
-        Fire[("Firebase Firestore\n& Auth")]
-        Redis[("Redis\nResponse Cache")]
-    end
-
-    UI <-->|"HTTPS / JSON (Axios)"| Node
-    Node <-->|"Internal REST"| FastAPI
-    Node <--> PG
-    Node <--> Fire
-    FastAPI <--> Redis
-    FastAPI --> Tabular & Vision & RAG
-    Tabular & Vision & RAG -.->|"On Missing Model / Timeout"| Fallback
+    UI -->|"HTTPS / JSON (Axios + JWT)"| API
+    API --> AUTH
+    API --> BIZ
+    API -->|"Internal REST"| AI
+    API --> REDIS
+    AUTH --> DB
+    BIZ --> DB
+    AI --> TAB
+    AI --> CNN
+    AI --> RAG
+    TAB -.->|"Fallback"| FALLBACK
+    CNN -.->|"Fallback"| FALLBACK
+    RAG -.->|"Fallback"| FALLBACK
 ```
 
-<details>
-<summary><b>⚙️ View Request Pipelines (Disease Detection, RAG Chat & Auth)</b></summary>
-<br/>
+**Components**
 
-1. **🔬 Computer Vision Disease Pipeline:**
-   `Image Upload` ➔ `MIME & Size Check (≤10MB)` ➔ `Lazy CNN Load` ➔ `Resize (224×224) & Normalize` ➔ `Inference` ➔ `Class + Confidence + Treatment + PDF Generation`
-2. **💬 Grounded RAG Chatbot Pipeline:**
-   `User Prompt` ➔ `Rate Limiter (20 req/min)` ➔ `Vector Knowledge Retrieval` ➔ `Context Injection` ➔ `LLM Generation (Gemini/Groq/OpenAI)` ➔ `Cited Response`
-3. **🔐 Authentication & RBAC Flow:**
-   `Credentials / Google OAuth` ➔ `Express Auth Controller` ➔ `bcrypt Verification / Firebase Token` ➔ `Signed JWT Issuance` ➔ `Role Guard (Farmer | Nursery | Admin)`
-
-</details>
+| Component | Responsibility |
+|---|---|
+| **Frontend Client** | Responsive React SPA delivering role-based dashboards, interactive charts, and maps |
+| **Auth & RBAC** | Email/Google login, JWT token issuance, and role guards (`FARMER`, `NURSERY`, `ADMIN`) |
+| **Core Business Modules** | Nursery inventory, orders, equipment rentals, marketplace, and farmer history |
+| **FastAPI AI Service** | Consolidates 40+ ML endpoints using a modular `router.py` -> `schemas.py` -> `service.py` pattern |
+| **Tabular & Vision Engines** | Lazy-loaded ML/CNN models (`services/ml_models.py`) for crop, soil, disease, and price inference |
+| **RAG & LLM Router** | Retrieves relevant passages from the agronomy knowledge base before generating grounded answers |
+| **Fallback Engine** | Ensures accurate rule-based recommendations even if a trained model file is unavailable |
+| **Redis & Databases** | Redis caches hot reads; PostgreSQL and Firestore persist relational and document records |
 
 ---
 
-## 🛠️ Tech Stack
+## 5. How It Works
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
+### 5.1 Authentication & Role Routing
 
-### 🎨 Frontend & Experience
-* **Core:** React 18, Vite, JavaScript (ES6+)
-* **Styling:** Tailwind CSS, Material UI (MUI)
-* **Data & Geo:** Chart.js, Leaflet Maps, OpenWeather API
-* **HTTP Client:** Axios with JWT interceptors
+1. **Sign-in:** Users authenticate via Email/Password or Google OAuth (`POST /api/auth/signup`, `POST /api/auth/signin`).
+2. **Token issuance:** The Node.js gateway validates credentials (`bcrypt` / Firebase Auth) and issues a signed **JWT**.
+3. **Portal routing:** The React client routes users to their role workspace (`FARMER`, `NURSERY`, `ADMIN`, or `GUEST`), while backend middleware enforces role permissions on protected routes.
 
-### ⚡ Backend & Persistence
-* **API Gateway:** Node.js, Express.js, Sequelize ORM
-* **AI Microservice:** Python 3.10+, FastAPI, Uvicorn, Pydantic
-* **Databases:** PostgreSQL, Firebase Firestore
-* **Caching:** Redis
+### 5.2 Disease Detection & Crop Intelligence Flow
 
-</td>
-    <td width="50%" valign="top">
+```mermaid
+sequenceDiagram
+    participant F as Farmer (UI)
+    participant G as Node.js Gateway
+    participant A as FastAPI AI Service
+    participant M as CNN / ML Model
+    participant R as Rule-Based Fallback
 
-### 🤖 AI, ML & LLM Ecosystem
-* **Deep Learning:** TensorFlow, Keras (CNNs)
-* **Classical ML:** scikit-learn, XGBoost, NumPy, Pandas
-* **LLM Providers:** Google Gemini, Groq, OpenRouter, OpenAI
-* **Document AI:** Tesseract / PDF OCR for soil reports
+    F->>G: Upload leaf photo (≤10MB) or soil N,P,K,pH
+    G->>A: Forward validated REST request
+    A->>M: Lazy-load model & run inference
+    alt Model Available
+        M-->>A: Prediction + confidence score
+    else Model Unavailable
+        A->>R: Execute deterministic agronomy rules
+        R-->>A: Fallback recommendation
+    end
+    A-->>G: Structured diagnosis, treatment & PDF report
+    G-->>F: Render actionable result & save to history
+```
 
-### 🔐 Security & DevOps
-* **Auth:** JWT, Passport.js, Google OAuth 2.0, bcrypt
-* **Protection:** CORS allowlists, Express/FastAPI rate limiting
-* **Containers:** Docker & Docker Compose
-* **Cloud:** Vercel (UI), Render / Railway (APIs)
+| Pipeline | Execution Flow |
+|---|---|
+| **Disease Vision** | `Upload Image` -> `Validate (MIME, ≤10MB)` -> `Resize (224/256)` -> `CNN Inference` -> `Severity + Treatment + PDF` |
+| **Crop & Soil** | `Soil Params / PDF OCR` -> `RF / SVC / XGBoost` -> `Primary Crop + Confidence + Alternatives + 3-Year Plan` |
+| **RAG Chatbot** | `Farmer Query` -> `Rate Limit (20/min)` -> `Knowledge Base Retrieval` -> `LLM Generation` -> `Grounded Answer` |
+| **Nursery Orders** | `Browse Plants` -> `Place Order` -> `Sequelize / PostgreSQL Persistence` -> `Nursery Dashboard Fulfillment` |
 
-</td>
-  </tr>
-</table>
+### 5.3 Running the Full Stack with Docker Compose
+
+```bash
+docker compose up -d   # Frontend, Node.js Gateway, FastAPI AI Service, PostgreSQL & Redis
+```
 
 ---
 
-## 🚀 Quick Start
+## 6. Security & Governance
 
-### Option 1: One-Command Full Stack (Docker)
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/rajesh0794/KrishiNest-AI.git
-cd KrishiNest-AI
-
-# 2. Configure environment variables
-cp .env.example .env
-
-# 3. Build and launch Frontend, Node Gateway, FastAPI AI Service & Redis
-docker-compose up --build
-```
-
-### Option 2: Local Manual Setup
-
-<details>
-<summary><b>Click to expand manual setup commands for all 3 tiers</b></summary>
-<br/>
-
-**1. Start the AI Microservice (FastAPI)**
-```bash
-cd ai-service
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-**2. Start the Backend API Gateway (Node.js)**
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-**3. Start the Frontend Client (React + Vite)**
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-</details>
-
-### 🌐 Local Service Endpoints
-
-| Service | Local URL | Description |
-| :--- | :--- | :--- |
-| **Web Application** | `http://localhost:5173` | Farmer, Nursery & Admin React UI |
-| **Node.js Gateway** | `http://localhost:5000` | Core REST API & Auth Server |
-| **FastAPI AI Engine** | `http://localhost:8000` | ML Inference & RAG Endpoints |
-| **Interactive API Docs** | `http://localhost:8000/docs` | Auto-generated Swagger UI |
-
----
-
-## 🛡️ Security & Governance
-
-* **Zero-Trust Auth & RBAC:** Passwords hashed via `bcrypt`; stateless sessions secured with signed JWTs and Google OAuth 2.0 across `Farmer`, `Nursery`, and `Admin` roles.
-* **Strict Payload Validation:** Dual-layer validation using Pydantic schemas (FastAPI) and Express middleware, enforcing a strict **10 MB ceiling** on image uploads.
-* **Abuse & Rate Mitigation:** Chatbot endpoints protected by a **20 requests/minute** sliding-window rate limiter alongside strict CORS origin policies.
-* **Secret Hygiene:** Zero hardcoded keys—all database URIs, LLM API keys, and Firebase service credentials are isolated via `.env` variables.
-
----
-
-<div align="center">
-
-**🌾 Built with purpose for the farmers of India — turning data into bountiful harvests. 🌾**
-
-<p>
-  <a href="LICENSE">MIT License</a> •
-  <a href="mailto:krishiai.project@gmail.com">krishiai.project@gmail.com</a>
-</p>
-
-<!-- Animated Wave Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:52B788,50:2D6A4F,100:1B4332&height=110&section=footer" width="100%"/>
-
-</div>
+- **Authentication:** `bcrypt` password hashing, signed JWT tokens, and Google OAuth 2.0 via Passport.js / Firebase Auth.
+- **RBAC:** Server-side role enforcement across `FARMER`, `NURSERY`, and `ADMIN` routes.
+- **Input & Upload Validation:** Strict Pydantic schemas (FastAPI) and Express validation with a **10 MB ceiling** on uploaded images.
+- **Abuse & Rate Control:** Chatbot endpoints protected by a **20 requests/minute** rate limiter and strict CORS origin allowlists.
+- **Secret Hygiene:** All API keys (Gemini, Groq, OpenRouter, OpenAI, OpenWeather), database URIs, and Firebase service-account credentials are isolated in environment variables.
+- **Governance & License:** Includes Privacy Policy, Terms & Conditions, Cookie Policy, and **MIT License**.

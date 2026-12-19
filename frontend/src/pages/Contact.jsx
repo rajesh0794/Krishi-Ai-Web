@@ -26,7 +26,8 @@ const Contact = () => {
     setErrors({});
     setLoading(true);
     try {
-      const res = await fetch('https://agrotech-ai-11j3.onrender.com/api/contactus', {
+      const backendUrl = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:8080').replace(/\/$/, '');
+      const res = await fetch(`${backendUrl}/api/contactus`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

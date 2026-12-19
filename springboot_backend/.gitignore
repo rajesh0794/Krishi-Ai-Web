@@ -1,0 +1,9 @@
+target/
+.env
+.env.local
+.env.*.local
+*.log
+service-account.json
+config/service-account.json
+.idea/
+*.iml

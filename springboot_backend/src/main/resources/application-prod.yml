@@ -1,0 +1,19 @@
+# Production profile: --spring.profiles.active=prod
+# Requires PostgreSQL (DATABASE_URL or DB_URL) and restricted CORS_ORIGINS.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/krishiai}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+krishi:
+  cors-origins: ${CORS_ORIGINS:https://krishi-ai.vercel.app}
+
+logging:
+  level:
+    root: INFO
+    com.krishiai: INFO

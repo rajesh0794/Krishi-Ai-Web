@@ -14,10 +14,10 @@ CHAPTER 2 — LITERATURE SURVEY AND RESEARCH GAP
 Review and compare smart farming, plant image analysis, and soil information approaches; cite sources and explain the project's practical motivation.
 
 CHAPTER 3 — REQUIREMENTS AND TECHNOLOGY STACK
-User, functional and non-functional requirements; React, Vite, Express, FastAPI, Firebase, models, data sources, and deployment configuration.
+User, functional and non-functional requirements; React 18, Vite, Java 21, Spring Boot 3.5.4, Spring Security, PostgreSQL/H2, Firebase, Pure-Java ML/RAG algorithms, external APIs, and Docker deployment.
 
 CHAPTER 4 — SYSTEM ARCHITECTURE AND DESIGN
-Web frontend, application backend, agricultural API, authentication, storage, external services, use cases, data flow, and database design.
+Web frontend, unified Java Spring Boot REST backend, authentication & AI rate limiting, PostgreSQL/Firestore storage, external AI/data APIs, use cases, data flow, and database design.
 
 CHAPTER 5 — CROP AND FARM MANAGEMENT
 Crop recommendation and identification, rotation, Digital Farm Twin, irrigation planning, crop prices, and agricultural information.
@@ -26,7 +26,7 @@ CHAPTER 6 — SOIL, FERTILIZER, AND PLANT HEALTH
 Soil observations, fertilizer scanner and calculators, plant identification, disease assessment, agricultural assistant, and their limitations.
 
 CHAPTER 7 — SYSTEM IMPLEMENTATION AND DEPLOYMENT
-Website structure, backend APIs, model and provider integration, Firebase, configuration, and deployment.
+Website structure, unified Spring Boot REST APIs, pure-Java ML/RAG algorithms and external provider integration, Firebase, PostgreSQL, CORS/rate-limit hardening, and Docker deployment.
 
 CHAPTER 8 — TESTING AND EVALUATION
 Functional and integration test cases, independent model evaluation, responsive browsers, service failures, and measured performance.

@@ -1,77 +1,139 @@
 # Krishi-AI
 
-Krishi-AI is an agriculture platform with a React frontend, an Express backend, and a Python API for agricultural predictions and assistance.
+**Intelligent Precision Agriculture, Crop Intelligence & Marketplace Platform**
 
-## Repository layout
+Krishi-AI is a full-stack agricultural decision-support platform powered by a unified **Java 21 + Spring Boot 3.5.4** REST backend (`springboot_backend/`) and a **React 18 + Vite** web application (`frontend/`). It runs in-JVM machine learning models, 23-commodity CART price forecasting, PDFBox soil OCR/reports, TF-IDF RAG assistance, geospatial nursery search, live mandi pricing, and Firebase-backed workflows behind a single REST service on port `8080`.
 
-```text
-frontend/          React and Vite web application
-backend/           Express API, authentication, marketplace and database access
-api/               FastAPI prediction and agricultural intelligence API
-legacy/            Earlier standalone APIs and chatbot
-DOCUMENTS/         Project notes and original project overview
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    Browser["Farmer / Admin Browser"] --> FE["React 18 + Vite SPA (Port 5173)"]
+    FE -->|"/api/* (Vite Proxy / VITE_BACKEND_URL)"| SEC["Spring Security + AuthFilter + AiRateLimitFilter"]
+    SEC --> API["Spring Boot 3.5.4 REST API (Port 8080)"]
+    API --> ML["Pure-Java ML & RAG Engine\n(Random Forest · RBF-SVM · CART · TF-IDF · PDFBox)"]
+    API --> DB["PostgreSQL (Prod) / H2 (Dev Fallback)"]
+    API --> FB["Firebase Auth & Firestore"]
+    API --> EXT["AI Models · Data.gov.in · ET RSS"]
 ```
 
-The Express API and FastAPI serve different purposes and both are used by the web application. Earlier Flask services live in `legacy/`; see [its README](legacy/README.md) before using them. The earlier project overview is retained in [DOCUMENTS](DOCUMENTS/project-vision-original.md).
+---
 
-## run in net
+## Key Capabilities & Pure-Java Algorithms
+
+| Module | Endpoints | Pure-Java Algorithms & External APIs |
+|---|---|---|
+| **Crop Recommendation** | `/api/croprecommendation/predict`, `/api/croprecommendation/accuracy`, `/api/crop/predict` | `StandardScaler` + Random Forest (`field_crops`, 27 crops) & RBF-kernel SVM with Platt scaling + Wu–Lin–Weng coupling (`vegetables` & `flowers`), loaded from `models/*.json.gz` |
+| **Crop Rotation & Planning** | `/api/croprotation/recommend`, `/api/croprotationplan/generate`, `/api/croprecommendation/recommend` | Gini-impurity CART `RandomForestTextClassifier` (`crop_rotation_dataset.csv`) + 3-year agronomic rotation chains |
+| **Crop & Disease Vision** | `/api/cropidentification/identify`, `/api/plant-identification`, `/api/disease-detection`, `/api/disease-severity`, `/api/disease-report/pdf` | Java2D image normalization (with WebP passthrough), multi-provider AI Vision Model fallback, and Apache PDFBox PDF report generation |
+| **Soil & Fertilizer Intelligence** | `/api/soil-test`, `/api/soil-test/ocr`, `/api/soil-health`, `/api/soil-image-analysis`, `/api/fertilizer-recommendation`, `/api/fertilizer-recommendation/scan` | Apache PDFBox soil report OCR, 60-tree `RandomForestRegressor` health scoring, `224×224` RGB `RandomForestTextClassifier` soil analysis, and NPK dosage prediction |
+| **Commodity Prices & Mandi** | `/api/prices/overview`, `/api/prices/commodity`, `/api/priceprediction/*`, `/api/prices/mandi` | 23 CART MSE `DecisionTreeRegressor` models across `data/crops/*.csv` + live Data.gov.in Mandi API integration |
+| **RAG Agricultural Assistant** | `/api/chatbot`, `/api/chatbot/chat`, `/api/disease-chatbot` | Unigram/bigram `(1,2)` TF-IDF cosine-similarity retrieval over `knowledge_base/*.md` with AI Language Model completion and local KB fallback |
+| **Farm Twin, Irrigation & Tools** | `/api/irrigation/predict`, `/api/mushroom/predict`, `/api/soil-labs`, `/api/ee-shops`, `/api/farmer-news` | Leaflet & Three.js farm visualization, rule-based irrigation & mushroom safety, AI Model lab lookup, and Economic Times RSS proxy |
+| **Marketplace, Nursery & Auth** | `/api/auth/*`, `/api/user/*`, `/api/admin/*`, `/api/market/*`, `/api/nursery/*`, `/api/shop/*`, `/api/rent/*`, `/api/discussions/*`, `/api/feedback`, `/api/contactus` | Stateless Firebase ID token + HMAC JWT auth, `@PreAuthorize` RBAC, Haversine geospatial nursery search, stock-safe ordering, and Firestore feedback |
+
+---
+
+## Repository Layout
+
+```text
+Krishi-Ai/
+├── springboot_backend/                  # Unified Java 21 + Spring Boot 3.5.4 REST API (Port 8080)
+│   ├── src/main/java/com/krishiai/backend/
+│   ├── src/main/resources/              # application*.yml, db/schema.sql, models/, data/, knowledge_base/
+│   ├── src/test/java/com/krishiai/backend/
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── pom.xml
+│   └── run.bat
+├── frontend/                            # React 18 + Vite 5.4 Web Application (Port 5173)
+│   ├── vite.config.js                   # Proxies /api -> http://localhost:8080
+│   ├── .env.sample
+│   └── src/
+├── reference/                           # Project report draft, outline & technical notes
+├── KRISHI-AI-SpringBoot-Documentation.md# Complete architecture, API, algorithm & security reference
+└── README.md
+```
+
+---
+
+## Quick Start (Local Development)
+
+### Prerequisites
+- **Java 21+** and **Maven 3.9+** (or `run.bat` / IntelliJ bundled Maven)
+- **Node.js 18+** and **npm**
+
+### 1. Configure Environment Files
+```powershell
+# Backend
+cd springboot_backend
+copy .env.example .env
+
+# Frontend (optional locally — Vite already proxies /api to http://localhost:8080)
+cd ..\frontend
+copy .env.sample .env
+```
+> Place your local Firebase Admin service account JSON at `springboot_backend/config/service-account.json` (gitignored) if using `/api/feedback` or Firebase Firestore features.
+
+### 2. Start the Spring Boot Backend (`http://localhost:8080`)
+```powershell
+cd springboot_backend
+mvn spring-boot:run
+# Or on Windows: .\run.bat
+```
+- Interactive Swagger / OpenAPI docs: `http://localhost:8080/docs` or `http://localhost:8080/swagger-ui.html`
+- Health check: `GET http://localhost:8080/api/health`
+
+### 3. Start the React Frontend (`http://localhost:5173`)
+```powershell
 cd frontend
-npm.cmd run dev -- --host 0.0.0.0
-
-
-
-
-cd ~/OneDrive/Desktop/Krishi-Ai/api
-source .venv/Scripts/activate
-python -m uvicorn main:app --reload --port 8000
-
-## Run locally
-
-Each application has its own dependencies and runs from its own directory. Configure the required database connections and API keys for the features you intend to use.
-
-```bash
-cd backend
 npm install
 npm run dev
 ```
+- To expose Vite on your local network: `npm run dev -- --host 0.0.0.0`
 
-The Express server defaults to port 8080. In a second terminal:
+---
 
-```bash
-cd api
-python -m venv .venv
-# Activate .venv for your shell, then:
-pip install -r requirements.txt
+## Security & Production Deployment
+
+- **Persistent Database Required:** Embedded H2 (`jdbc:h2:mem:krishiai`) is only for local development and loses data on restart (`KrishiApplication` logs a warning on startup). For any deployment, configure PostgreSQL via `DATABASE_URL` or `DB_URL` / `DB_USER` / `DB_PASSWORD` and run with `--spring.profiles.active=prod`.
+- **Restricted CORS (`CORS_ORIGINS`):** Defaults to `http://localhost:5173,http://127.0.0.1:5173` locally and must be set to your deployed frontend origin(s) in production (never `*`).
+- **Rate Limiting on AI Endpoints:**
+  - `CHAT_RATE_LIMIT` (default `20`/min per IP) protects `/api/chatbot` and `/api/chatbot/chat`.
+  - `AI_RATE_LIMIT` (default `30`/min per IP via `AiRateLimitFilter`) protects public LLM and Vision endpoints (`/api/cropidentification/*`, `/api/disease-detection`, `/api/disease-severity`, `/api/plant-identification`, `/api/disease-chatbot`, `/api/soil-vision/*`, `/api/soil-quality/observe`, `/api/fertilizer-recommendation/scan`, `/api/soil-labs`, `/api/ee-shops`), returning HTTP `429 RATE_LIMITED` when exceeded.
+- **Container Deployment (`springboot_backend/Dockerfile`):**
+  ```bash
+  cd springboot_backend
+  docker build -t krishi-ai-backend .
+  docker run -p 8080:8080 --env-file .env -e SPRING_PROFILES_ACTIVE=prod krishi-ai-backend
+  ```
+- **Frontend Deployment (`frontend/vercel.json`):** Set `VITE_BACKEND_URL`, `VITE_BACKEND_BASE_URL`, `VITE_CROP_API_URL`, and `VITE_CHATBOT_API_URL` to your deployed Spring Boot HTTPS URL.
+
+---
+
+## Testing & Verification
+
+```powershell
+# Backend (JUnit 5 + MockMvc + Embedded Tomcat)
+cd springboot_backend
+mvn test
+
+# Frontend Unit Tests & Production Build
+cd ..\frontend
+node --test src/lib/authFlow.test.js src/mains/farm/geometry.test.js src/mains/irrigation/irrigation.test.js src/mains/soil/soilCropPlanner.test.js src/mains/tools/npkMath.test.js
+npm run build
 ```
 
-FastAPI documentation is available at `http://localhost:8000/docs`. Some prediction endpoints require model files or datasets that are not included in Git; see [the API guide](api/README.md).
+- **Backend (`springboot_backend`):** `13` tests passing (`ApiCompatibilityTest`, `SecurityAndMarketplaceTest`, `TomcatMultipartReproTest`).
+- **Frontend (`frontend`):** `19` unit tests passing and Vite production bundle verified (`2553` modules).
 
-To run the Python API tests, install `requirements-dev.txt` in the API environment and run `python -m pytest tests`. The tests mock provider calls; they do not verify live API credentials.
+---
 
-In another terminal:
+## Additional Documentation
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-The frontend normally runs at `http://localhost:5173`. Its Express URL can be configured with `VITE_BACKEND_URL`. FastAPI requests use the Vite `/api` proxy locally; set `VITE_CROP_API_URL` to the FastAPI service URL when deploying the frontend. Individual AI features may require additional configuration.
-
-## Deploy the APIs on Render
-
-The root `render.yaml` defines two Render free web services, one for `backend/` and one for `api/`. Push the repository changes to GitHub, then create a Blueprint in Render and connect the repository. The Python service installs TensorFlow and other large ML dependencies and has not been verified to fit the free instance's memory limit. Free services share a monthly allowance, sleep when idle, and use an ephemeral filesystem. Render's free Postgres expires after 30 days, and free services cannot use SMTP ports 465 or 587. Check current Render limits before deploying.
-
-In the Node service's Render environment, configure `DATABASE_URL` for PostgreSQL and the Firebase Admin credentials (`FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY`) for features that use them. Email and other integrations require their corresponding credentials. `JWT_SECRET` is generated by the Blueprint. Without a database or the relevant credentials, dependent features will not work even if the health check passes. Set `FRONTEND_URL` to the actual public frontend URL.
-
-In the Python service's Render environment, set the API keys needed by the desired features; see `api/.env.example`. Set `CORS_ORIGINS` to a comma-separated list of allowed frontend origins. Model artifacts and datasets ignored by Git must be supplied separately as described in `api/README.md`; deploying the server alone does not provide them. Render's local filesystem is ephemeral unless persistent storage is configured.
-
-After deployment, check the Node service at `/` and the Python service at `/api/health` and `/docs`. Set these environment variables in the Vercel frontend project, replacing the placeholders with the actual Render URLs:
-
-```text
-VITE_BACKEND_URL=https://YOUR-NODE-SERVICE.onrender.com
-VITE_BACKEND_BASE_URL=https://YOUR-NODE-SERVICE.onrender.com/
-VITE_CROP_API_URL=https://YOUR-PYTHON-SERVICE.onrender.com
-```
-
-The trailing slash in `VITE_BACKEND_BASE_URL` is required by existing crop save requests. Redeploy the frontend after changing Vercel variables. Other features may need additional service configuration; a successful health check does not verify every integration or ML model.
+- Complete Technical Reference: [KRISHI-AI-SpringBoot-Documentation.md](KRISHI-AI-SpringBoot-Documentation.md)
+- Backend Guide: [springboot_backend/README.md](springboot_backend/README.md)
+- Project Report Draft: [reference/Krishi-AI-Project-Report-Draft.txt](reference/Krishi-AI-Project-Report-Draft.txt)
+- Multilingual UI Setup: [LANGUAGE_CHANGING.md](LANGUAGE_CHANGING.md)

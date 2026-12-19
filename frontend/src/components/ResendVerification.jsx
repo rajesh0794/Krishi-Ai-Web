@@ -14,10 +14,7 @@ const ResendVerificationPage = () => {
     const queryParams = new URLSearchParams(location.search);
     const email = queryParams.get("email");
   
-    const ApiUrl =
-      process.env.NODE_ENV === "production"
-        ? "https://agro-tech-ai-backend-teal.vercel.app"
-        : "http://localhost:8080";
+    const ApiUrl = (import.meta.env.VITE_BACKEND_URL || "http://localhost:8080").replace(/\/$/, "");
   
     useEffect(() => {
       if (!email) {
@@ -44,7 +41,7 @@ const ResendVerificationPage = () => {
       console.log(email);
   
       try {
-        const response = await axios.post(`${ApiUrl}/auth/resend-verify-email`, {
+        const response = await axios.post(`${ApiUrl}/api/auth/resend-verify-email`, {
           email: email,
         });
   

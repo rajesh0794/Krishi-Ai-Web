@@ -1,0 +1,10 @@
+# Local development profile: --spring.profiles.active=dev
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    com.krishiai: DEBUG

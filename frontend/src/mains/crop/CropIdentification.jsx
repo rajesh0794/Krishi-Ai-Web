@@ -272,9 +272,10 @@ const CropIdentification = () => {
                     {result.status === "success" ? "Analysis Result" : "Couldn't Complete Analysis"}
                   </h3>
                 </div>
-                <div className="whitespace-pre-wrap rounded-xl bg-white/80 p-4 text-sm leading-relaxed text-slate-700">
-                  {result.text}
-                </div>
+                <div
+                  className="whitespace-pre-wrap rounded-xl bg-white/80 p-4 text-sm leading-relaxed text-slate-700"
+                  dangerouslySetInnerHTML={{ __html: formatBotResponse(result.text) }}
+                />
               </div>
             )}
 

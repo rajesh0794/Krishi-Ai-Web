@@ -1,2 +1,0 @@
-# Disease Severity Assessment Module
-

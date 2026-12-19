@@ -23,9 +23,9 @@ export default defineConfig({
         secure: true,
         rewrite: (path) => path.replace(/^\/gradio-api/, ''),
       },
-      // Proxy API requests to FastAPI backend during development
+      // Proxy API requests to Java Spring Boot REST backend during development
       '/api': {
-        target: 'http://localhost:8000',
+        target: 'http://localhost:8080',
         changeOrigin: true,
       },
     },

@@ -10,9 +10,7 @@ const DiscussionPage = () => {
   const [loading, setLoading] = useState(true);
   const [alert, setAlert] = useState(null); // For handling success/error messages
 
-  const ApiUrl = process.env.NODE_ENV === "production"
-    ? "https://yourapiurl.com"
-    : "http://localhost:8080";
+  const ApiUrl = (import.meta.env.VITE_BACKEND_URL || "http://localhost:8080").replace(/\/$/, "");
 
   // Fetch posts with comments
   useEffect(() => {

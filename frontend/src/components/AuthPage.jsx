@@ -95,7 +95,8 @@ const AuthPage = () => {
     setIsLoading(true);
     setMessage("");
     try {
-      const response = await axios.post("http://localhost:8080/api/auth/signup", {
+      const backendUrl = (import.meta.env.VITE_BACKEND_URL || "http://localhost:8080").replace(/\/$/, "");
+      const response = await axios.post(`${backendUrl}/api/auth/signup`, {
         firstName,
         lastName,
         email,
@@ -118,7 +119,8 @@ const AuthPage = () => {
     setIsLoading(true);
     setMessage("");
     try {
-      const response = await axios.post("http://localhost:8080/api/auth/signin", {
+      const backendUrl = (import.meta.env.VITE_BACKEND_URL || "http://localhost:8080").replace(/\/$/, "");
+      const response = await axios.post(`${backendUrl}/api/auth/signin`, {
         email,
         password,
       });

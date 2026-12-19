@@ -47,7 +47,7 @@ We thank [guide], the faculty of [department and institution], and everyone who 
 ABSTRACT
 ===============================================================================
 
-KRISHI-AI is a responsive web platform that brings agricultural information and planning tools into one interface. The project uses React and Vite for the frontend, Express and Node.js for application services, and Python FastAPI for agricultural analysis endpoints. Firebase provides authentication and selected data storage functions.
+KRISHI-AI is a responsive web platform that brings agricultural information and planning tools into one interface. The project uses React and Vite for the frontend, and a unified Java 21 Spring Boot 3.5.4 REST backend for all application, machine-learning, and data services. Firebase Authentication, Firestore, and PostgreSQL provide identity and persistence.
 
 The web application includes crop recommendation, soil and fertilizer tools, plant identification and health assessment, a Digital Farm Twin, an irrigation planner, crop price information, and an agricultural assistant. Crop prediction uses available category-specific models and user-entered soil and climate values. Image analysis depends on configured vision providers. The platform presents preliminary decision-support information; actual agricultural decisions require appropriate local measurements and expert judgment.
 
@@ -115,7 +115,7 @@ Many existing agricultural services focus on individual tasks, such as image cla
 7. Identify system limitations and evaluate the implemented workflows.
 
 1.5 Scope and benefits
-The project covers the web interface, the Express application backend, and the FastAPI agricultural API. It can help users access multiple tools from one place and visualize user-supplied information. Improved yield, profit, or field-level precision must be established through field studies and are not demonstrated solely by the application.
+The project covers the React + Vite web interface and the unified Java Spring Boot REST backend (`springboot_backend/`). It can help users access multiple tools from one place and visualize user-supplied information. Improved yield, profit, or field-level precision must be established through field studies and are not demonstrated solely by the application.
 
 ===============================================================================
 CHAPTER 2 — LITERATURE SURVEY AND RESEARCH GAP
@@ -160,16 +160,15 @@ The website should adapt to different screen sizes, validate inputs, display mea
 
 3.4 Technology stack
 Layer | Technologies | Role
-Frontend | JavaScript, React, Vite, React Router, Tailwind CSS | Web pages, navigation, responsive styling, and interaction.
-Maps and 3D | Leaflet, Three.js, React Three Fiber | Mapping and farm visualization interfaces.
-Application backend | Node.js, Express | Application routes and services.
-Agricultural API | Python, FastAPI, Pydantic | Agricultural endpoints and request validation.
-ML and data | scikit-learn, pandas, NumPy, joblib | Model training, data processing, and loading available model files.
-Identity and selected storage | Firebase Authentication and Firestore | User authentication and selected stored records.
-Database integration | PostgreSQL and Sequelize | Used by parts of the Express backend when configured.
-AI services | OpenRouter and other configured providers | Image or language assistance where available.
-Market data | data.gov.in | Reported mandi prices, subject to feed and key availability.
-Deployment configuration | Vercel and Render configuration files | Defined deployment approach; live deployment requires verification.
+Frontend | JavaScript, React 18, Vite 5.4, React Router 6, Tailwind CSS | Web pages, navigation, responsive styling, and interaction.
+Maps and 3D | Leaflet, Mapbox GL, Three.js, React Three Fiber | Mapping, farm boundary, and 3D farm visualization interfaces.
+Unified Backend API | Java 21, Spring Boot 3.5.4, Spring Web MVC, springdoc-openapi | Unified REST APIs, validation, Swagger UI (/docs, /swagger-ui.html), and exception handling.
+Security & Rate Limiting | Spring Security, JJWT 0.12.6, AuthFilter, AiRateLimitFilter | Stateless Firebase ID token + HMAC-SHA256 JWT authentication, @PreAuthorize RBAC, strict CORS, and per-IP sliding-window rate limiting on AI/chatbot endpoints.
+Pure-Java ML & Algorithms | RandomForestClassifierModel, RbfSvmClassifierModel, DecisionTreeRegressor, RandomForestRegressor, RandomForestTextClassifier, RagKnowledgeBaseService | In-JVM crop prediction (Random Forest + RBF-SVC with Platt scaling & Wu-Lin-Weng coupling), CART commodity price regression, soil health/image RF, crop rotation RF, Haversine geospatial search, and TF-IDF (1,2)-gram cosine-similarity RAG.
+PDF & OCR | Apache PDFBox 3.0.4, Java2D ImageIO | Soil lab PDF text extraction (/api/soil-test/ocr), disease report PDF generation (/api/disease-report/pdf), and image normalization.
+Identity & Persistence | PostgreSQL (prod), H2 PostgreSQL-mode (local dev fallback), Spring Data JPA, Firebase Auth & Firestore | Persistent relational tables (users, soil_tests, crop_histories, disease_histories, shop_products, rent_orders, discussion_posts, discussion_comments, contact_messages) plus Firestore feedback/marketplace collections.
+External AI & Data APIs | OpenRouter, Groq, OpenAI, data.gov.in, Economic Times RSS, OpenWeatherMap, Open-Meteo, Nominatim | Multimodal crop/disease vision, plant doctor/chatbot LLM fallback, reported mandi prices, agriculture news feed, weather, and geocoding.
+Deployment Configuration | Docker (springboot_backend/Dockerfile), Vercel (frontend), Spring Profiles (dev/prod) | Containerized Spring Boot deployment and static Vite frontend hosting; requires PostgreSQL and restricted CORS_ORIGINS in production.
 
 3.5 Requirements and constraints
 A modern browser and network access are needed for online services. Image tools require a supported image and a working provider. Crop prediction requires the relevant dataset and trained model files. AI provider credentials, database access, and external data feeds must be configured separately.
@@ -183,46 +182,51 @@ CHAPTER 4 — SYSTEM ARCHITECTURE AND DESIGN
  User's phone or computer browser
               |
               v
- React + Vite responsive web interface
-       |                    |                    |
-       v                    v                    v
- Firebase Auth        Express / Node.js     FastAPI / Python
-       |              application APIs     agricultural APIs
-       |                    |                    |
-       +----> Firestore <---+          Local models / configured providers
-                                                |
-                                                +--> data.gov.in, when configured
+ React 18 + Vite responsive web interface (Port 5173)
+       |                                  |
+       v                                  v
+ Firebase Web SDK              Unified Java 21 Spring Boot REST API (Port 8080)
+ (Client Auth)                            |
+                               +----------+----------+------------------+
+                               |                     |                  |
+                               v                     v                  v
+                     Pure-Java ML & RAG     PostgreSQL / JPA     External Providers
+                     (RF, RBF-SVM, CART,    + Firestore SDK      (OpenRouter, Groq, OpenAI,
+                      TF-IDF, PDFBox)                            data.gov.in, ET RSS)
 
-The browser interface calls the relevant service for each workflow. A successful health check indicates that a service responds; it does not verify every model, credential, database, or external integration.
+The browser interface sends `/api/*` requests (proxied by Vite in local dev or addressed via `VITE_BACKEND_URL`) to the unified Spring Boot server. A successful health check (`/api/health`) indicates that the server responds; full end-to-end operation still depends on database connectivity, configured AI keys, and Firebase credentials.
 
 4.2 Use cases
-Farmer or user: create an account, sign in, enter soil and climate inputs, upload an image, view an analysis, explore a field plan, view available price information, and submit feedback. Project operator: configure services, maintain model files, deploy the application, and review authorized records. Administrative access controls must be verified for each route.
+Farmer or user: create an account, sign in (email/password JWT or Firebase ID token), enter soil and climate inputs, upload an image or soil lab PDF, view ML or vision analysis, explore a field plan, view commodity forecasts and reported mandi prices, trade/order in market and nursery modules, and submit feedback. Project operator: configure PostgreSQL, restricted `CORS_ORIGINS`, AI/data keys, and Firebase service credentials, monitor actuator health, and manage roles via `/api/admin/**`.
 
 4.3 Data flow
-Crop recommendation: user enters NPK, temperature, humidity, pH, rainfall, and crop category → frontend sends the values → FastAPI validates the request and loads a category model → the API returns a recommendation or an error → the interface displays the response.
+Crop recommendation: user enters NPK, temperature, humidity, pH, rainfall, and crop category → frontend sends JSON to `/api/croprecommendation/predict` → Spring Boot validates bean constraints → `CropMlService` evaluates `RandomForestClassifierModel` (`field_crops`) or `RbfSvmClassifierModel` (`vegetables`/`flowers`) in memory → returns top crop, confidence, and top alternatives.
 
-Image analysis: user selects an image → the frontend sends it to the corresponding API → a configured vision provider processes it → the application displays a preliminary observation or a service error.
+Image analysis: user selects an image → frontend posts `multipart/form-data` → `AiRateLimitFilter` enforces per-IP limits → `LlmVisionClient` normalizes bytes to JPEG (or WebP passthrough) and queries OpenRouter (with free/fallback models) and Groq → the application displays identification/disease observations or a safe HTTP 503 error.
 
-Feedback: an authenticated user selects a rating, suggestion, or bug report → the frontend sends a Firebase ID token and the feedback → the Express route validates the submission → Firestore stores the record if available.
+Feedback: an authenticated user selects a rating, suggestion, or bug report → frontend sends a Firebase ID token → `AuthFilter` verifies the token → `FeedbackController` validates fields → `FeedbackService` writes to the `platformFeedback` Firestore collection (or returns 503 if Firestore is unavailable).
 
 4.4 Main data entities
 Entity | Example fields | Storage / qualification
-User profile | Firebase user ID, name, email, optional farm details | Uses configured Firebase services; verify deployed rules.
-Platform feedback | User ID, type, optional rating, message, page path, timestamp | Express writes to the platformFeedback Firestore collection.
-Farm boundary and plan | Coordinates, spacing, layout inputs | The web interface supports planning; account-wide persistence must not be assumed.
-Crop analysis request | NPK, pH, climate inputs, crop category | Submitted to FastAPI; persistence is not implied by the response.
+User (`users`) | id, firstName, lastName, email, username, role, verified, firebaseUid | PostgreSQL (prod) / H2 (dev) via Spring Data JPA (`UserRepository`).
+Crop history (`crop_histories`) | userId, inputsJson, prediction, confidence, alternativesJson | PostgreSQL / H2 via `CropHistoryRepository`.
+Soil test (`soil_tests`) | nitrogen, phosphorus, potassium, ph, organicCarbon, ec | PostgreSQL / H2 via `SoilTestRepository`.
+Disease history (`disease_histories`) | plant, disease, severity, treatment, status | PostgreSQL / H2 via `DiseaseHistoryRepository`.
+Shop, Rent & Discussions | `shop_products`, `rent_orders`, `discussion_posts`, `discussion_comments`, `contact_messages` | PostgreSQL / H2 via Spring Data JPA repositories.
+Platform feedback | userId, type, rating, message, page, createdAt | Firestore `platformFeedback` collection via Firebase Admin SDK.
+Nursery & Market records | `nurseries`, `crops`, `orders`, `market_prices`, `market_contracts` | Firestore when configured, with thread-safe in-memory fallback locally.
 
 4.5 Security and privacy
-Firebase provides web authentication, and selected Express routes verify Firebase ID tokens. API keys for AI and data services belong on the server. Production use requires review of CORS, Firestore rules, route authorization, data retention, and secrets. Marketplace write and administrator routes identified in the repository require an authorization review; a complete security audit is not claimed.
+`AuthFilter` supports both Firebase ID tokens and HMAC-SHA256 JWTs, attaching `ROLE_*` authorities checked by Spring Security (`@PreAuthorize` on `/api/admin/**`, `/api/nursery/admin/**`, and user-owned mutations). Server-side secrets remain exclusively in server environment variables (`springboot_backend/.env`). Production deployment requires PostgreSQL persistence (`DATABASE_URL`/`DB_URL`), strict `CORS_ORIGINS` restricted to the deployed frontend domain (replacing local dev origins and never using `*` in production), and per-IP rate limiting via `AiRateLimitFilter` (`AI_RATE_LIMIT`) and `ChatbotService` (`CHAT_RATE_LIMIT`) across all public LLM and vision endpoints.
 
 ===============================================================================
 CHAPTER 5 — CROP AND FARM MANAGEMENT
 ===============================================================================
 
 5.1 Crop recommendation
-The crop recommendation page accepts soil and climate values. The documented units include NPK in kg/ha, temperature in °C, humidity as a percentage, pH on the 0–14 scale, and rainfall in mm consistent with the training dataset. The FastAPI service loads category-specific models and encoders from the model directory. The relevant dataset and model files may need to be supplied or trained separately.
+The crop recommendation page accepts soil and climate values. The documented units include NPK in kg/ha, temperature in °C, humidity as a percentage, pH on the 0–14 scale, and rainfall in mm consistent with the training dataset. The Spring Boot `CropMlService` loads exported `StandardScaler` + Random Forest (`field_crops.rf.json.gz`, 27 field crops) and `StandardScaler` + RBF-kernel SVM with Platt scaling and Wu–Lin–Weng coupling (`vegetables.svc.json.gz`, `flowers.svc.json.gz`) natively in Java.
 
-The local crop prediction model does not require an AI provider key. The documented accuracy endpoint reports in-sample dataset agreement, including training rows; it is not independent field accuracy. Recommendations depend on the model, local season, water, soil condition, and input quality.
+The local crop prediction model does not require an AI provider key. The `/api/croprecommendation/accuracy` endpoint evaluates dataset agreement over `Crop_recommendation.csv` and is not independent field accuracy. Recommendations depend on the model, local season, water, soil condition, and input quality.
 
 5.2 Crop identification and rotation
 The crop identification page accepts an image for a configured analysis service. The rotation plan provides illustrative sequences for supported previous crops. The documented three-year rotation flow does not establish a validated field-specific plan based on local soil or growing conditions.
@@ -257,19 +261,32 @@ CHAPTER 7 — SYSTEM IMPLEMENTATION AND DEPLOYMENT
 ===============================================================================
 
 7.1 Repository organization
-frontend/ contains the React and Vite website. backend/ contains Express routes and application services. api/ contains FastAPI feature routers, model-related code, and tests. legacy/ contains earlier standalone services. reference/ contains project notes and report material.
+`frontend/` contains the React 18 and Vite 5.4 web application. `springboot_backend/` contains the complete Java 21 Spring Boot 3.5.4 REST backend (controllers, domain services, pure-Java ML/RAG engine, Spring Security filters, JPA entities, embedded models/datasets/knowledge base, `.env.example`, and `Dockerfile`). `reference/` contains project notes and report documentation.
 
 7.2 Frontend
-React components and React Router implement the website pages and navigation. Tailwind CSS and supporting libraries provide the UI. Leaflet and Three.js-related libraries support mapping and 3D presentation. The website adapts to phone and desktop screens in a browser.
+React components and React Router 6 implement the website pages and navigation. Tailwind CSS and supporting libraries provide the UI. Leaflet, Mapbox GL, and Three.js-related libraries support mapping and 3D presentation. The website adapts to phone and desktop screens in a browser.
 
-7.3 Backend and APIs
-The Express application contains application routes, including authenticated feedback. Firebase Admin verifies Firebase ID tokens for protected routes and writes feedback to Firestore. FastAPI registers agricultural endpoints for crop, soil, disease, price, and chatbot services. Running FastAPI exposes interactive API documentation at /docs.
+7.3 Backend, External APIs, and Algorithms
+All backend endpoints are served by `springboot_backend/` on port `8080`, exposing interactive OpenAPI documentation at `/docs` and `/swagger-ui.html`.
+- Algorithms implemented in Java:
+  1) `RandomForestClassifierModel`: StandardScaler + tree traversal across 27 field crops.
+  2) `RbfSvmClassifierModel`: StandardScaler + RBF kernel `exp(-gamma * ||x - sv||^2)` + Platt scaling + Wu–Lin–Weng multi-class probability coupling across 20 vegetables and 20 flowers.
+  3) `DecisionTreeRegressor` (CART MSE): trained across 23 commodity WPI CSVs (`data/crops/*.csv`) for 12-month forecasts (`/api/prices/overview`, `/api/prices/commodity`).
+  4) `RandomForestRegressor` & `RandomForestTextClassifier`: bootstrap CART regression and Gini classification for soil health scoring (`soil_health_dataset.csv`), fertilizer selection/dosage (`fertilizer_dataset.csv`), RGB soil image classification (`soil_image_dataset.csv`), and crop rotation (`crop_rotation_dataset.csv`).
+  5) `RagKnowledgeBaseService`: unigram/bigram TF-IDF cosine-similarity retrieval across 8 `knowledge_base/*.md` files.
+  6) Apache PDFBox 3.0.4: soil lab report OCR (`/api/soil-test/ocr`) and disease PDF report generation (`/api/disease-report/pdf`).
+  7) `NurseryService`: Haversine geospatial distance search (`6371 * 2 * asin(...)`) and stock-safe ordering.
+- External APIs used:
+  1) OpenRouter (`/v1/chat/completions`), Groq (`llama-3.2-11b-vision-preview` / `llama-3.1-8b-instant`), and OpenAI (`gpt-4o-mini`) via `LlmVisionClient` and `ToolsController`.
+  2) `api.data.gov.in` resource `9ef84268-d588-465a-a308-a864a43d0070` via `MandiPriceService`.
+  3) Economic Times Agriculture RSS feeds via `ToolsController` (`/api/farmer-news`).
+  4) Firebase Admin SDK (token verification + Firestore) and frontend Weather/Geocoding APIs (OpenWeatherMap, Open-Meteo, Nominatim, RapidAPI).
 
 7.4 Configuration
-VITE_BACKEND_URL identifies the Express backend, and VITE_CROP_API_URL identifies the FastAPI backend for a deployed frontend. During local development, Vite can proxy /api requests to FastAPI. Model artifacts, provider keys, Firebase credentials, and database configuration must be supplied as required. Server-side secrets must not be placed in frontend VITE_ variables.
+`VITE_BACKEND_URL` (and `VITE_CROP_API_URL` / `VITE_CHATBOT_API_URL` when overridden) points the frontend to the Spring Boot server (`http://localhost:8080` by default). During local development, `frontend/vite.config.js` proxies `/api` requests to `http://localhost:8080`. Server secrets live strictly in `springboot_backend/.env` or environment variables. Note: embedded H2 (`jdbc:h2:mem:krishiai`) loses data on restart and is intended only for local development; configure PostgreSQL (`DATABASE_URL` / `DB_URL`) and `--spring.profiles.active=prod` for any persistent deployment.
 
 7.5 Deployment
-The repository contains Vercel frontend configuration and Render definitions for Express and FastAPI. These are deployment configurations, not proof of a live deployment. Before deployment, verify model files, data, service memory, CORS, database and Firebase access, network access, provider limits, authorization, and secret management.
+The repository contains Vercel frontend configuration (`frontend/vercel.json`) and a multi-stage Java 21 container build (`springboot_backend/Dockerfile`) alongside `application-prod.yml`. Before production deployment, set PostgreSQL (`DATABASE_URL`/`DB_URL`), restrict `CORS_ORIGINS` to the deployed frontend domain (never `*`), configure `AI_RATE_LIMIT` and `CHAT_RATE_LIMIT` to protect paid LLM keys, supply Firebase Admin credentials (`config/service-account.json`), and verify HTTPS and role authorization.
 
 ===============================================================================
 CHAPTER 8 — TESTING AND EVALUATION
@@ -279,7 +296,7 @@ CHAPTER 8 — TESTING AND EVALUATION
 Use unit tests for calculations and validation, integration tests for API requests and authentication, and system tests for complete web workflows. Record the date, software revision, environment, test data, expected result, observed result, and evidence for each final test.
 
 8.2 Local automated checks
-During the project work documented in this workspace, the frontend production build succeeded and 22 frontend automated tests passed. The FastAPI suite reported 23 passing tests. The Express feedback suite reported 3 passing tests using mocked authentication and storage. Basic Express and FastAPI health requests returned HTTP 200. These are local software checks; they do not prove live provider access, real Firestore writes, independent model accuracy, or field outcomes. Rerun them and record the date and revision before submission.
+In the current verified workspace, the Spring Boot Maven test suite (`mvn -o test` in `springboot_backend/`) reported **13 passing backend tests** (0 failures, 0 errors, 0 skipped across `ApiCompatibilityTest`, `SecurityAndMarketplaceTest`, and `TomcatMultipartReproTest`), covering Crop ML & accuracy, CART price forecasts, TF-IDF RAG fallback, PDFBox OCR/report export, Soil RF & RGB image analysis, Crop Rotation, Auth/JWT/Admin RBAC, Feedback auth & Firestore 503/201 contracts, Nursery stock-safe ordering, Market contracts, Shop/Rent, Discussions, Contact, Embedded Tomcat multipart uploads, and `AiRateLimitFilter` HTTP 429 enforcement. On the frontend (`frontend/`), **19 Node unit tests passed** (0 failed) across `authFlow.test.js`, `geometry.test.js`, `irrigation.test.js`, `soilCropPlanner.test.js`, and `npkMath.test.js`, and the Vite 5.4.8 production build (`npm.cmd run build`) succeeded cleanly (`2553` modules). Live checks against `http://localhost:8080` also confirmed `GET /api/cropidentification/health` (`200 OK`), `POST /api/cropidentification/identify` (`200 OK`), and `POST /api/cropidentification/chat` (`200 OK`). Note that unit/integration tests use isolated H2 and test doubles for Firestore; live PostgreSQL persistence and real field outcomes require deployment verification.
 
 8.3 Test cases
 ID | Test | Expected result | Evidence
@@ -324,7 +341,7 @@ Responsive website | Web routes and interface exist | Record current browser and
 Crop recommendation | API and model training/loading code exist | Supply models, actual result, and independent evaluation.
 Image-assisted observations | Interfaces and provider integrations exist | Demonstrate configured providers and evaluate verified cases.
 Farm planning | Boundary and layout interfaces exist | Document actual user workflow and validate field assumptions.
-Feedback | Express endpoint and mocked tests exist | Verify an authenticated submission to the intended Firestore project.
+Feedback | Spring Boot `/api/feedback` endpoint and JUnit tests (`SecurityAndMarketplaceTest`) exist | Verify an authenticated submission to the intended Firestore project.
 
 9.4 Discussion and limitations
 The application brings several workflows into one web interface. Its results depend on valid inputs, model artifacts, credentials, provider availability, and local conditions. Photos and visualizations do not directly measure field chemistry. Further testing is required for live services, accessibility, security, model performance, and agricultural outcomes.
@@ -334,7 +351,7 @@ CHAPTER 10 — CONCLUSION AND FUTURE SCOPE
 ===============================================================================
 
 10.1 Conclusion
-KRISHI-AI provides a web foundation for crop, soil, plant-health, farm-planning, and agricultural information tools. React, Express, FastAPI, and Firebase support the interface and selected services. Automated checks give evidence for selected software cases; independent model evaluation, authenticated integration tests, and actual field evidence are still needed.
+KRISHI-AI provides a unified web platform for crop, soil, plant-health, farm-planning, and agricultural market tools backed by Java 21, Spring Boot 3.5.4, React 18, PostgreSQL/H2, and Firebase. Automated backend (13 tests) and frontend (19 tests) checks pass locally; independent field evaluation and production PostgreSQL/CORS/rate-limit verification complete the deployment checklist.
 
 10.2 Future scope
 • Evaluate crop and image-analysis outputs with independent, representative field data.
@@ -351,7 +368,7 @@ REFERENCES
 [2] S. P. Mohanty, D. P. Hughes, and M. Salathé, “Using Deep Learning for Image-Based Plant Disease Detection,” Frontiers in Plant Science, vol. 7, article 1419, 2016. https://doi.org/10.3389/fpls.2016.01419
 [3] T. Hengl et al., “SoilGrids250m: Global gridded soil information based on machine learning,” PLOS ONE, 2017. https://doi.org/10.1371/journal.pone.0169748
 [4] ISRIC, “SoilGrids — Global gridded soil information.” https://isric.org/explore/soilgrids/
-[5] KRISHI-AI repository, README.md and api/README.md, project implementation and setup documentation, supplied workspace.
+[5] KRISHI-AI repository, README.md, springboot_backend/README.md, and KRISHI-AI-SpringBoot-Documentation.md, supplied workspace.
 [6] KRISHI-AI web project notes, reference/Krishi-Ai-Web.txt, supplied workspace.
 
 ===============================================================================
@@ -360,27 +377,20 @@ APPENDIX A — INSTALLATION GUIDE
 
 Use separate terminals from the project root:
 
-1. Express backend:
-   cd backend
-   npm install
-   npm run dev
-   Configure required database and Firebase Admin credentials. The default port is 8080.
+1. Java Spring Boot backend:
+   cd springboot_backend
+   copy .env.example .env
+   mvn spring-boot:run
+   (Or run .\run.bat on Windows. Default port: 8080; Swagger UI: http://localhost:8080/docs.)
+   For production, configure PostgreSQL (DATABASE_URL / DB_URL), set CORS_ORIGINS to your frontend domain, and pass --spring.profiles.active=prod.
 
-2. FastAPI service:
-   cd api
-   python -m venv .venv
-   On Windows PowerShell: .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   python -m uvicorn main:app --reload --port 8000
-   Visit http://localhost:8000/docs. Configure server-side provider keys separately.
-
-3. Frontend:
+2. Frontend:
    cd frontend
    npm install
    npm run dev
-   Open the address printed by Vite, normally http://localhost:5173.
+   Open the address printed by Vite (default http://localhost:5173), which proxies /api requests to http://localhost:8080.
 
-Consult README.md and api/README.md for models, environment settings, and deployment. To run Python tests, install api/requirements-dev.txt and run python -m pytest tests. Do not include credentials in the report.
+Consult KRISHI-AI-SpringBoot-Documentation.md and springboot_backend/README.md for algorithms, environment settings, and Docker deployment. Run backend tests with `mvn test` inside `springboot_backend/` and frontend unit tests with `node --test` inside `frontend/`. Do not include credentials in the report.
 
 APPENDIX B — USER MANUAL
 
@@ -393,15 +403,16 @@ APPENDIX B — USER MANUAL
 
 APPENDIX C — SELECTED API DETAILS
 
-GET /api/health — FastAPI health response.
-POST /api/croprecommendation/predict — crop prediction with available local models.
-POST /api/croprotationplan/generate — illustrative rotation sequence for supported crops.
-POST /api/soil-quality/observe — soil photo observation with a configured provider.
-POST /api/fertilizer-recommendation/scan — assisted fertilizer-label reading.
-POST /api/disease-detection — plant disease image analysis.
-GET /api/prices/mandi — reported mandi data, subject to source and key availability.
-POST /api/feedback — authenticated Express feedback submission to Firestore when available.
-Consult FastAPI /docs and the source for current request schemas and validation. Never publish API keys or tokens.
+GET /api/health — Spring Boot REST health response.
+POST /api/croprecommendation/predict — Pure-Java Random Forest / RBF-SVM crop prediction.
+POST /api/croprotationplan/generate — Illustrative 3-year rotation sequence for supported crops.
+POST /api/soil-quality/observe — Soil photo observation with a configured vision provider (rate-limited).
+POST /api/fertilizer-recommendation/scan — Assisted fertilizer-label reading (rate-limited).
+POST /api/disease-detection — Plant disease image analysis (rate-limited).
+POST /api/cropidentification/identify — Crop identification from image upload (rate-limited).
+GET /api/prices/mandi — Reported mandi data via data.gov.in, subject to key availability.
+POST /api/feedback — Authenticated Spring Boot feedback submission to Firestore.
+Consult Spring Boot /docs (/swagger-ui.html) and KRISHI-AI-SpringBoot-Documentation.md for current request schemas and validation. Never publish API keys or tokens.
 
 APPENDIX D — SCREENSHOTS AND EXPERIMENTAL EVIDENCE
 

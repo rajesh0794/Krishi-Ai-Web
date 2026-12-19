@@ -1,0 +1,64 @@
+# ============================================================
+# Krishi-AI Java Spring Boot Backend — Application Configuration
+# All ${ENV_VAR:default} placeholders read OS environment variables
+# or springboot_backend/.env automatically via EnvDotenvLoader.
+# ============================================================
+
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: krishi-ai-backend
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 25MB
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:krishiai;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+krishi:
+  jwt-secret: ${JWT_SECRET:krishi-ai-jwt-secret-dev-key-must-be-at-least-32-bytes-long}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  firebase:
+    enabled: ${FIREBASE_ENABLED:true}
+    credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
+    project-id: ${FIREBASE_PROJECT_ID:krishi-ai-2c085}
+    client-email: ${FIREBASE_CLIENT_EMAIL:}
+    private-key: ${FIREBASE_PRIVATE_KEY:}
+  ai:
+    openrouter-api-key: ${OPENROUTER_API_KEY:}
+    openrouter-api-key-backup: ${OPENROUTER_API_KEY_BACKUP:}
+    openrouter-free-vision-model: ${OPENROUTER_FREE_VISION_MODEL:google/gemma-4-26b-a4b-it:free}
+    groq-api-key: ${GROQ_API_KEY:}
+    openai-api-key: ${OPENAI_API_KEY:}
+    gemini-api-key: ${GEMINI_API_KEY:}
+    ai-rate-limit-per-minute: ${AI_RATE_LIMIT:30}
+  datagov:
+    api-key: ${DATA_GOV_IN_API_KEY:}
+    mandi-resource-id: ${DATA_GOV_IN_MANDI_RESOURCE_ID:9ef84268-d588-465a-a308-a864a43d0070}
+  chatbot:
+    rate-limit-per-minute: ${CHAT_RATE_LIMIT:20}

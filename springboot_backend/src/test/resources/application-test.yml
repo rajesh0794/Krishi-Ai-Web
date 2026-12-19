@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:krishi_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+logging:
+  level:
+    com.krishiai: INFO
+
+krishi:
+  jwt-secret: test-only-super-secret-jwt-key-with-plenty-of-entropy-256bits
+  ai:
+    openai-api-key: ""
+    groq-api-key: ""
+    openrouter-api-key: ""
+    openrouter-api-key-backup: ""
+  datagov:
+    api-key: ""
+  firebase:
+    enabled: false
+    project-id: krishi-test
+    credentials-path: ""
+    client-email: ""
+    private-key: ""
+  chatbot:
+    rate-limit-per-minute: 30
